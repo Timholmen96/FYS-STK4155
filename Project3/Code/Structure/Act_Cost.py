@@ -17,6 +17,10 @@ def _xp(z):
 
 def sigmoid(z):
     xp = _xp(z)  # [Changed 2026-11-17] was jnp.exp
+    # [Changed 2026-11-30, LLM-assisted (Claude Code)] clip z before exp to avoid overflow
+    # (float32 overflows for |z| > ~88). sigmoid(+-80) is already 0/1 to full precision,
+    # so the values are unchanged; xp.clip also works with jax.numpy (gradient checks).
+    z = xp.clip(z, -80, 80)
     return 1 / (1 + xp.exp(-z))
 def sigmoid_der(z):
     s = sigmoid(z)
