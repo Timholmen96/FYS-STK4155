@@ -82,8 +82,8 @@ class NeuralNetwork:
         #print("Fasit:", targets.shape)
         #print("Kostfunksjon:", self.cost_fun.__name__)
 
-        mse = self.cost_fun(predictions,targets)
-        return mse
+        cost = self.cost_fun(predictions, targets)
+        return cost
 
     def _feed_forward_saver(self, inputs):
         layer_inputs = []
@@ -196,8 +196,8 @@ class NeuralNetwork:
 
     def jax_cost(self, layers, inputs, targets):
         predictions = self.jax_compliant_predict(layers, inputs)
-        mse = self.cost_fun(predictions, targets)
-        return mse
+        cost = self.cost_fun(predictions, targets)
+        return cost
 
     def jax_gradient(self, inputs, targets):
         grads = jax.grad(self.jax_cost,argnums = 0)(self.layers, inputs, targets)

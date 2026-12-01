@@ -43,13 +43,6 @@ def ReLU_der(z):
     # and made float32 training slow (mixed float32/float64 matrix products).
     return (z > 0).astype(z.dtype)
 
-def mse(predict, target):
-    xp = _xp(predict)  # [Changed 2026-11-17] was jnp.mean
-    return xp.mean((predict - target) ** 2)
-def mse_der(predict, target): # Derivative of cost function
-    return 2*(predict - target)/predict.size # Mean brings a factor of 1/N, derivative brings factor 2
-# Alternatively: mse_der = jax.grad(mse(predict, target))
-
 def softmax(z):
     """Eq. (8.75) with the shift of Eq. (5.30): rows are samples, columns classes."""
     xp = _xp(z)  # [Changed 2026-11-17] was np; now also works with jax.grad
@@ -77,7 +70,5 @@ ACTIVATIONS = {"sigmoid": (sigmoid, sigmoid_der),
                "identity": (identity, identity_der),
                "softmax": (softmax, None)}
 
-
-OUTPUT = {"mse": identity, "binary": sigmoid, "softmax": softmax}
 
 #set_epoch = 100
