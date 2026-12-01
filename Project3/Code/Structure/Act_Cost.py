@@ -43,6 +43,9 @@ def ReLU_der(z):
     # and made float32 training slow (mixed float32/float64 matrix products).
     return (z > 0).astype(z.dtype)
 
+# LLM declaration (Claude Code, 2026-12-01): removed mse and mse_der. They were only used by
+# NeuralNetRegressor (deleted); Project 3 trains only with cross_entropy.
+
 def softmax(z):
     """Eq. (8.75) with the shift of Eq. (5.30): rows are samples, columns classes."""
     xp = _xp(z)  # [Changed 2026-11-17] was np; now also works with jax.grad
@@ -69,6 +72,9 @@ ACTIVATIONS = {"sigmoid": (sigmoid, sigmoid_der),
                "relu": (ReLU, ReLU_der),
                "identity": (identity, identity_der),
                "softmax": (softmax, None)}
+
+# LLM declaration (Claude Code, 2026-12-01): removed the unused OUTPUT dictionary
+# ({"mse": identity, "binary": sigmoid, "softmax": softmax}); no code referred to it.
 
 
 #set_epoch = 100

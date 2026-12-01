@@ -77,6 +77,8 @@ class NeuralNetwork:
         return a
 
     def cost(self, inputs, targets):
+        # LLM declaration (Claude Code, 2026-12-01): local variable renamed mse -> cost,
+        # since cost_fun is cross_entropy for classification (not MSE).
         predictions = self.predict(inputs)
         #print("Prediksjoner:", predictions.shape)
         #print("Fasit:", targets.shape)
@@ -195,6 +197,7 @@ class NeuralNetwork:
         return a
 
     def jax_cost(self, layers, inputs, targets):
+        # LLM declaration (Claude Code, 2026-12-01): local variable renamed mse -> cost (see cost()).
         predictions = self.jax_compliant_predict(layers, inputs)
         cost = self.cost_fun(predictions, targets)
         return cost

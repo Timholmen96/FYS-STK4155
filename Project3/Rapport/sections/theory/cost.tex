@@ -5,29 +5,6 @@
 The loss function is the most important function 
 for training, since training a model
 means to minimize the cost function of the model.  
-To minimize the cost function, we use backpropagation
-to find the gradient of the cost, with regards
-to  and gradient descent.
-
-\subsubsection{MSE}
-When we have our calculated output value $\tilde{y}$ and the true
-output value $y$, with n data points, the mean-squared error and its derivative is
-\begin{equation}
-    MSE(y,\tilde{y}) = \frac{1}{n}\sum_{i=0}^{n-1}(y_i - \tilde{y}_i)^2 =
-    \frac{1}{n}||y - X\Theta||_2^2
-    \label{eq:MSE}
-\end{equation}
-\paragraph{L2 norm} which corresponds to the Ridge cost function.
-\begin{equation}
-    MSE + \lambda||\Theta||_2^2 \quad \Theta(W, b)
-    \label{eq:RidgeCost}
-\end{equation}
-\paragraph{L1 norm} which corresponds to the Lasso cost function.
-\begin{equation}
-    MSE + \lambda||\Theta||_1 \quad \Theta(W, b)
-    \label{eq:LassoCost}
-\end{equation}
-\cite[p.~86-91]{LectureNotes}
 
 \subsubsection{Binary cross entropy: log loss}
 With two classes, we assume a binary output $y \in \{0, 1\}$, and a predicted probability $p \in [0, 1]$ which is

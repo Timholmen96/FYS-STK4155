@@ -243,8 +243,13 @@ INPUT ./sections/theory/cost.tex
 INPUT ./sections/theory/cost.tex
 INPUT ./sections/theory/cost.tex
 INPUT sections/theory/cost.tex
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsl9.tfm
 INPUT /usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map
+INPUT ./sections/theory/moq.tex
+INPUT ./sections/theory/moq.tex
+INPUT ./sections/theory/moq.tex
+INPUT ./sections/theory/moq.tex
+INPUT sections/theory/moq.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm
 INPUT ./sections/theory/ffnn.tex
 INPUT ./sections/theory/ffnn.tex
 INPUT ./sections/theory/ffnn.tex
@@ -260,6 +265,7 @@ INPUT ./sections/theory/boosting.tex
 INPUT ./sections/theory/boosting.tex
 INPUT ./sections/theory/boosting.tex
 INPUT sections/theory/boosting.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
 INPUT ./sections/methods.tex
 INPUT ./sections/methods.tex
 INPUT ./sections/methods.tex
@@ -285,12 +291,10 @@ INPUT ./sections/appendix.tex
 INPUT ./sections/appendix.tex
 INPUT ./sections/appendix.tex
 INPUT sections/appendix.tex
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm
 INPUT ./Project3.bbl
 INPUT ./Project3.bbl
 INPUT Project3.bbl
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti9.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
 INPUT Project3.aux
 INPUT ./Project3.out
 INPUT ./Project3.out
@@ -303,7 +307,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb
