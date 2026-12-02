@@ -15,6 +15,7 @@ def _xp(z):
     return jnp if isinstance(z, jax.Array) else np
 
 
+# Hidden layer activation functions 
 def sigmoid(z):
     xp = _xp(z)  # [Changed 2026-11-17] was jnp.exp
     # [Changed 2026-11-30, LLM-assisted (Claude Code)] clip z before exp to avoid overflow
@@ -27,11 +28,6 @@ def sigmoid_der(z):
     return s*(1 - s)
 # Alternatively sigmoid_der = jax.grad(jnp.sum(sigmoid(z)))
 # Identity
-def identity(z):
-    return z
-
-def identity_der(z):
-    return _xp(z).ones_like(z)  # [Changed 2026-11-17] was np.ones_like
 
 # Defining some activation functions
 def ReLU(z):
@@ -45,6 +41,13 @@ def ReLU_der(z):
 
 # LLM declaration (Claude Code, 2026-12-01): removed mse and mse_der. They were only used by
 # NeuralNetRegressor (deleted); Project 3 trains only with cross_entropy.
+
+# Output activation functions for the cost function
+def identity(z):
+    return z
+
+def identity_der(z):
+    return _xp(z).ones_like(z)  # [Changed 2026-11-17] was np.ones_like
 
 def softmax(z):
     """Eq. (8.75) with the shift of Eq. (5.30): rows are samples, columns classes."""

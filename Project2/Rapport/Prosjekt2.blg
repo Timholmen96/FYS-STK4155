@@ -24,45 +24,47 @@ Control: production of article title (0) allowed
 Control: page (1) range
 Control: year (1) truncated
 Control: production of eprint (0) enabled
+Warning--empty year in Confusion_matrix; set to ????
+Warning--empty year in StratifiedKFold; set to ????
 You've used 7 entries,
             5876 wiz_defined-function locations,
-            1629 strings with 15319 characters,
-and the built_in function-call counts, 3921 in all, are:
+            1629 strings with 15301 characters,
+and the built_in function-call counts, 3907 in all, are:
 = -- 263
-> -- 59
+> -- 57
 < -- 46
 + -- 28
 - -- 33
-* -- 496
+* -- 492
 := -- 430
 add.period$ -- 9
 call.type$ -- 7
 change.case$ -- 27
 chr.to.int$ -- 17
-cite$ -- 13
-duplicate$ -- 411
-empty$ -- 253
+cite$ -- 15
+duplicate$ -- 409
+empty$ -- 251
 format.name$ -- 18
-if$ -- 689
+if$ -- 685
 int.to.chr$ -- 1
 int.to.str$ -- 8
 missing$ -- 51
 newline$ -- 67
 num.names$ -- 12
-pop$ -- 199
+pop$ -- 209
 preamble$ -- 1
-purify$ -- 28
+purify$ -- 26
 quote$ -- 0
-skip$ -- 158
+skip$ -- 154
 stack$ -- 0
-substring$ -- 85
-swap$ -- 306
+substring$ -- 83
+swap$ -- 300
 text.length$ -- 3
 text.prefix$ -- 0
 top$ -- 10
 type$ -- 83
-warning$ -- 2
+warning$ -- 4
 while$ -- 20
 width$ -- 0
 write$ -- 88
-(There were 2 warnings)
+(There were 4 warnings)

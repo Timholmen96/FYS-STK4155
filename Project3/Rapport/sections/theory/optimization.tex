@@ -1,0 +1,55 @@
+% !TEX root = Project3/Rapport/Project3.tex
+\subsection{Optimization}
+\label{sec:theory-optimization}
+% LLM Declaration: Claude Code - Formatting in Latex equations and text.
+Almost every problem in machine learning begins with a data set $\bm{X}$, a model $g(\bm{\theta})$
+depending on parameters $\bm{\theta}$, and a cost function $C(\bm{X}, g(\Theta))$ measuring how badly the 
+model explains the data. The model is fitted by finding the $\bm{\theta}$ that minimises the cost function.
+This is done by finding the gradient of the cost function, and finding the point where the gradient
+has its smallest value. The process of finding this minima numerically is called optimization.
+The method used for optimization in this project is stochastic gradient descent, 
+with the adaptive step method \text{Adam}. 
+\subsubsection{Stochastic gradient descent} 
+A function decreases fastests in the direction of its negative gradient. 
+With a function $F(x)$, data point $x_k$ and a step size $\gamma_k$,
+the method of plain Gradient descent can be written:        % Skrive om til korrekt i.f.t prosjektet?
+\begin{equation}
+    x_{k+1} = x_k - \gamma_k \nabla F(x_k)
+    \label{eq:gd}
+\end{equation}
+In reality, the function $F$ is the cost function $C(\bm{x}, g(\bm{\theta}))$,  % In reality er feil
+and the data point $x_k$ are the parameters $\bm{\theta}$ of the model. 
+Almost every
+cost in machine learning is a sum over the data points, and the gradient of
+the cost is a sum over the gradients of each data point.   
+For stochastic gradient descent, the n data points are split into $n/m$ minibatches $B_k$ of sizze $m$, where 
+the k values are pulled at random from the data set. The gradient is calculated for each minibatch, so instead of
+evaluating the gradient on each data point, we evaluate it on the minibatch of size $m$. 
+The update rule for stochastic gradient descent is then:
+\begin{equation}
+    \bm{\theta_{j+1}} = \bm{\theta_j} - \gamma_j \sum_{i \in B_k} \nabla C_i (x_i, \bm{\theta_j})
+    \label{eq:sgd}
+\end{equation}
+One pass through all minibatches is an epoch. With $M=N$ this is equivalent to plain gradient descent,
+with $M=1$ this is strict stochastic gradient descent.  
+% Delen over og under er jeg ikke helt fornøyd med, vil også ha \subsubsection{Adam}
+The step size, or learning rate $\gamma_j$ is constant in the equation \eqref{eq:sgd} above. 
+The gradient descent takes the same step in every direction, but the cost function does not curve equally 
+in every direction, this mismatch is a problem. The adaptive step method \textbf{Adam} (adaptive moment estimation) 
+solves this problem by making the learning rate adaptive, it
+runs averages of the first and second moment of the gradient: 
+it smoothes the gradient $m_t = \beta_1 m_{t-1} + (1-\beta_1) \nabla C_i (\bm{\theta_{t}})$,
+and rescales the learning rate for each paramateter individually $v_t = \beta_2 v_{t-1} + (1-\beta_2) (\nabla C (\bm{\theta_{t}}))^2$.
+The update rule for Adam is:
+\begin{equation}
+    \bm{\theta_{t+1}} = \bm{\theta_t} - \frac{\gamma}{\sqrt{\hat{v}_t} + \epsilon} \hat{m}_t
+    \label{eq:adam}
+\end{equation}
+Where $\hat{m}_t = \frac{m_t}{1 - \beta_1^t}$ and $\hat{v}_t = \frac{v_t}{1 - \beta_2^t}$ are the bias-corrected estimates. 
+Usually the values $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$ are used, and $m_0$, $v_0$ are initialized to zero.
+The minibatch size is a hyperparameter, but it is seldom tuned by cross-validation: it is usually set by memory constraints, 
+or to a power of two such as 32, 64 or 128, because vectorised operations are fastest at those sizes. \cite[p.~119-136]{LectureNotes}. 
+
+This adaptive step method, together with the sampling method of stochastic gradient descent, 
+are the methods used for optimizing the parameters of the feed forward neural network and the convolutional 
+neural networks in this project. 

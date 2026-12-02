@@ -3,88 +3,56 @@
 \subsection{Cost function and activation functions}
 \label{sec:theory-Cost}
 The loss function is the most important function 
-for training, since training a model
-means to minimize the cost function of the model.  
-
-\subsubsection{Binary cross entropy: log loss}
-With two classes, we assume a binary output $y \in \{0, 1\}$, and a predicted probability $p \in [0, 1]$ which is
-the output of the \hyperref[eq:Sigmoid]{sigmoid function} of $z_i$. 
-Where $z_i = x_i^T\Theta$ is the linear combination of the input features and the model parameters $\Theta$. 
-For a single example, data point $i$, the binary cross entropy cost function is defined as 
-\begin{align}
-    C(\Theta) &= -\sum_{i=1}^{n}(y_i \log p_i + 
-    (1 - y_i)\log[1 - p_i]) \\
-    p_i &= \sigma(z_i) = \frac{1}{1 + \exp(-z_i)}
-    \label{eq:BinaryCost}
-\end{align}
-The cost function is derived from the maximum likelihood estimation of the Bernoulli distribution,
-the negative log likelihood of the Bernoulli distribution. This is known as the cross entropy, and
-it is the loss function used to train binary classification models. 
-With the linear function $z_i = x_i^T\Theta$, the gradient of the cost function with respect 
-to the model parameters $\Theta$ is given by
-\begin{equation}
-    \frac{dC(\theta)}{d\theta} = -X^T(y - p)
-    \label{eq:BinaryCostGradient}
-\end{equation}
-For N data points, the mean binary cross entropy is defined as \[\frac{1}{N}\sum_{i=1}^{N}C(\theta)_i\]
-And the term $1/N$ follows through the calculations to give the mean binary cross entropy gradient, which is given by
-\begin{equation}
-    \nabla_\Theta C(\Theta) = -\frac{1}{n}X^T(y - p)
-    \label{eq:MeanBinaryCostGradient}
-\end{equation}
-The cross entropy L1 and L2 norm is supplemented like the ordinary MSE. 
-
-\subsubsection{Multiclass cross entropy cost function}
-For k classes, one uses the soft max function to calculate the probability of each class.
-Again we have the linear function $z_k = X^T\Theta_k$ for each class, over all features and data points, 
-the softmax functions is defined as
-\begin{equation}
-    p(C = k \mid x) = \frac{\exp(z_k)}
-                 {\sum_{l=0}^{K-1}\exp(z_l)}, \quad
-        k = 0, \ldots, K-1
-    \label{eq:SoftmaxFunc}
-\end{equation}
-The numerator is for class k, and the denominator is the sum of all classes.
-The multiclass cross entropy cost function is defined as
-\begin{equation}
-    C(\Theta) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\log p(C=k|x_i)
-    \label{eq:SoftmaxCost}
-\end{equation}
-Which is summed over all data points and classes.
-The gradient of the multiclass cross entropy cost function is given by
-\begin{equation}
-    \frac{dC}{d\Theta_k} = -X^T(y_k - p_k)
-    \label{eq:SoftmaxCostGradient}
-\end{equation}
-The cross entropy L1 and L2 norm is supplemented like the ordinary MSE.  
-Stability:
-The softmax function can be numerically unstable for large values of $z_k$, for a large value the
-exponential function can overflow. Since the softmax is invariant under subtracting a constant from
-every score, one subtracts the largest before exponentiating:
-\[p_k = \frac{\exp(z_k - z_{max})}{\sum_{l}\exp(z_l - z_{max})}, \quad z_k = x^T\Theta_k.\]
-\cite[p.~151-156]{LectureNotes}
+for training, since training a model is equivalent
+to minimizing the cost function of the model.  
 
 \subsection{Activation functions and their gradients}
 % Equations for the activation functions and their gradients.
 % LLM Declaration: Equations generated with Codex assistance.
-\subsubsection{Sigmoid logit function}
-
+The activation function must be non-linear, and for gradient based traning it must be differentiable almost everywhere.
+Beyond that the choise is open, and it matters more than one might expect. The property to keep in view is the \text{derivative}, 
+because it is the derivative that is used in the backpropogation algorithm and therefore decides where a gradient survives
+its passage through a layer. \cite[p.~241]{LectureNotes}
+\subsubsection{Sigmoid function}
+The logistic or sigmoid function is defined as 
 \begin{equation}
-    \sigma(z) = \frac{1}{1 + \exp(-z)}
+    \sigma(z) = \frac{1}{1 + \exp(-z)} = \frac{\exp(z)}{1 + \exp(z)}
     \label{eq:Sigmoid}
 \end{equation}
+The equation maps the whole real line onto the open interval (0, 1), tends to 0 as $t \to -\infty$ and to 1 as $t \to \infty$,
+and takes the value $\frac{1}{2}$ at the origin. 
+The derivative is given by 
 \begin{equation}
-    \sigma'(z) = \sigma(z)(1 - \sigma(z))
+    \frac{d\sigma}{dz} = \sigma(z)(1 - \sigma(z))
     \label{eq:SigmaPrime}
 \end{equation}
+The derivative is used in backpropagation to compute the gradients of the cost function for optimizing the parameters. 
+The derivative is largest at the origin, and falls of rapidly as $z$ moves away from the origin. This can lead 
+to the problem of vanishing gradients, where the gradients become very small and slow down the learning process.
+% Unødvendig?
+There are two other important properties of the sigmoid function. The first is the reflection identity
+$1 - \sigma(z) = \sigma(-z)$, which says that the probability of class 0 is obtained from the probability
+of class 1 by flipping the sign of the argument. 
+The second is the logit function, which is the inverse of the sigmoid function, and is given by
+\begin{equation}
+    t = \ln\frac{\sigma}{1 - \sigma}
+    \label{eq:Logit}
+\end{equation}
+The logarithm of the odds, equation \eqref{eq:Logit} is what makes logistic regression linear; $ln\exp{z}=z$, even though
+the probability itself is a non-linear function. 
+\textbf{maximum likelihood and the cross-entropy}: 
+\cite[p.~148-150]{LectureNotes}
 
 \subsubsection{RELU function}
-
+The \text{rectified linear unit} (ReLU) function solves the problem of vanishing gradients for the sigmoid function. 
+It is defined as:
 \begin{equation}
     ReLU(z) = \max(0, z)
     \label{eq:ReLU}
 \end{equation}
-
+The ReLU function returns the input value if it is positive, and zero otherwise.
+It does not saturate for positive arguments so the gradients passes through the layers undiminished, and it produces genuinely
+sparse activations since about half the units output zero. The derivative is given by
 \begin{equation}
     ReLU'(z) = \begin{cases}
         0 & z < 0 \\
@@ -92,6 +60,67 @@ every score, one subtracts the largest before exponentiating:
     \end{cases}
     \label{eq:ReLUPrime}
 \end{equation}
-\cite[p.~214-242]{LectureNotes}
+The derivative is undefined at the origin, which in practise is assigned the value zero and never noticed. 
+\cite[p.~241-242]{LectureNotes}.  
+% LeakyReLU p.242
+ReLU has the problem called \text{dying ReLU}; if a units parameters are updated so that its input is negative for every 
+training sample, it outputs zero alwas; its gradient is then zero as well, so it can never recover, this particular unitis then 
+dead for the remained of the training. With a large learning rate a substantial fraction of a network can die this way.
+The \text{leaky ReLU} function solves this problem by using a fixed small slope for negative values, 
+so the gradient never vanishes entirely. 
+\begin{equation}
+    \text{LReLU}(z) = \begin{cases}
+        z & z > 0 \\
+        \alpha z & z \leq 0, \quad \alpha \approx 0.01
+    \end{cases}
+    \label{eq:LeakyReLU}
+\end{equation}
+
+\subsubsection{Softmax function}
+With multiple classes $K$, the softmax function is used to compute the probabilities of each class $k$, 
+the softmax is the output function for all models in this project. 
+The softmax function is defined as
+\begin{equation}
+    p(Class=k | x) = \frac{\exp{\bm{x}^T\bm{\theta}_k}}{\sum_{l=0}^{K-1}\exp{\bm{x}^T\bm{\theta}_l}}, \quad k=0,...,K-1,
+    \label{eq:Softmax}
+\end{equation}
+The softmax function can be numerically unstable for large values of $z_k$, for a large value the
+exponential function can overflow. Since the softmax is invariant under subtracting a constant from
+every score, one subtracts the largest before exponentiating:
+\begin{equation}
+    p_k = \frac{\exp(z_k - z_{max})}{\sum_{l}\exp(z_l - z_{max})}, \quad z_k = \bm{x}^T\bm{\theta}_k.   
+\end{equation}
+The corresponding cost function is the multiclass cross-entropy, which is defined as
+\begin{equation}
+    C(\bm{\Theta}) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i)
+    \label{eq:CrossEntropy}
+\end{equation}
+Summed over all samples $i$ and classes $k$, where $y_{ik}$ is the \text{one-hot encoded} label for sample $i$ and class $k$.
+\begin{equation}
+    y_{ik} = \begin{cases}
+        1 & \text{if sample } i \text{ belongs to class } k \\
+        0 & \text{otherwise}
+    \end{cases}
+    \label{eq:OneHot}
+\end{equation}
+The gradient of the cost function with respect to the parameters $\bm{\theta}_k$ is given by
+\begin{equation}
+    \frac{\partial C}{\partial \bm{\theta}_k} = -\bm{X}^T(\bm{y}_k - \bm{p}_k)
+    \label{eq:CrossEntropyGradient}
+\end{equation}
+Where $\bm{y}_k$ and $\bm{p}_k$ are the columns of the one-hot tragets and of the predicted probabilities for class $k$, respectively:
+design matrix $\bm{X}$ transposed against the residuals. 
+\cite[p.~150-156]{LectureNotes}
+
+% Denne delen må jeg skrive om, og tilpasse til koden min. Eller skal jeg legge den til i FFNN. 
+% LR, FFNN, XGBoost, CNN. 
+Including the L2 penalty, the cost function becomes
+\begin{equation}
+    C(\bm{\Theta}) = \text{cross entropy} + \lambda||\bm{\Theta}||_2^2 
+    \label{eq:CrossentropyL2}
+\end{equation}
+The L2 penalty punishes large weight parameters and reduces overfitting. 
+For the 
+
 
 

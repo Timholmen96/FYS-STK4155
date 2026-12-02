@@ -91,7 +91,9 @@ This process is done iteratively, by
 \end{equation}
 From Eq.~\eqref{eq:fs_fit} wee se that each new tree $b(x;\gamma_m)$ builds upon
 the previous ensemble $f_{m-1}$, with the mentioned values $(\beta_m, \gamma_m)$ which
-are determined by minimizing the cost function. The boosting method used in this 
+are determined by minimizing the cost function. 
+\subsubsection{XGBoost}
+The boosting method used in this 
 project is a specialization of Eq.~\eqref{eq:fs_fit} to a particularly chosen
 loss function.  
 % LLM [1] - Correction and editing
@@ -100,7 +102,7 @@ equals differentiation and optimization, and for boosting the method is
 \textit{functional gradient descent}; gradient descent performed in function space.
 And the loss function is chosen for the particular problem, usually squared error for
 regression and logistic loss and cross entropy for classification. In this project
-the loss function is softmax cross entropy (multinomial log loss), since we are dealing
+the loss function is softmax cross entropy, since we are dealing
 with multiple classes. 
 While gradient boosting uses the first derivative of the loss, XGBoost expands
 the loss to second order around the current prediction. 
@@ -128,7 +130,6 @@ equation of the tree:
     \Omega (f) = \gamma T + \frac{1}{2}\lambda\sum_{j=1}^{T}w_j^2
     \label{eq:Penalty}
 \end{equation}
-\subsubsection{XGBoost}
 The second expression in eq.~\eqref{eq:Optimize} is the score for a tree structure 
 - the smaller the better - and it gives a principled splitting criterion.  
 Splitting a leaf into left and right parts changes the score by
