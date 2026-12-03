@@ -42,7 +42,51 @@ values (pictures) with true class $j$ predicted as class $k$.
     \end{array}
     \label{eq:confusion9}    
 \end{equation}
-The diagonal holds the true positive (TP) values for each class.  
-The false negative values for each class $k$ is the full row for that class except $k=j$.  
-The false positive for each class $k$ is the full column for that class except $k=j$. 
-The true negative for each class $k$ is the rest: all elements where the model predicts that the element is not in class $k$. 
+TP: The diagonal holds the true positive values for each class.  
+
+FN: The false negative values for each class $k$ is the full row for that class except $k=j$.    
+
+FP: The false positive for each class $k$ is the full column for that class except $k=j$.  
+
+TN: The true negative for each class $k$ is the rest: all elements where the model predicts that the element is not in class $k$; 
+even though the classification is wrong, it is counted as a true negative if it is true that the class is not $k$.   
+
+Accuracy is the fraction correctly classified , with n data points the equation is:
+\begin{equation}
+    \text{accuracy} = \frac{TP + TN}{TP + TN + FP + FN} = \frac{1}{n}\sum_{i=1}^{n}I(y_i = \tilde{y_i})
+\end{equation}
+Here $y$ are the true values and $\tilde{y}$ are the predicted values, I is the \textit{indicator function}; 1 if $y_i = \tilde{y_i}$ is true, 0 otherwise. 
+Accuracy is the right measure when the classes are balanced and the two kinds of error are equally costly, for this project this is true: \ref{sec:theory-data}. 
+There are 10 classes in this project with an equal amount of data, such that guessing would suffice to an accuracy of $10\%$.
+Seperating the two kinds of error gives 
+\begin{equation}
+    \text{precision} = \frac{TP}{TP + FP}, \qquad \text{recall} = \frac{TP}{TP + FN}
+    \label{eq:2error}
+\end{equation}
+Precision asks, of the samples flagged positive, what fraction really were?  
+Recall asks, of the samples that really were positive, what fraction did we find? 
+The two trade off against each other: lowering the decision treshold (usually 0.5, above gives 1 below gives 0) flags more samples, 
+recall rises and precision falls. The harmonic mean of the two is the usual compromise.
+\begin{equation}
+    F_1 = 2\frac{\text{precision}\cdot \text{recall}}{\text{precision} + \text{recall}}
+    \label{eq:harmonicmean}
+\end{equation}
+Since the output of the classification model are probabilies, the decision treshold is ours to choose, and a fair 
+assessment should not depend on one arbitrary choice. 
+The \textit{reciever operating characteristic} (ROC) curve plots the true postitive rate $TP / (TP + FN)$ (recall),
+against the false positive rate $FP/(FP + TN)$, as the treshold sweeps from one to zero.  
+A perfect classifier passes through the top-left corner, a classifier that ranks at random gives the diagonal; guessing. 
+The area under the curve, the \textit{AUC}, summarises the whole sweep in a single number, and it has a clean interpretation:
+it is the probability that a random chosen positive sample recieves a higher score than a randomly chosen negative one. 
+For example an AUC of 0.5 is chance and 1.0 is perfect. Since AUC depends only on the ranking, it is insensitive to class imbalance.
+The ranking is the models score on each sample, we want a positive sample, and thus we want the ranking of the positive samples
+to be above the ranking of the negative samples, for a good model. Since the AUC is the area under the curve, which spans 
+over the whole decision treshold, it is independent on the decision treshold.  
+The last measure of quality is the log loss, which equals the \eqref{eq:CrossEntropy}, which uses the predicted probabilites
+\eqref{eq:Softmax}; since $y_ik$ are the one hot encoded values, it is zero for negative samples, and it only adds up 
+the positive samples of each class, and takes the negative logarithm, this gives a good baseline for guessing; 
+an equal probability for each class gives $-log \frac{1}{10} = log10 = 2.3$. 
+\cite[p.156-166]{LectureNotes}
+
+
+
