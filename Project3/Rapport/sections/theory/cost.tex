@@ -92,7 +92,7 @@ every score, one subtracts the largest before exponentiating:
 \end{equation}
 The corresponding cost function is the multiclass cross-entropy, which is defined as
 \begin{equation}
-    C(\bm{\Theta}) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i)
+    C(\bm{\theta}) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i)
     \label{eq:CrossEntropy}
 \end{equation}
 Summed over all samples $i$ and classes $k$, where $y_{ik}$ is the \text{one-hot encoded} label for sample $i$ and class $k$.
@@ -114,13 +114,19 @@ design matrix $\bm{X}$ transposed against the residuals.
 
 % Denne delen må jeg skrive om, og tilpasse til koden min. Eller skal jeg legge den til i FFNN. 
 % LR, FFNN, XGBoost, CNN. 
+\subsubsection{Ridge penalty}
 Including the L2 penalty, the cost function becomes
 \begin{equation}
-    C(\bm{\Theta}) = \text{cross entropy} + \lambda||\bm{\Theta}||_2^2 
-    \label{eq:CrossentropyL2}
+    C(\bm{\theta}) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i) + \lambda ||\bm{\theta}||^2
+    \label{eq:RidgeCrossEntropy}
 \end{equation}
-The L2 penalty punishes large weight parameters and reduces overfitting. 
-For the 
+The L2 penalty punishes large weight parameters and reduces overfitting. The gradient equals
+\begin{equation}
+    \frac{\partial C}{\partial \bm{\theta}_k} = -\bm{X}^T(\bm{y}_k - \bm{p}_k) + 2 \lambda \bm{\theta}
+    \label{eq:RCrossEntropyGradient}
+\end{equation}
+Punishing the parameters $\theta$ - which depend on the chosen model, by varying the penalty $\lambda$.
+% Jeg bør nevne noe om parameteren theta hva den betyr for de ulike modellene
 
 
 

@@ -9,3 +9,40 @@
     \item LogLoss
     \item Accuracy
 \end{itemize}
+
+% 5.10 Measuring the quality of a classifier: 164-166
+We need measures appropriate to discrete outcomes, and no single number will do
+to measure the quality of a model, we need different measures which will be explained.
+The first is the \text{confusion matrix}. 
+For simplicity the confusion matrix will be explained for two classes, giving a $2 \times 2$ matrix,
+cross-tabulating the true label against the predicted gives four counts:
+\begin{equation}
+    \begin{array}{l|cc}
+                        & \text{predicted 1} & \text{predicted 0} \\
+    \hline
+    \text{true 1}       & \mathrm{TP}        & \mathrm{FN} \\
+    \text{true 0}       & \mathrm{FP}        & \mathrm{TN}
+    \end{array}
+    \label{eq:confusion2}
+\end{equation} 
+The true positives, false negatives, false positives and true negatives. 
+Expanding for 10 classes would give a $10 \times 10$ matrix, but now the classes 
+cannot be directly represented binarily as above, we  must calculate  TP, FN, FP and TN
+for \textit{each class}.  
+Each element $C_{jk}$ in the matrix with row $j$ and column $k$, for $(j,k) \in [0,9]$ is the number of 
+values (pictures) with true class $j$ predicted as class $k$. 
+\begin{equation}
+    \begin{array}{l|cccc}
+                        & \text{pred. } 0 & \text{pred. } 1 & \cdots & \text{pred. } 9 \\
+    \hline
+    \text{true } 0      & C_{00}          & C_{01}          & \cdots & C_{09} \\
+    \text{true } 1      & C_{10}          & C_{11}          & \cdots & C_{19} \\
+    \vdots              & \vdots          & \vdots          & \ddots & \vdots \\ 
+    \text{true } 9      & C_{90}          & C_{91}          & \cdots & C_{99} 
+    \end{array}
+    \label{eq:confusion9}    
+\end{equation}
+The diagonal holds the true positive (TP) values for each class.  
+The false negative values for each class $k$ is the full row for that class except $k=j$.  
+The false positive for each class $k$ is the full column for that class except $k=j$. 
+The true negative for each class $k$ is the rest: all elements where the model predicts that the element is not in class $k$. 

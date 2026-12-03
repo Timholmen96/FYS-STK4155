@@ -1,0 +1,15 @@
+% !TEX root = Project3/Rapport/Project3.tex
+\subsection{Logistic Regression}
+\label{sec:theory-lr}
+Logistic regression is a neural network with no hidden layers, and serves as a baseline for the 
+feed forward neural network and the convolutional neural netoworks.For a binary classifier, the sigmoid function
+would suffice as an output function, giving an output between (0,1) so it can be read as a probability. 
+For multiple classes, as explained in \ref{sec:theory-Cost}, the output function is the softmax, which 
+is variant of the sigmoid function for multiple classes. The cost function \eqref{eq:CrossEntropy} 
+followed from the model, with the maximum likelyhood argument with \text{Bernoulli}, producing 
+the cross entropy. The L2 penalty associated with ridge regression carry over to the cost function unchanged. 
+\cite[p.~169]{LectureNotes}
+%Some penalty is necessary when the classes are linearly seperable. Since logistic regression is a 
+%linear classifier, if the classes are not linearly separable, the logistic regession can never reach
+%100$\%$ accuracy, since some images will land on the wrong side of the drawn planes that separate them.
+% Dette er et dypere tema: Covers theorem

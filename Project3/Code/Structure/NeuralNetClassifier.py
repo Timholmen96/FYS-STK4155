@@ -17,7 +17,7 @@ class NeuralNetClassifier(BaseEstimator, ClassifierMixin):
     hidden=(64,), activation="relu", 
     gamma=0.1, lmbd=0.0, 
     penalty=None, method = "plain",
-    epochs=100, batch_size=20, # batch_size var 100 
+    epochs=100, batch_size=20, # 
     seed=2026, dtype="float64"): # [Changed 2026-11-17] Added: dtype
         self.hidden = hidden
         self.activation = activation
@@ -39,7 +39,6 @@ class NeuralNetClassifier(BaseEstimator, ClassifierMixin):
         self.classes_, class_indices = np.unique(y, return_inverse=True) # AI assisted
         n_classes = len(self.classes_) #AI assisted
 
-        # Én rad per datapunkt, én kolonne per klasse.
         # AI assisted: Onehot encoding, Right form for cross entropy 
         targets = np.eye(n_classes)[class_indices] 
         
