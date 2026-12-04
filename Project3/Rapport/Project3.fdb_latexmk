@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex Project3"] 1796409255.38203 "Project3.aux" "Project3.bbl" "Project3" 1796409258.72316 0
-  "./Project3Notes.bib" 1796409257.78391 105 80595bdd06aff168c391c5d1e4c919e5 ""
-  "./References.bib" 1796314402.46035 31351 a1de0790ea4469f225e4c445e378ddbf ""
+["bibtex Project3"] 1796410452.48159 "Project3.aux" "Project3.bbl" "Project3" 1796410452.7813 0
+  "./Project3Notes.bib" 1796409908.5581 105 80595bdd06aff168c391c5d1e4c919e5 ""
+  "./References.bib" 1796410361.81036 6057 ea5bf723e3d4a80dbbd688c549dbde40 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/revtex4-1/apsrmp4-1.bst" 1602107945 71748 f711d7df172771f6dc44f5fb891e6757 ""
-  "Project3.aux" 1796409257.77531 11293 00d0cf14e5d24f3fd8c8cfc0d995c328 "pdflatex"
+  "Project3.aux" 1796409908.55026 11293 95bfc38246bf6ad96eb475bdbb1357fa "pdflatex"
   (generated)
   "Project3.bbl"
   "Project3.blg"
   (rewritten before read)
-["pdflatex"] 1796409255.84654 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796409258.72376 0
-  "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" 1795085203.52532 2661 c23c9534a5fb74877b4223c347d6dc09 ""
+["pdflatex"] 1796409906.97918 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796410452.78151 0
+  "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" 1796409538.28629 2811 b5ee865f1d97afd57e681ecdc1c170fd ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -98,6 +98,9 @@
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty" 1593379760 20089 80423eac55aa175305d35b49e04fe23b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty" 1575152242 21514 b7557edcee22835ef6b03ede1802dad4 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty" 1576624663 7008 f92eaa0a3872ed622bbf538217cd2ab7 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty" 1160617237 26750 ce139c05a983e19ddca355b43e29c395 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty" 1160617237 3457 d9077efe6b74c5a094199256af8d7d9a ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty" 1251330371 3249 15763257e50278eef5db1952ccde229c ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty" 1359763108 5949 3f3fd50a8cc94c3d4cbf4fc66cd3df1c ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty" 1359763108 13829 94730e64147574077f8ecfea9bb69af4 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd" 1359763108 961 6518c6525a34feb5e8250ffa91731cff ""
@@ -107,6 +110,7 @@
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty" 1761946296 88471 b1bb09142edddebd46ba986341b867bd ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty" 1748806692 4474 c510a88aa5f51b8c773b50a7ee92befd ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty" 1748806692 2444 9983e1d0683f102e3b190c64a49313aa ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty" 1748806692 5525 1593ca62a2554dd7423fc8a4e5a82125 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty" 1738182759 5048 0270515b828149155424600fd2d58ac5 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty" 1579038678 6078 f1cb470c9199e7110a27851508ed7a5c ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/capt-of/capt-of.sty" 1264379041 1311 063f8536a047a2d9cb1803321f793f37 ""
@@ -114,6 +118,7 @@
   "/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf.sty" 1579991033 4393 47f27fd4d95928d20b1885ba77de11d2 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty" 1759437024 46885 8953c67ffba03252c6090aa19568b8ba ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty" 1137110151 6749 16d2656a1984957e674b149555f1ea1d ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg" 1459978653 1213 620bba36b25224fa9b7e1ccb4ecb76fd ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def" 1759176675 19626 23e2822b9b2b5005f4c549ca98b9334d ""
@@ -170,10 +175,10 @@
   "Figures/Fig8_5.png" 1796389427.84966 45870 06364a48ff91a7d458aa204d94c9e666 ""
   "Figures/Fig8_6.png" 1794054281.02959 39779 9f8217c976a5d3a1e5743496e8939e00 ""
   "Figures/Neuron.png" 1796383844.63245 20504 45a72a62fd4c1b677c240cc8183ab0ea ""
-  "Project3.aux" 1796409257.77531 11293 00d0cf14e5d24f3fd8c8cfc0d995c328 "pdflatex"
-  "Project3.bbl" 1796409255.83284 3050 4ff4c112b9b985ad8e5b34e8c30488a7 "bibtex Project3"
-  "Project3.out" 1796409257.78265 5144 68324623d18d5476b6444d9492efb7bb "pdflatex"
-  "Project3.tex" 1795085203.52532 2661 c23c9534a5fb74877b4223c347d6dc09 ""
+  "Project3.aux" 1796409908.55026 11293 95bfc38246bf6ad96eb475bdbb1357fa "pdflatex"
+  "Project3.bbl" 1796410452.75013 3050 4ff4c112b9b985ad8e5b34e8c30488a7 "bibtex Project3"
+  "Project3.out" 1796409908.5575 5144 68324623d18d5476b6444d9492efb7bb "pdflatex"
+  "Project3.tex" 1796409538.28629 2811 b5ee865f1d97afd57e681ecdc1c170fd ""
   "Results/data/examples.png" 1795108671.89159 301700 e06a96d88aead1d1eab0ed1c5f2f7cf7 ""
   "sections/appendix.tex" 1795513398.34397 1599 39770b08878408e178aac75e7372e781 ""
   "sections/conclusion.tex" 1795084821.49023 44 b0629f1731e82555da7c298cf107015a ""
@@ -186,7 +191,7 @@
   "sections/theory/cnn.tex" 1796385213.00838 430 42894de8f6008aafdc090f6bd026374b ""
   "sections/theory/cost.tex" 1796407188.99829 6953 e93a636a93c6ac82f61b12be63a99416 ""
   "sections/theory/data.tex" 1796161190.52232 1791 364b99432494a1411ef938f6bea1fc3d ""
-  "sections/theory/ffnn.tex" 1796409251.4697 11647 02ddad82ab8c90b20743ba1c1d4720da ""
+  "sections/theory/ffnn.tex" 1796409900.78166 11721 f066a9d02ca9ba54ab889ed4c5ae9655 ""
   "sections/theory/moq.tex" 1796328048.35002 5515 c7d3648ca3b5bdaa947d23d34c7744dd ""
   "sections/theory/optimization.tex" 1796374733.66735 4054 84897465e5c423cefc39c60a02b6211c ""
   (generated)

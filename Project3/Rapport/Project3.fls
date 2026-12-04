@@ -115,6 +115,16 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/capt-of/capt-of.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/capt-of/capt-of.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/textpos/textpos.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/textpos/textpos.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
