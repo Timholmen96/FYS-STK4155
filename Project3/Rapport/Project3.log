@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.14)  3 DEC 2026 21:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.14)  4 DEC 2026 11:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -502,10 +502,10 @@ File: Results/data/examples.png Graphic file (type png)
 <use Results/data/examples.png>
 Package pdftex.def Info: Results/data/examples.png  used on input line 12.
 (pdftex.def)             Requested size: 246.0pt x 255.54832pt.
-) (./sections/theory/cost.tex [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <./Results/data/examples.png>]) (./sections/theory/optimization.tex [2]) (./sections/theory/lr.tex) (./sections/theory/ffnn.tex) (./sections/theory/cnn.tex) (./sections/theory/boosting.tex [3] [4]) (./sections/theory/moq.tex [5{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}])) (./sections/methods.tex) (./sections/results.tex) (./sections/discussion.tex) (./sections/conclusion.tex) (./sections/appendix.tex
+) (./sections/theory/cost.tex [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <./Results/data/examples.png>]) (./sections/theory/optimization.tex [2]) (./sections/theory/ffnn.tex) (./sections/theory/cnn.tex [3]) (./sections/theory/boosting.tex [4]) (./sections/theory/moq.tex [5{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}])) (./sections/methods.tex) (./sections/results.tex) (./sections/discussion.tex) (./sections/conclusion.tex) (./sections/appendix.tex
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 35.
-) (./Project3.bbl) [6] (./Project3.aux)
+) (./Project3.bbl [6]) [7] (./Project3.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -514,18 +514,18 @@ Package rerunfilecheck Info: File `Project3.out' has not changed.
 (rerunfilecheck)             Checksum: B0B95C9AD7B78D8D90AAC8A40D3F95BE;4548.
  ) 
 Here is how much of TeX's memory you used:
- 14628 strings out of 467525
- 221438 string characters out of 5418982
- 671518 words of memory out of 5000000
- 43197 multiletter control sequences out of 15000+600000
+ 14621 strings out of 467525
+ 221243 string characters out of 5418982
+ 669518 words of memory out of 5000000
+ 43192 multiletter control sequences out of 15000+600000
  637515 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  71i,9n,79p,707b,540s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on Project3.pdf (6 pages, 737157 bytes).
+Output written on Project3.pdf (7 pages, 739682 bytes).
 PDF statistics:
- 367 PDF objects out of 1000 (max. 8388607)
- 309 compressed objects within 4 object streams
- 69 named destinations out of 1000 (max. 500000)
+ 379 PDF objects out of 1000 (max. 8388607)
+ 320 compressed objects within 4 object streams
+ 70 named destinations out of 1000 (max. 500000)
  262 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -6,9 +6,11 @@ Almost every problem in machine learning begins with a data set $\bm{X}$, a mode
 depending on parameters $\bm{\theta}$, and a cost function $C(\bm{X}, g(\Theta))$ measuring how badly the 
 model explains the data. The model is fitted by finding the $\bm{\theta}$ that minimises the cost function.
 This is done by finding the gradient of the cost function, and finding the point where the gradient
-has its smallest value. The process of finding this minima numerically is called optimization.
+has its smallest value. Logistic regression, neural networks and gradient boosting methods have no
+closed form solution, thus the problem of finding the minima must be solved numerically; optimization.
 The method used for optimization in this project is stochastic gradient descent, 
-with the adaptive step method \text{Adam}. 
+with the adaptive step method \text{Adam} (adaptive moment estimation). 
+This section will explain stochastic gradient descent and adam.
 \subsubsection{Stochastic gradient descent} 
 A function decreases fastests in the direction of its negative gradient. 
 With a function $F(x)$, data point $x_k$ and a step size $\gamma_k$,
@@ -35,7 +37,7 @@ with $M=1$ this is strict stochastic gradient descent.
 % Delen over og under er jeg ikke helt fornøyd med, vil også ha \subsubsection{Adam}
 The step size, or learning rate $\gamma_j$ is constant in the equation \eqref{eq:sgd} above. 
 The gradient descent takes the same step in every direction, but the cost function does not curve equally 
-in every direction, this mismatch is a problem. The adaptive step method \textbf{Adam} (adaptive moment estimation) 
+in every direction, this mismatch is a problem. The adaptive step method \textbf{Adam} 
 solves this problem by making the learning rate adaptive, it
 runs averages of the first and second moment of the gradient: 
 it smoothes the gradient $m_t = \beta_1 m_{t-1} + (1-\beta_1) \nabla C_i (\bm{\theta_{t}})$,

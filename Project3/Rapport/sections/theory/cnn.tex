@@ -1,3 +1,7 @@
 % !TEX root = Project3/Rapport/Project3.tex
 \subsection{CNN}
 \label{sec:theory-cnn}
+Convolutional networks replace full connectivity by a small kernel (mask / filter)
+slid across the input, so that each unit sees only a local patch and the weights are
+shared across positions; this encodes translation invariance and drastically reduces
+the parameter count, which is why they dominate image processing. \cite[p.~230]{LectureNotes}

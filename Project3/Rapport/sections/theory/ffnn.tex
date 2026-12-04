@@ -1,3 +1,58 @@
 % !TEX root = Project3/Rapport/Project3.tex
+\subsection{Logistic Regression}
+\label{sec:theory-lr}
+
+Logistic regression is a neural network with no hidden layers, and serves as a baseline for the 
+neural netoworks.For a binary classifier, the sigmoid function
+would suffice as an output function, giving an output between (0,1) so it can be read as a probability. 
+For multiple classes, the output function is the softmax, which 
+is a variant of the sigmoid function for multiple classes; with two classes it reduces to the sigmoid. 
+The cost function \eqref{eq:CrossEntropy} followed from the model, 
+with the maximum likelyhood argument with \text{Bernoulli}, producing 
+the cross entropy. The L2 penalty associated with ridge regression carry over to the cost function unchanged. 
+\cite[p.~169]{LectureNotes} 
+% Jeg klarer ikke forklare mer om Logistisk regresjon
+Defining the vector $\bm{y}$ of the $n$ labels, the $n \times p$ design matrix $\bm{X}$ containint the inputs 
+including a column of ones, and the vector $\bm{p}$ of fitted probabilites with entries $p_i = p(y_i = 1 | \bm{x_i, \theta})$ 
+the derivative of the cost function is \eqref{eq:CrossEntropyGradient}. Comparing with linear regression, 
+the linear prediction $\bm{X\theta}$ has been replaced by the probability $\bm{p} = \sigma(\bm{X\theta})$. Both models 
+are generalised linear models; the linear predictor is passed through a function, for logistic regression
+the sigmoid for binary classification and softmax for multiple classification. Setting \eqref{eq:CrossEntropyGradient}
+to zero does not yield a formula for $\hat{\bm{\theta}}$: the unkown appears inside the non-linear function $\bm{p} = \sigma(\bm{X\theta})$,
+and no rearrangement extracts it. This is the reason this problem must be solved numerically, es explained in \ref{sec:theory-optimization}.
+\cite[p.~153-154]{LectureNotes}
+% Hessian- > Convex + Closed form
 \subsection{Feed forward neural network}
 \label{sec:theory-ffnn}
+A neural network is logistic regression with hidden layers; the linear predictor $\bm{x}^T\bm{\theta}$ is a single
+artificial neuron, its sigmoid / softmax is that neurons activation function, and its cross entropy is the loss used 
+to train classification networks throughout deep learning. For neural networks, hidden layers with its  own artificial neurons
+are placed between the input $\bm{x}$ and the output $\sigma{\bm{x\theta}}$, the features $\theta$ of the hidden layers 
+are the values which are learning during optimization, with the goal of minimizing the difference between the 
+output values $\tilde{\bm{y}} = \bm{p} = \sigma(\bm{X\theta})$ and the target values $y$.  
+% Artificial neuron
+The artificial neuron takes several inputs, forms a weighted sum, adds a bias and passes the result 
+through a non-linear function. Writing the inputs as $x_i$, the weights as $w_i$ and the bias as $b$,
+the output $a$ of a neuron is 
+\begin{equation}
+    a = f(\sum_{i=1}^{n}w_ix_i + b) = a(z), \quad z = \sum_{i=1}^{n}w_ix_i + b. % Should i call it y as in lecturenotes?
+    \label{eq:Neuron}
+\end{equation}
+Here f is the \textit{activation function} and z the \textit{pre-activation}. 
+The bias acts as an intercept, so the neuron is not constrained to pass through the origin. 
+\begin{figure}[!htbp]
+    \centering
+    includegraphics[widht=\lindewidth]{Figures/Fig8_6.png}
+    \caption{T}
+    \label{fig:The artificial neuron of \eqref{eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}
+\end{figure}
+With a network of such artifical neurons the data $x_i$ is fed into the first layer and the output of one layer is
+the input of the next all the way to the output function. The layers between the input $x_i$ and the output \textit{a} are the \textit{hidden layers}. 
+A neural network is \textit{fully connected} when each neuron recieves 
+a weighted sum of the outputs of all neurons in the previous layers, and \textit{feed-forward} when the
+connections carry information in one direction only, from input to output. 
+A fully connected feed-forward network with an input layer, one or more hidden layers and an output layer, whose
+neurons carry non-linear activation functions, is called a \textit{multilayer perceptron} (MLP). 
+% This is the architecture this project will use, which will be explained. 
+% Penalty only affects the weight
+

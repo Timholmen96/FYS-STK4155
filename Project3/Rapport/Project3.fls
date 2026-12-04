@@ -252,11 +252,6 @@ INPUT sections/theory/optimization.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/euler/eurb10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/euler/eurb7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/euler/eurb5.tfm
-INPUT ./sections/theory/lr.tex
-INPUT ./sections/theory/lr.tex
-INPUT ./sections/theory/lr.tex
-INPUT ./sections/theory/lr.tex
-INPUT sections/theory/lr.tex
 INPUT ./sections/theory/ffnn.tex
 INPUT ./sections/theory/ffnn.tex
 INPUT ./sections/theory/ffnn.tex
