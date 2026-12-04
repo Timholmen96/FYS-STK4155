@@ -66,44 +66,43 @@
 \newlabel{fig:node}{{4}{4}{A single node $j$ og layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ fo form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l-1$ through the weights $w_{jk}^{l+1}$}{figure.4}{}}
 \citation{LectureNotes}
 \citation{LectureNotes}
-\citation{LectureNotes}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Backpropagation}{5}{section*.18}\protected@file@percent }
 \newlabel{eq:NN_Opt}{{21}{5}{}{equation.21}{}}
 \newlabel{eq:NN_cost}{{22}{5}{}{equation.22}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Backward pass: The error $\delta _j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f`(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }}{5}{figure.5}\protected@file@percent }
-\newlabel{fig:Backprop}{{5}{5}{Backward pass: The error $\delta _j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f`(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself}{figure.5}{}}
-\newlabel{eq:backprop}{{23}{5}{}{equation.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Backward pass: The error $\delta _j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f'(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }}{5}{figure.5}\protected@file@percent }
+\newlabel{fig:Backprop}{{5}{5}{Backward pass: The error $\delta _j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f'(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself}{figure.5}{}}
+\newlabel{eq:error_last}{{23}{5}{}{equation.23}{}}
+\newlabel{eq:error_layer}{{24}{5}{}{equation.24}{}}
+\newlabel{eq:backprop}{{25}{5}{}{equation.25}{}}
+\newlabel{eq:weightgrad}{{26}{5}{}{equation.26}{}}
+\newlabel{eq:biasgrad}{{27}{5}{}{equation.27}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {G}CNN}{5}{section*.19}\protected@file@percent }
 \newlabel{sec:theory-cnn}{{II.G}{5}{}{section*.19}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {H}Decision trees with gradient boosting}{5}{section*.20}\protected@file@percent }
-\newlabel{sec:theory-xgboost}{{II.H}{5}{}{section*.20}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{5}{section*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{5}{section*.22}\protected@file@percent }
 \citation{LectureNotes}
-\newlabel{eq:Gini}{{24}{6}{}{equation.24}{}}
+\citation{LectureNotes}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H}Decision trees with gradient boosting}{6}{section*.20}\protected@file@percent }
+\newlabel{sec:theory-xgboost}{{II.H}{6}{}{section*.20}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{6}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{6}{section*.22}\protected@file@percent }
+\newlabel{eq:Gini}{{30}{6}{}{equation.30}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Gradientboost}{6}{section*.23}\protected@file@percent }
-\newlabel{eq: tree_basis}{{25}{6}{}{equation.25}{}}
-\newlabel{eq:fs_fit}{{26}{6}{}{equation.26}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{6}{section*.24}\protected@file@percent }
-\newlabel{eq:Cost_XG}{{27}{6}{}{equation.27}{}}
-\newlabel{eq:Optimize}{{28}{6}{}{equation.28}{}}
 \citation{LectureNotes}
 \citation{chenXGBoostScalableTree2016}
-\citation{LectureNotes}
-\newlabel{eq:Penalty}{{29}{7}{}{equation.29}{}}
-\newlabel{eq:XGGain}{{30}{7}{}{equation.30}{}}
+\newlabel{eq: tree_basis}{{31}{7}{}{equation.31}{}}
+\newlabel{eq:fs_fit}{{32}{7}{}{equation.32}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{7}{section*.24}\protected@file@percent }
+\newlabel{eq:Cost_XG}{{33}{7}{}{equation.33}{}}
+\newlabel{eq:Optimize}{{34}{7}{}{equation.34}{}}
+\newlabel{eq:Penalty}{{35}{7}{}{equation.35}{}}
+\newlabel{eq:XGGain}{{36}{7}{}{equation.36}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {I}Measures of quality}{7}{section*.25}\protected@file@percent }
 \newlabel{sec:theory-moq}{{II.I}{7}{}{section*.25}{}}
-\newlabel{eq:confusion2}{{31}{7}{}{equation.31}{}}
-\newlabel{eq:confusion9}{{32}{7}{}{equation.32}{}}
-\newlabel{eq:2error}{{34}{7}{}{equation.34}{}}
-\newlabel{eq:harmonicmean}{{35}{7}{}{equation.35}{}}
+\newlabel{eq:confusion2}{{37}{7}{}{equation.37}{}}
+\newlabel{eq:confusion9}{{38}{7}{}{equation.38}{}}
+\citation{LectureNotes}
 \bibdata{Project3Notes,References}
-\bibcite{chenXGBoostScalableTree2016}{{1}{2016}{{Chen\ and\ Guestrin}}{{}}}
-\bibcite{LectureNotes}{{2}{2016}{{{Hjorth-Jensen}}}{{}}}
-\bibstyle{apsrmp4-1}
-\citation{REVTEX41Control}
-\citation{apsrev41Control}
+\newlabel{eq:2error}{{40}{8}{}{equation.40}{}}
+\newlabel{eq:harmonicmean}{{41}{8}{}{equation.41}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{8}{section*.26}\protected@file@percent }
 \newlabel{sec:methods}{{III}{8}{}{section*.26}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{8}{section*.27}\protected@file@percent }
@@ -117,8 +116,13 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {1}Tools used}{8}{section*.31}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2}Text contributions}{8}{section*.32}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3}Code contributions}{8}{section*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{8}{section*.34}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {}References}{8}{section*.35}\protected@file@percent }
-\newlabel{LastBibItem}{{2}{8}{}{section*.35}{}}
-\newlabel{LastPage}{{}{8}{}{}{}}
-\gdef \@abspage@last{8}
+\bibcite{chenXGBoostScalableTree2016}{{1}{2016}{{Chen\ and\ Guestrin}}{{}}}
+\bibcite{LectureNotes}{{2}{2016}{{{Hjorth-Jensen}}}{{}}}
+\bibstyle{apsrmp4-1}
+\citation{REVTEX41Control}
+\citation{apsrev41Control}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{9}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {}References}{9}{section*.35}\protected@file@percent }
+\newlabel{LastBibItem}{{2}{9}{}{section*.35}{}}
+\newlabel{LastPage}{{}{9}{}{}{}}
+\gdef \@abspage@last{9}

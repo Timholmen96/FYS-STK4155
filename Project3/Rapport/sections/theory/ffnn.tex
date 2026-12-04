@@ -116,15 +116,57 @@ from the cost function comparing the output values $a^L$ and target values, thro
 \begin{figure}[!htbp]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig8_10.png}
-    \caption{Backward pass: The error $\delta_j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f`(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }
+    \caption{Backward pass: The error $\delta_j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f'(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }
     \label{fig:Backprop}
 \end{figure}
 \FloatBarrier
-The backpropagation equation is:
+The error at a layer is the error at the layer before, pulled back through the 
+transpose of the weights and modulated by the local derivative of the activation $f$.
+All errors follow from the error of the output layer.  
+% Jeg må forklare delta, da går jeg bakover i kapitlet; hvordan er det en error?
+The error of node $j$ in the output layer is defined as
 \begin{equation}
-    \delta_j^l = \big(\sum_{k}\delta_k^{l+1}w_{jk}^{l+1}\big) f'(z_j^l), \quad \bm{\delta^l} = \big(\bm{W}^{l+1} \bm{\delta^{l+1}}\big) \odot f'(z^l)
+    \delta_j^L = f'(z_j^L) \frac{\partial C}{\partial a_j^L}, \quad \text{vector form:} \quad \bm{\delta}^L = f'(\bm{z}^L) \odot \frac{\partial C}{\partial \bm{a}^L}
+    \label{eq:error_last}
+\end{equation} 
+The error for a general layer is defined as 
+\begin{equation}
+    \delta_j^l = \sum_{k}\frac{\partial C}{\partial z_k^{l+1}}\frac{\partial z_k^{l+1}}{\partial z_j^l} = \sum_{k} \delta_k^{l+1} \frac{\partial z_k^{l+1}}{\partial z_j^l}
+    \label{eq:error_layer}
+\end{equation}
+Since $z_k^{l+1} = \sum_{i}w_{ik}^{l+1}a_i^l + b_k^{l+1}$ and
+$a_i^l = f(z_i^l)$ we obtain $\partial z_k^{l+1} / \partial z_j^l = w_{jk}^{l+1}f'(z_j^l)$, 
+which gives the backpropagation equation;
+\begin{equation}
+    \delta_j^l = \big(\sum_{k}\delta_k^{l+1}w_{jk}^{l+1}\big) f'(z_j^l), \quad \bm{\delta^l} = \big(\bm{W}^{l+1} \bm{\delta^{l+1}}\big) \odot f'(\bm{z}^l)
     \label{eq:backprop}
 \end{equation}
-The array at a layer is the error at the layer before, pulled back thourgh the 
-transpose of the weights and modulated by the local derivative of the activation $f$. 
-% Jeg må forklare delta, da går jeg bakover i kapitlet; hvordan er det en error?
+Deriving the cost function \eqref{eq:CrossEntropy} gradient with respect to $b$ and $w$ gives, 
+\begin{equation}
+    \frac{\partial C}{\partial w_{ij}^l} = \delta_j^l a_i^{l-1}
+    \label{eq:weightgrad}
+\end{equation}
+\begin{equation}
+    \frac{\partial C}{\partial b_j^l} = \delta_j^l
+    \label{eq:biasgrad}
+\end{equation}
+Calculating the gradients of the cost function for one sample;
+Eq. \eqref{eq:error_last} starts the recursion at the output, Eq. \eqref{eq:error_layer} carries it backwards through the 
+network, and Eq. \eqref{eq:biasgrad} and \eqref{eq:weightgrad} convert the errors into the gradients we want. 
+Every quantity on the right is already available: $z^l$ and $\bm{a}^L$ were computed during the forward pass, and 
+$f'$ is a cheap element-wise function. For this project $f$ is chosen as the sigmoid function \eqref{eq:Sigmoid} and the relu function \eqref{eq:Softmax}
+in the hidden layers, respectively, and the output layer has the softmax function \eqref{eq:Softmax}. 
+The cost function is the \eqref{eq:CrossEntropy} as explained above. 
+With a softmax output function and the multiclass cross entropy, the derivative of the softmax $f'({z}^L)$ and 
+the derivative of the logarithm cancel, such that the output error is simply the prediction minus target, with no factor 
+of $f'$ to shrink it. Thus with softmax and cross entropy, the error can be written:
+\begin{equation}
+    \bm{\delta}^L = \bm{a}^L - \bm{y}
+\end{equation}
+And the gradient of the cost function wrt $b$ and $w$ in the output layer become simply:
+\begin{equation}
+    \frac{\partial C}{\partial w_{ij}^L} = a_i^{L-1} \bm{a}^L - \bm{y} , \qquad \frac{\partial C}{\partial b_j^L} = (\bm{a}^L - \bm{y})
+\end{equation}
+This is the deeper reason for pairing the softmax with the cross entropy.
+
+\subsection{The Algorithm}

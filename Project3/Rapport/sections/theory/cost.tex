@@ -92,10 +92,11 @@ every score, one subtracts the largest before exponentiating:
 \end{equation}
 The corresponding cost function is the multiclass cross-entropy, which is defined as
 \begin{equation}
-    C(\bm{\theta}) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i)
+    C(\bm{\theta}) = -\frac{1}{n}\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i)
     \label{eq:CrossEntropy}
 \end{equation}
-Summed over all samples $i$ and classes $k$, where $y_{ik}$ is the \text{one-hot encoded} label for sample $i$ and class $k$.
+Summed over all samples $i$ and classes $k$, divided by the number of samples $n$ to obtain the average.
+where $y_{ik}$ is the \text{one-hot encoded} label for sample $i$ and class $k$.
 \begin{equation}
     y_{ik} = \begin{cases}
         1 & \text{if sample } i \text{ belongs to class } k \\
@@ -105,7 +106,7 @@ Summed over all samples $i$ and classes $k$, where $y_{ik}$ is the \text{one-hot
 \end{equation}
 The gradient of the cost function with respect to the parameters $\bm{\theta}_k$ is given by
 \begin{equation}
-    \frac{\partial C}{\partial \bm{\theta}_k} = -\bm{X}^T(\bm{y}_k - \bm{p}_k)
+    \frac{\partial C}{\partial \bm{\theta}_k} = -\frac{1}{n}\bm{X}^T(\bm{y}_k - \bm{p}_k)
     \label{eq:CrossEntropyGradient}
 \end{equation}
 Where $\bm{y}_k$ and $\bm{p}_k$ are the columns of the one-hot tragets and of the predicted probabilities for class $k$, respectively:
@@ -121,8 +122,7 @@ Including the L2 squared penalty, as the ridge penalty, the cost function become
     C(\bm{\theta}) = -\frac{1}{n}\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i) + \lambda \|\bm{\theta}\|_2^2
     \label{eq:RidgeCrossEntropy}
 \end{equation}
-The L2 penalty punishes large weight parameters and reduces overfitting. The cost is the average over all data points, thus it 
-is divided by the number of data $n$. 
+The L2 penalty punishes large weight parameters and reduces overfitting. 
 The gradient equals
 \begin{equation}
     \frac{\partial C}{\partial \bm{\theta}_k} = -\frac{1}{n}\bm{X}^T(\bm{y}_k - \bm{p}_k) + 2 \lambda \bm{\theta}
