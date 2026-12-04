@@ -34,6 +34,7 @@
 \newlabel{eq:OneHot}{{10}{2}{}{equation.10}{}}
 \newlabel{eq:CrossEntropyGradient}{{11}{2}{}{equation.11}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4}Ridge penalty}{2}{section*.11}\protected@file@percent }
+\newlabel{sec:L2}{{II.C.4}{2}{}{section*.11}{}}
 \newlabel{eq:RidgeCrossEntropy}{{12}{2}{}{equation.12}{}}
 \newlabel{eq:RCrossEntropyGradient}{{13}{2}{}{equation.13}{}}
 \citation{LectureNotes}
@@ -51,51 +52,73 @@
 \newlabel{sec:theory-ffnn}{{II.F}{3}{}{section*.15}{}}
 \citation{LectureNotes}
 \citation{LectureNotes}
-\@writefile{toc}{\contentsline {subsection}{\numberline {G}CNN}{4}{section*.16}\protected@file@percent }
-\newlabel{sec:theory-cnn}{{II.G}{4}{}{section*.16}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {H}Decision trees with gradient boosting}{4}{section*.17}\protected@file@percent }
-\newlabel{sec:theory-xgboost}{{II.H}{4}{}{section*.17}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{4}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{4}{section*.19}\protected@file@percent }
-\newlabel{eq:Gini}{{17}{4}{}{equation.17}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Gradientboost}{4}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Artificial neuron}{4}{section*.16}\protected@file@percent }
+\newlabel{eq:Neuron}{{17}{4}{}{equation.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The artificial neuron of \eqref  {eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:Neuron}{{2}{4}{The artificial neuron of \eqref {eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Feed-forward neural network: multilayer perceptron}{4}{section*.17}\protected@file@percent }
+\newlabel{eq:pre-activation}{{18}{4}{}{equation.18}{}}
+\newlabel{eq:activation-output}{{19}{4}{}{equation.19}{}}
+\newlabel{eq:ffp}{{20}{4}{}{equation.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces A fully connected feed-forward neural network. With $L=3$ layers, two hidden layers and one output layer, the input layer is not counted. Layer $l$ has $M_l$ nodes and node $j$ of that layer carries the output $a_j^l$ of eq. \eqref  {eq:ffp}; every node of one layer is connected to every node of the next.}}{4}{figure.3}\protected@file@percent }
+\newlabel{fig:ffnn}{{3}{4}{A fully connected feed-forward neural network. With $L=3$ layers, two hidden layers and one output layer, the input layer is not counted. Layer $l$ has $M_l$ nodes and node $j$ of that layer carries the output $a_j^l$ of eq. \eqref {eq:ffp}; every node of one layer is connected to every node of the next}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces A single node $j$ og layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ fo form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l-1$ through the weights $w_{jk}^{l+1}$}}{4}{figure.4}\protected@file@percent }
+\newlabel{fig:node}{{4}{4}{A single node $j$ og layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ fo form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l-1$ through the weights $w_{jk}^{l+1}$}{figure.4}{}}
+\citation{LectureNotes}
+\citation{LectureNotes}
+\citation{LectureNotes}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Backpropagation}{5}{section*.18}\protected@file@percent }
+\newlabel{eq:NN_Opt}{{21}{5}{}{equation.21}{}}
+\newlabel{eq:NN_cost}{{22}{5}{}{equation.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Backward pass: The error $\delta _j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f`(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }}{5}{figure.5}\protected@file@percent }
+\newlabel{fig:Backprop}{{5}{5}{Backward pass: The error $\delta _j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f`(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself}{figure.5}{}}
+\newlabel{eq:backprop}{{23}{5}{}{equation.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G}CNN}{5}{section*.19}\protected@file@percent }
+\newlabel{sec:theory-cnn}{{II.G}{5}{}{section*.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H}Decision trees with gradient boosting}{5}{section*.20}\protected@file@percent }
+\newlabel{sec:theory-xgboost}{{II.H}{5}{}{section*.20}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{5}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{5}{section*.22}\protected@file@percent }
+\citation{LectureNotes}
+\newlabel{eq:Gini}{{24}{6}{}{equation.24}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Gradientboost}{6}{section*.23}\protected@file@percent }
+\newlabel{eq: tree_basis}{{25}{6}{}{equation.25}{}}
+\newlabel{eq:fs_fit}{{26}{6}{}{equation.26}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{6}{section*.24}\protected@file@percent }
+\newlabel{eq:Cost_XG}{{27}{6}{}{equation.27}{}}
+\newlabel{eq:Optimize}{{28}{6}{}{equation.28}{}}
 \citation{LectureNotes}
 \citation{chenXGBoostScalableTree2016}
-\newlabel{eq: tree_basis}{{18}{5}{}{equation.18}{}}
-\newlabel{eq:fs_fit}{{19}{5}{}{equation.19}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{5}{section*.21}\protected@file@percent }
-\newlabel{eq:Cost_XG}{{20}{5}{}{equation.20}{}}
-\newlabel{eq:Optimize}{{21}{5}{}{equation.21}{}}
-\newlabel{eq:Penalty}{{22}{5}{}{equation.22}{}}
-\newlabel{eq:XGGain}{{23}{5}{}{equation.23}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {I}Measures of quality}{5}{section*.22}\protected@file@percent }
-\newlabel{sec:theory-moq}{{II.I}{5}{}{section*.22}{}}
-\newlabel{eq:confusion2}{{24}{5}{}{equation.24}{}}
-\newlabel{eq:confusion9}{{25}{5}{}{equation.25}{}}
 \citation{LectureNotes}
+\newlabel{eq:Penalty}{{29}{7}{}{equation.29}{}}
+\newlabel{eq:XGGain}{{30}{7}{}{equation.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I}Measures of quality}{7}{section*.25}\protected@file@percent }
+\newlabel{sec:theory-moq}{{II.I}{7}{}{section*.25}{}}
+\newlabel{eq:confusion2}{{31}{7}{}{equation.31}{}}
+\newlabel{eq:confusion9}{{32}{7}{}{equation.32}{}}
+\newlabel{eq:2error}{{34}{7}{}{equation.34}{}}
+\newlabel{eq:harmonicmean}{{35}{7}{}{equation.35}{}}
 \bibdata{Project3Notes,References}
-\newlabel{eq:2error}{{27}{6}{}{equation.27}{}}
-\newlabel{eq:harmonicmean}{{28}{6}{}{equation.28}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{6}{section*.23}\protected@file@percent }
-\newlabel{sec:methods}{{III}{6}{}{section*.23}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{6}{section*.24}\protected@file@percent }
-\newlabel{sec:results}{{IV}{6}{}{section*.24}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{6}{section*.25}\protected@file@percent }
-\newlabel{sec:discussion}{{V}{6}{}{section*.25}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{6}{section*.26}\protected@file@percent }
-\newlabel{sec:conclusion}{{VI}{6}{}{section*.26}{}}
-\@writefile{toc}{\appendix }
-\@writefile{toc}{\contentsline {section}{\numberline {A}LLM Declaration}{6}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1}Tools used}{6}{section*.28}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2}Text contributions}{6}{section*.29}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3}Code contributions}{6}{section*.30}\protected@file@percent }
 \bibcite{chenXGBoostScalableTree2016}{{1}{2016}{{Chen\ and\ Guestrin}}{{}}}
 \bibcite{LectureNotes}{{2}{2016}{{{Hjorth-Jensen}}}{{}}}
 \bibstyle{apsrmp4-1}
 \citation{REVTEX41Control}
 \citation{apsrev41Control}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{7}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {}References}{7}{section*.32}\protected@file@percent }
-\newlabel{LastBibItem}{{2}{7}{}{section*.32}{}}
-\newlabel{LastPage}{{}{7}{}{}{}}
-\gdef \@abspage@last{7}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{8}{section*.26}\protected@file@percent }
+\newlabel{sec:methods}{{III}{8}{}{section*.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{8}{section*.27}\protected@file@percent }
+\newlabel{sec:results}{{IV}{8}{}{section*.27}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{8}{section*.28}\protected@file@percent }
+\newlabel{sec:discussion}{{V}{8}{}{section*.28}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{8}{section*.29}\protected@file@percent }
+\newlabel{sec:conclusion}{{VI}{8}{}{section*.29}{}}
+\@writefile{toc}{\appendix }
+\@writefile{toc}{\contentsline {section}{\numberline {A}LLM Declaration}{8}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1}Tools used}{8}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2}Text contributions}{8}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3}Code contributions}{8}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{8}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {}References}{8}{section*.35}\protected@file@percent }
+\newlabel{LastBibItem}{{2}{8}{}{section*.35}{}}
+\newlabel{LastPage}{{}{8}{}{}{}}
+\gdef \@abspage@last{8}

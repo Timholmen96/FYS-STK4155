@@ -115,14 +115,17 @@ design matrix $\bm{X}$ transposed against the residuals. % Denne funksjonen endr
 % Denne delen må jeg skrive om, og tilpasse til koden min. Eller skal jeg legge den til i FFNN. 
 % LR, FFNN, XGBoost, CNN. 
 \subsubsection{Ridge penalty}
-Including the L2 penalty, the cost function becomes
+\label{sec:L2}
+Including the L2 squared penalty, as the ridge penalty, the cost function becomes
 \begin{equation}
-    C(\bm{\theta}) = -\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i) + \lambda ||\bm{\theta}||^2
+    C(\bm{\theta}) = -\frac{1}{n}\sum_{i=1}^{n}\sum_{k=0}^{K-1}y_{ik}\text{log}p(Class=k | x_i) + \lambda \|\bm{\theta}\|_2^2
     \label{eq:RidgeCrossEntropy}
 \end{equation}
-The L2 penalty punishes large weight parameters and reduces overfitting. The gradient equals
+The L2 penalty punishes large weight parameters and reduces overfitting. The cost is the average over all data points, thus it 
+is divided by the number of data $n$. 
+The gradient equals
 \begin{equation}
-    \frac{\partial C}{\partial \bm{\theta}_k} = -\bm{X}^T(\bm{y}_k - \bm{p}_k) + 2 \lambda \bm{\theta}
+    \frac{\partial C}{\partial \bm{\theta}_k} = -\frac{1}{n}\bm{X}^T(\bm{y}_k - \bm{p}_k) + 2 \lambda \bm{\theta}
     \label{eq:RCrossEntropyGradient}
 \end{equation}
 Punishing the parameters $\theta$ - which depend on the chosen model, by varying the penalty $\lambda$.

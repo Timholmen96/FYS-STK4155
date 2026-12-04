@@ -30,7 +30,7 @@ to train classification networks throughout deep learning. For neural networks, 
 are placed between the input $\bm{x}$ and the output $\sigma{\bm{x\theta}}$, the features $\theta$ of the hidden layers 
 are the values which are learning during optimization, with the goal of minimizing the difference between the 
 output values $\tilde{\bm{y}} = \bm{p} = \sigma(\bm{X\theta})$ and the target values $y$.  
-% Artificial neuron
+\subsubsection{Artificial neuron}
 The artificial neuron takes several inputs, forms a weighted sum, adds a bias and passes the result 
 through a non-linear function. Writing the inputs as $x_i$, the weights as $w_i$ and the bias as $b$,
 the output $a$ of a neuron is 
@@ -42,17 +42,89 @@ Here f is the \textit{activation function} and z the \textit{pre-activation}.
 The bias acts as an intercept, so the neuron is not constrained to pass through the origin. 
 \begin{figure}[!htbp]
     \centering
-    includegraphics[widht=\lindewidth]{Figures/Fig8_6.png}
-    \caption{T}
-    \label{fig:The artificial neuron of \eqref{eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}
+    \includegraphics[width=\linewidth]{Figures/Neuron.png}
+    \caption{The artificial neuron of \eqref{eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}
+    \label{fig:Neuron}
 \end{figure}
-With a network of such artifical neurons the data $x_i$ is fed into the first layer and the output of one layer is
+\FloatBarrier
+\subsubsection{Feed-forward neural network: multilayer perceptron}
+With a network of artifical neurons the data $x_i$ is fed into the first layer and the output of one layer is
 the input of the next all the way to the output function. The layers between the input $x_i$ and the output \textit{a} are the \textit{hidden layers}. 
 A neural network is \textit{fully connected} when each neuron recieves 
 a weighted sum of the outputs of all neurons in the previous layers, and \textit{feed-forward} when the
 connections carry information in one direction only, from input to output. 
 A fully connected feed-forward network with an input layer, one or more hidden layers and an output layer, whose
-neurons carry non-linear activation functions, is called a \textit{multilayer perceptron} (MLP). 
-% This is the architecture this project will use, which will be explained. 
+neurons carry non-linear activation functions, is called a \textit{multilayer perceptron} (MLP).  
+\cite[p.~227-230]{LectureNotes}
+This architecture and its notation will be explained,  which is a central part of this project. 
 % Penalty only affects the weight
-
+Layers are numbered $l=0,1,..,L$ with $l = 0, l = L$ the input and output layer, respectively, and $M_l$ the number
+of nodes (neurons) in layer $l$. 
+The activation of node $j$ in layer $l$ is 
+\begin{equation}
+    z_j^l=\sum_{i=1}^{M_{l-1}}w_{ij}^l a_i^{l-1} + b_j^l
+    \label{eq:pre-activation}
+\end{equation}
+The output of the node is obtained by the activation function 
+\begin{equation}
+    a_j^l=f(z_j^l)
+    \label{eq:activation-output}
+\end{equation}
+with $a_i^0 = x_i$ being the network inputs.
+In matrix vector form: 
+\begin{equation}
+    \bm{z}^l = (\bm{W}^l)^T \bm{a}^{l-1} + \bm{b}^l, \qquad \bm{a}^l = f(\bm{z}^l)
+    \label{eq:ffp}
+\end{equation}
+Evaluating \eqref{eq:ffp} for $l=1,...,L$ is the \textit{feed-forward pass}, and the network output is $\tilde{\bm{y}} = \bm{a}^L$. 
+\begin{figure}[!htbp]
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Fig8_5.png}
+    \caption{A fully connected feed-forward neural network. With $L=3$ layers, two hidden layers and one output layer, the input layer is not counted. Layer $l$ has $M_l$ nodes and node $j$ of that layer carries the output $a_j^l$ of eq. \eqref{eq:ffp}; every node of one layer is connected to every node of the next.}
+    \label{fig:ffnn}
+\end{figure}
+\begin{figure}[!htbp]
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Fig8_6.png}
+    \caption{A single node $j$ og layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ fo form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l-1$ through the weights $w_{jk}^{l+1}$}
+    \label{fig:node}
+\end{figure}
+\FloatBarrier
+The first index of a weight refers to the previous layer and the second to the next layer, such that eq. \eqref{eq:pre-activation} is 
+a sum over the first index, referring to the weights of the previous layer $i\in(1,M_{l-1})$ for $w_{ij}^l$. 
+For backpropagation the sum runs over the oppsite index $j$, the \textit{next} layer, or previous layer in reverse order, 
+now backpropagation will be explained.
+\cite[p.~238-240]{LectureNotes}
+\subsubsection{Backpropagation}
+Backpropagation is the key element of optimization, if the weights and biases are collected into a single parameter
+$\hat{\bm{\Theta}} = (\bm{W}^l, \bm{b}^l)_{l=1}^L$ training means solving 
+\begin{equation}
+    \hat{\bm{\Theta}}=\text{arg min}_{\Theta} C(\bm{\Theta})
+    \label{eq:NN_Opt}
+\end{equation}
+\begin{equation}
+    C(\bm{\Theta})=\frac{1}{n}L(y_i, \tilde{y_i}(\bm{\Theta})) + \lambda \Omega(\Theta)
+    \label{eq:NN_cost}
+\end{equation}
+The cost function is the average loss per sample, and the loss function is the cross entropy \eqref{eq:CrossEntropy}. 
+The $\Omega$ is a regularization term, which for this project is chosen as the \textit{L2 norm} squared - the ridge penalty,
+as explained in \ref{sec:L2}. $$\Omega = \|\bm{\Theta}\|_2^2$$. 
+The penalty only affects the weights $\bm{W}$ and is called \textit{weigth decay}; it contributes $2\lambda \bm{W}^l$ to each
+weight gradient and nothing to the bias gradient. \cite[p.~253]{LectureNotes}. 
+The gradient of the cost function is derived by backpropagation, which applies the chain rule in reverse order on the network;
+from the cost function comparing the output values $a^L$ and target values, through the last layer back to the first layer.
+\begin{figure}[!htbp]
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Fig8_10.png}
+    \caption{Backward pass: The error $\delta_j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f`(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }
+    \label{fig:Backprop}
+\end{figure}
+\FloatBarrier
+The backpropagation equation is:
+\begin{equation}
+    \delta_j^l = \big(\sum_{k}\delta_k^{l+1}w_{jk}^{l+1}\big) f'(z_j^l), \quad \bm{\delta^l} = \big(\bm{W}^{l+1} \bm{\delta^{l+1}}\big) \odot f'(z^l)
+    \label{eq:backprop}
+\end{equation}
+The array at a layer is the error at the layer before, pulled back thourgh the 
+transpose of the weights and modulated by the local derivative of the activation $f$. 
+% Jeg må forklare delta, da går jeg bakover i kapitlet; hvordan er det en error?
