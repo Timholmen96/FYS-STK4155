@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex Project3"] 1796410452.48159 "Project3.aux" "Project3.bbl" "Project3" 1796410452.7813 0
-  "./Project3Notes.bib" 1796409908.5581 105 80595bdd06aff168c391c5d1e4c919e5 ""
+["bibtex Project3"] 1796674926.29165 "Project3.aux" "Project3.bbl" "Project3" 1796674947.3447 0
+  "./Project3Notes.bib" 1796674946.36429 105 80595bdd06aff168c391c5d1e4c919e5 ""
   "./References.bib" 1796410361.81036 6057 ea5bf723e3d4a80dbbd688c549dbde40 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/revtex4-1/apsrmp4-1.bst" 1602107945 71748 f711d7df172771f6dc44f5fb891e6757 ""
-  "Project3.aux" 1796409908.55026 11293 95bfc38246bf6ad96eb475bdbb1357fa "pdflatex"
+  "Project3.aux" 1796674946.36131 11487 ad6d8a2032d409717b95fbb2c53b1c52 "pdflatex"
   (generated)
   "Project3.bbl"
   "Project3.blg"
   (rewritten before read)
-["pdflatex"] 1796409906.97918 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796410452.78151 0
+["pdflatex"] 1796674944.38574 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796674947.34508 0
   "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" 1796409538.28629 2811 b5ee865f1d97afd57e681ecdc1c170fd ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -175,9 +175,9 @@
   "Figures/Fig8_5.png" 1796389427.84966 45870 06364a48ff91a7d458aa204d94c9e666 ""
   "Figures/Fig8_6.png" 1794054281.02959 39779 9f8217c976a5d3a1e5743496e8939e00 ""
   "Figures/Neuron.png" 1796383844.63245 20504 45a72a62fd4c1b677c240cc8183ab0ea ""
-  "Project3.aux" 1796409908.55026 11293 95bfc38246bf6ad96eb475bdbb1357fa "pdflatex"
-  "Project3.bbl" 1796410452.75013 3050 4ff4c112b9b985ad8e5b34e8c30488a7 "bibtex Project3"
-  "Project3.out" 1796409908.5575 5144 68324623d18d5476b6444d9492efb7bb "pdflatex"
+  "Project3.aux" 1796674946.36131 11487 ad6d8a2032d409717b95fbb2c53b1c52 "pdflatex"
+  "Project3.bbl" 1796674926.78649 3075 5703a250c6cbc2193a8b2e02a81956e1 "bibtex Project3"
+  "Project3.out" 1796674946.36339 5144 68324623d18d5476b6444d9492efb7bb "pdflatex"
   "Project3.tex" 1796409538.28629 2811 b5ee865f1d97afd57e681ecdc1c170fd ""
   "Results/data/examples.png" 1795108671.89159 301700 e06a96d88aead1d1eab0ed1c5f2f7cf7 ""
   "sections/appendix.tex" 1795513398.34397 1599 39770b08878408e178aac75e7372e781 ""
@@ -188,7 +188,7 @@
   "sections/results.tex" 1795084833.46526 69 a2af1c29001fd82775e8dd760a67b06f ""
   "sections/theory.tex" 1796374777.92132 561 ffdb712e6be681f5c37f21be916114b5 ""
   "sections/theory/boosting.tex" 1796234931.72388 8273 68e7cb580bb43182b419c0072ec08df6 ""
-  "sections/theory/cnn.tex" 1796385213.00838 430 42894de8f6008aafdc090f6bd026374b ""
+  "sections/theory/cnn.tex" 1796674866.26828 3987 2a04f593dbe09c8b3d5da8b63e98be8b ""
   "sections/theory/cost.tex" 1796407188.99829 6953 e93a636a93c6ac82f61b12be63a99416 ""
   "sections/theory/data.tex" 1796161190.52232 1791 364b99432494a1411ef938f6bea1fc3d ""
   "sections/theory/ffnn.tex" 1796409900.78166 11721 f066a9d02ca9ba54ab889ed4c5ae9655 ""

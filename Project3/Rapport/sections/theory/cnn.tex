@@ -1,7 +1,113 @@
 % !TEX root = Project3/Rapport/Project3.tex
 \subsection{CNN}
 \label{sec:theory-cnn}
-Convolutional networks replace full connectivity by a small kernel (mask / filter)
+\textit{Convolutional neural networks} (CNN) replace full connectivity by a small kernel (mask / filter)
 slid across the input, so that each unit sees only a local patch and the weights are
 shared across positions; this encodes translation invariance and drastically reduces
 the parameter count, which is why they dominate image processing. \cite[p.~230]{LectureNotes}
+
+% Structural assumptions
+\begin{itemize}
+    \item \textit{Locality.} A given output depends only on a small neighbourhood of the input. 
+    Pixels close together are far more likely to be related than pixels far apart.
+    \item \textit{Stationarity, or parameter sharing.} The same weights are applied at every location. 
+    A feature worth detecting in one part of the image is worth detecting everywhere.
+\end{itemize} \cite[p.~300]{LectureNotes}
+Both are properties of the data, not of the method. 
+
+
+% The convolution -> % Cross correlation (flipping the filter)
+The concept of convolution will be explained in one dimension.
+The discrete convolutional equation in one dimention is
+\begin{equation}
+        y(i) = (x * w)(i) = \sum_{k=-\inf}^{\inf} w(k)x(i - k)
+        \label{eq:conv1d}
+\end{equation}
+Here x is the input data and w the \textit{kernel, filter or weight functions}. 
+The equation $x * w$ is the convolution, and it has two important properies:
+it is \textit{commutative}, which follows from the substitution in Eq. \eqref{eq:conv1d},
+and it is \textit{linear} in each argument separately. Linearity is what allows 
+a convolution to be written as a matrix. The full explanation for writing the 
+convolution as a matrix can be read in \cite[p.~301-303]{LectureNotes}. 
+In practive w has only finitely many non-zero entries, and the sum is finite, 
+even though the equation sums over infinite values of k. 
+If the filter vector $\bm{w}$ has length m and the input vector $\bm{x}$ has length n, 
+with $m \leq n$, then the equation can be written as:
+\begin{equation}
+    y(i) = \sum_{k=0}^{m - 1}w(k)x(i-k)
+    \label{eq:conv1d2}
+\end{equation}
+The sum over the values of k will reach outside of x as i = 0, the remedy for this
+is \textit{padding}: extend $\bm{x}$ with P zeros at each end, so the length
+becomes $n + 2P$. There are three padding options
+\begin{itemize}
+    \item \textit{Full padding.} $P = m - 1$: every index is defined and the output has full length $n + m - 1$
+    \item \textit{Valid padding.} $P = 0$: evaluates the sum only where it is defined nad shrinks the output to $n - m + 1$
+    \item \textit{same padding.} $P = \frac{m - 1}{2}$ for odd $m$: which return an output of the same size $n$ as the input. 
+\end{itemize}
+The most commonly used padding technique is same padding, which preserves the size of the input vector.
+The value $x(i - k)$ in Eq. \eqref{eq:conv1d2} is read backwards a k increase. Implementing this means
+flipping the kernel before sliding it over the data, which is troublesome and pointless when the 
+kernel is learned rather than prescribed beforehand. The solution, which is used by every 
+deep learning library is to compute
+\begin{equation}
+    y(i) = \sum_{k}w(k)x(i+k)
+    \label{eq:cross-corr}
+\end{equation}
+the \textit{cross-correlation,} while calling it convolution. The same convention is used in this project.  
+
+\subsubsection{Two dimensions and the convolutional layer}
+All equations explained above are applicable in 2D, provided that they are extended to both dimensions independently. 
+With 2D inputs, such as the \textit{mnist-fashion} images with dimensions $28 \times 28$, 
+the convolutional equation become
+\begin{equation}
+    Y(i, j) = (X * W)(i, j) = \sum_{m}\sum_{n}X(i + m, j + n) W(m, n)
+\end{equation}
+Real inputs have a channel axis, C,  which holds the color information as depth, three dimensions for the RGB, 
+and one dimension for grayscale. The \textit{mnist-fashion} dataset has a one dimensional channel, since
+the images are in grayscale. Thus the input has dimension $\bm{X} \in \mathbb{R}^{1 \times 28 \times 28}$. 
+Let there be K filters, each of shape $C \times F \times F$, collected in $\bm{W} \in \mathbb{R}^{K \times C \times F \times F}$
+with biases $\bm{b} \in \mathbb{R}^K$. The convolutional layer outputs produces several outputs called \textit{feature maps}. 
+The layer computes, for $k = 0, ..., K-1$, 
+\begin{equation}
+    Z(k, i, j) = \sum_{c=0}^{C-1}\sum_{m=0}^{F-1}\sum_{n=0}^{F-1}X(c, Si + m - P, Sj + n - P)W(k,c,m,n) + b(k)
+    \label{eq:conv-activation}
+\end{equation}
+Which is folloed by an elementwise activation, $A = f(Z)$, such as the ReLu Eq. \eqref{eq:ReLU}.
+The value \textit{S} is the \textit{stride}, the step by which the filter is moved over the input.
+The sum over \textit{c} runs over all input channels, it sees the full depth at each spatial location, 
+which is why its shape is $C \times F \times F$. 
+For the input data $\bm{X}$ the channel dimension C equals 1,
+but an output layer of a convolution may well be a larger value, depending on the structure of that layer. 
+The \textit{output size} of a convolutional layer is dependent of the input size of the vector, the size 
+of the filter, the padding and the stride. If the input have heigh $H_1$, width $W_1$ and depth C, 
+and K filters of spatial extent F with stride S and padding P is applied. Then the output volume 
+has depth $D_2 = K$ and spatial dimentions 
+\begin{equation}
+    H_2 = \big[\frac{H_1 - F + 2P}{S}]\big + 1, \quad W_2 = \big[\frac{W_1 - F + 2P}{S}]\big +1
+    \label{eq:spatialdim}
+\end{equation}  
+and the layer has $N = K(CF^2 + 1)$ trainable parameters; note that these are independent of $H_1$ and $W_1$,
+this is a huge step forward from the feed forward neural network, in which the parameters are 
+independent on the size of the input vector.
+The picture below draws a picture of this:
+\begin{figure}
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Fig10_2}
+    \caption{A filter is a $C \times F \times F$ block, the block shown produces the single value $X(k,i,j)$ marked in the outputM sliding it over (i,j) with steps S fills one feature map, and using $K$ different filters produces the $K$ maps stacked behind it.}
+    \label{fig:10_2}
+\end{figure}
+The indices $i, j$ range over output positions while $m,n$ range over the filter, so the filter is small and the output is large.
+And $W$ does not depend on $i$ or $j$ - that is parameter sharing. 
+The figure \ref{fig:10_2} shows Eq. \eqref{eq:conv-activation} as one picture: a filter 
+drawn as a block spanning the full depth, one output value produced from it, and the $K$ maps that $K$ such filters make.
+
+
+% Pooling < - > Equivariance - > StrideKn
+
+% Backpropagation 
+
+% Drop out 
+
+
+

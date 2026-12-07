@@ -60,6 +60,6 @@ typing_extensions==4.16.0
 tzdata==2026.6
 wcwidth==0.9.4
 xgboost==3.4.1
-skorch==1.4.0
+# LLM declaration (Claude Code, 2026-12-05): removed skorch==1.4.0 (own CV loop in Code/Structure/CNN.py)
 tabulate==0.10.0
 tqdm==4.70.1
