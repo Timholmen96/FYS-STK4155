@@ -81,53 +81,80 @@
 \citation{LectureNotes}
 \@writefile{toc}{\contentsline {subsection}{\numberline {G}CNN}{6}{section*.19}\protected@file@percent }
 \newlabel{sec:theory-cnn}{{II.G}{6}{}{section*.19}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Structural assumptions}{6}{section*.20}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces The two structural assumptions drawn on a one-dimensional input of six components}}{6}{figure.6}\protected@file@percent }
+\newlabel{fig:10_1}{{6}{6}{The two structural assumptions drawn on a one-dimensional input of six components}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}The convolution}{6}{section*.21}\protected@file@percent }
 \newlabel{eq:conv1d}{{30}{6}{}{equation.30}{}}
 \newlabel{eq:conv1d2}{{31}{6}{}{equation.31}{}}
 \newlabel{eq:cross-corr}{{32}{6}{}{equation.32}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {H}Decision trees with gradient boosting}{6}{section*.20}\protected@file@percent }
-\newlabel{sec:theory-xgboost}{{II.H}{6}{}{section*.20}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{6}{section*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{6}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Two dimensions and the convolutional layer}{6}{section*.22}\protected@file@percent }
 \citation{LectureNotes}
-\newlabel{eq:Gini}{{34}{7}{}{equation.34}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Gradientboost}{7}{section*.23}\protected@file@percent }
-\newlabel{eq: tree_basis}{{35}{7}{}{equation.35}{}}
-\newlabel{eq:fs_fit}{{36}{7}{}{equation.36}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{7}{section*.24}\protected@file@percent }
+\citation{LectureNotes}
+\newlabel{eq:conv-activation}{{34}{7}{}{equation.34}{}}
+\newlabel{eq:spatialdim}{{35}{7}{}{equation.35}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces A filter is a $C \times F \times F$ block, the block shown produces the single value $X(k,i,j)$ marked in the outputM sliding it over (i,j) with steps S fills one feature map, and using $K$ different filters produces the $K$ maps stacked behind it.}}{7}{figure.7}\protected@file@percent }
+\newlabel{fig:10_2}{{7}{7}{A filter is a $C \times F \times F$ block, the block shown produces the single value $X(k,i,j)$ marked in the outputM sliding it over (i,j) with steps S fills one feature map, and using $K$ different filters produces the $K$ maps stacked behind it}{figure.7}{}}
+\newlabel{def:Equivariance}{{1}{7}{Equivariance and invariance}{equation.36}{}}
+\citation{LectureNotes}
+\citation{LectureNotes}
+\citation{LectureNotes}
+\newlabel{eq:pooling}{{37}{8}{}{equation.37}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Max pooling with F = S = 2, Eq. \eqref  {eq:pooling}. The four non-overlapping windows shown in four colors and each contribute its maximum value to the correspondingly coloured output cell. Three quarters of the activations are discarded and nothing is learned; the operation has no parameters.}}{8}{figure.8}\protected@file@percent }
+\newlabel{fig:fig10_5}{{8}{8}{Max pooling with F = S = 2, Eq. \eqref {eq:pooling}. The four non-overlapping windows shown in four colors and each contribute its maximum value to the correspondingly coloured output cell. Three quarters of the activations are discarded and nothing is learned; the operation has no parameters}{figure.8}{}}
+\newlabel{eq:receptivefield}{{38}{8}{Receptive field}{equation.38}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}Backpropagation}{8}{section*.23}\protected@file@percent }
+\newlabel{eq:filter-gradient}{{39}{8}{}{equation.39}{}}
+\newlabel{eq:bias-gradient}{{40}{8}{}{equation.40}{}}
+\newlabel{eq:input-gradient}{{41}{8}{}{equation.41}{}}
+\citation{LectureNotes}
+\newlabel{eq:pooling-grad}{{42}{9}{}{equation.42}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5}Dropout}{9}{section*.24}\protected@file@percent }
+\newlabel{eq:dropout}{{43}{9}{}{equation.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H}Decision trees with gradient boosting}{9}{section*.25}\protected@file@percent }
+\newlabel{sec:theory-xgboost}{{II.H}{9}{}{section*.25}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{9}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{9}{section*.27}\protected@file@percent }
+\newlabel{eq:Gini}{{44}{9}{}{equation.44}{}}
+\citation{LectureNotes}
 \citation{LectureNotes}
 \citation{chenXGBoostScalableTree2016}
-\newlabel{eq:Cost_XG}{{37}{8}{}{equation.37}{}}
-\newlabel{eq:Optimize}{{38}{8}{}{equation.38}{}}
-\newlabel{eq:Penalty}{{39}{8}{}{equation.39}{}}
-\newlabel{eq:XGGain}{{40}{8}{}{equation.40}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {I}Measures of quality}{8}{section*.25}\protected@file@percent }
-\newlabel{sec:theory-moq}{{II.I}{8}{}{section*.25}{}}
-\newlabel{eq:confusion2}{{41}{8}{}{equation.41}{}}
-\newlabel{eq:confusion9}{{42}{8}{}{equation.42}{}}
-\newlabel{eq:2error}{{44}{8}{}{equation.44}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Gradientboost}{10}{section*.28}\protected@file@percent }
+\newlabel{eq: tree_basis}{{45}{10}{}{equation.45}{}}
+\newlabel{eq:fs_fit}{{46}{10}{}{equation.46}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{10}{section*.29}\protected@file@percent }
+\newlabel{eq:Cost_XG}{{47}{10}{}{equation.47}{}}
+\newlabel{eq:Optimize}{{48}{10}{}{equation.48}{}}
+\newlabel{eq:Penalty}{{49}{10}{}{equation.49}{}}
+\newlabel{eq:XGGain}{{50}{10}{}{equation.50}{}}
 \citation{LectureNotes}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I}Measures of quality}{11}{section*.30}\protected@file@percent }
+\newlabel{sec:theory-moq}{{II.I}{11}{}{section*.30}{}}
+\newlabel{eq:confusion2}{{51}{11}{}{equation.51}{}}
+\newlabel{eq:confusion9}{{52}{11}{}{equation.52}{}}
+\newlabel{eq:2error}{{54}{11}{}{equation.54}{}}
+\newlabel{eq:harmonicmean}{{55}{11}{}{equation.55}{}}
 \bibdata{Project3Notes,References}
 \bibcite{chenXGBoostScalableTree2016}{{1}{2016}{{Chen\ and\ Guestrin}}{{}}}
 \bibcite{LectureNotes}{{2}{2016}{{{Hjorth-Jensen}}}{{}}}
 \bibstyle{apsrmp4-1}
 \citation{REVTEX41Control}
 \citation{apsrev41Control}
-\newlabel{eq:harmonicmean}{{45}{9}{}{equation.45}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{9}{section*.26}\protected@file@percent }
-\newlabel{sec:methods}{{III}{9}{}{section*.26}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{9}{section*.27}\protected@file@percent }
-\newlabel{sec:results}{{IV}{9}{}{section*.27}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{9}{section*.28}\protected@file@percent }
-\newlabel{sec:discussion}{{V}{9}{}{section*.28}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{9}{section*.29}\protected@file@percent }
-\newlabel{sec:conclusion}{{VI}{9}{}{section*.29}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{12}{section*.31}\protected@file@percent }
+\newlabel{sec:methods}{{III}{12}{}{section*.31}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{12}{section*.32}\protected@file@percent }
+\newlabel{sec:results}{{IV}{12}{}{section*.32}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{12}{section*.33}\protected@file@percent }
+\newlabel{sec:discussion}{{V}{12}{}{section*.33}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{12}{section*.34}\protected@file@percent }
+\newlabel{sec:conclusion}{{VI}{12}{}{section*.34}{}}
 \@writefile{toc}{\appendix }
-\@writefile{toc}{\contentsline {section}{\numberline {A}LLM Declaration}{9}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1}Tools used}{9}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2}Text contributions}{9}{section*.32}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3}Code contributions}{9}{section*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{9}{section*.34}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {}References}{9}{section*.35}\protected@file@percent }
-\newlabel{LastBibItem}{{2}{9}{}{section*.35}{}}
-\newlabel{LastPage}{{}{9}{}{}{}}
-\gdef \@abspage@last{9}
+\@writefile{toc}{\contentsline {section}{\numberline {A}LLM Declaration}{12}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1}Tools used}{12}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2}Text contributions}{12}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3}Code contributions}{12}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{12}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {}References}{12}{section*.40}\protected@file@percent }
+\newlabel{LastBibItem}{{2}{12}{}{section*.40}{}}
+\newlabel{LastPage}{{}{12}{}{}{}}
+\gdef \@abspage@last{12}

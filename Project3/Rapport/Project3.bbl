@@ -30,8 +30,7 @@
 \providecommand \href [0]{\begingroup \@sanitize@url \@href}%
 \providecommand \@href[1]{\@@startlink{#1}\@@href}%
 \providecommand \@@href[1]{\endgroup#1\@@endlink}%
-\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
-  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
 \providecommand \@@startlink[1]{}%
 \providecommand \@@endlink[0]{}%
 \providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
@@ -50,22 +49,10 @@
 \providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
 \let\auto@bib@innerbib\@empty
 %</preamble>
-\bibitem [{\citenamefont {Chen}\ and\ \citenamefont
-  {Guestrin}(2016)}]{chenXGBoostScalableTree2016}%
+\bibitem [{\citenamefont {Chen}\ and\ \citenamefont {Guestrin}(2016)}]{chenXGBoostScalableTree2016}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
-  {Chen}}, \ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
-  {Guestrin}}} (\bibinfo {year} {2016}),\ \bibfield  {title} {\enquote
-  {\bibinfo {title} {{{XGBoost}}: {{A Scalable Tree Boosting System}}},}\ }in\
-  \href {\doibase 10.1145/2939672.2939785} {\emph {\bibinfo {booktitle}
-  {Proceedings of the 22nd {{ACM SIGKDD International Conference}} on
-  {{Knowledge Discovery}} and {{Data Mining}}}}},\ pp.\ \bibinfo {pages}
-  {785--794},\ \Eprint {http://arxiv.org/abs/1603.02754} {arXiv:1603.02754
-  [cs.LG]} \BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Chen}}, \ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Guestrin}}} (\bibinfo {year} {2016}),\ \bibfield  {title} {\enquote {\bibinfo {title} {{{XGBoost}}: {{A Scalable Tree Boosting System}}},}\ }in\ \href {\doibase 10.1145/2939672.2939785} {\emph {\bibinfo {booktitle} {Proceedings of the 22nd {{ACM SIGKDD International Conference}} on {{Knowledge Discovery}} and {{Data Mining}}}}},\ pp.\ \bibinfo {pages} {785--794},\ \Eprint {http://arxiv.org/abs/1603.02754} {arXiv:1603.02754 [cs.LG]} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {{Hjorth-Jensen}}(2016)}]{LectureNotes}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {{Hjorth-Jensen}}}} (\bibinfo {year} {2016}),\ \href@noop {} {\emph {\bibinfo
-  {title} {Machine {{Learning}} and the {{Physical Sciences}}}}}\ (\bibinfo
-  {publisher} {Springer})\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {{Hjorth-Jensen}}}} (\bibinfo {year} {2016}),\ \href@noop {} {\emph {\bibinfo {title} {Machine {{Learning}} and the {{Physical Sciences}}}}}\ (\bibinfo  {publisher} {Springer})\BibitemShut {NoStop}%
 \end{thebibliography}%

@@ -29,6 +29,11 @@
 \let\label\ReportKernelLabel
 \usepackage{hyperref}
 \hypersetup{breaklinks=true,colorlinks=true,linkcolor=blue,citecolor=blue,filecolor=magenta,urlcolor=blue}
+% LLM declaration (Claude Code, 2026-12-08): defines the definition environment used in sections/theory/cnn.tex
+% (LaTeX kernel \newtheorem, no extra package; numbered Definition 1, 2, ...).
+\newtheorem{definition}{Definition}
+% LLM declaration (Claude Code, 2026-12-08): proposition environment for sections/theory/cnn.tex (receptive field).
+\newtheorem{proposition}{Proposition}
 % Keep paragraph headings at the expected level in PDF bookmarks.
 \makeatletter
 \def\toclevel@paragraph{4}
