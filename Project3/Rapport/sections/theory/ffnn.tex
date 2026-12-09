@@ -47,6 +47,8 @@ The bias acts as an intercept, so the neuron is not constrained to pass through 
     \label{fig:Neuron}
 \end{figure}
 \FloatBarrier
+
+
 \subsubsection{Feed-forward neural network: multilayer perceptron}
 With a network of artifical neurons the data $x_i$ is fed into the first layer and the output of one layer is
 the input of the next all the way to the output function. The layers between the input $x_i$ and the output \textit{a} are the \textit{hidden layers}. 
@@ -77,13 +79,17 @@ In matrix vector form:
     \label{eq:ffp}
 \end{equation}
 Evaluating \eqref{eq:ffp} for $l=1,...,L$ is the \textit{feed-forward pass}, and the network output is $\tilde{\bm{y}} = \bm{a}^L$. 
-\begin{figure}[!htbp]
+% LLM declaration (Claude Code, 2026-12-09): placement [!htbp] -> [H] to fix the REVTeX warning
+% "Deferred float stuck during \clearpage processing" (the float could not be placed before \FloatBarrier).
+\begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig8_5.png}
     \caption{A fully connected feed-forward neural network. With $L=3$ layers, two hidden layers and one output layer, the input layer is not counted. Layer $l$ has $M_l$ nodes and node $j$ of that layer carries the output $a_j^l$ of eq. \eqref{eq:ffp}; every node of one layer is connected to every node of the next.}
     \label{fig:ffnn}
 \end{figure}
-\begin{figure}[!htbp]
+% LLM declaration (Claude Code, 2026-12-09): placement [!htbp] -> [H] to fix the REVTeX warning
+% "Deferred float stuck during \clearpage processing" (the float could not be placed before \FloatBarrier).
+\begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig8_6.png}
     \caption{A single node $j$ og layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ fo form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l-1$ through the weights $w_{jk}^{l+1}$}

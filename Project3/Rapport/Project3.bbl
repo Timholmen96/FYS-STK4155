@@ -6,7 +6,7 @@
 %Control: page (1) range
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{2}%
+\begin{thebibliography}{6}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -55,4 +55,16 @@
 \bibitem [{\citenamefont {{Hjorth-Jensen}}(2016)}]{LectureNotes}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {{Hjorth-Jensen}}}} (\bibinfo {year} {2016}),\ \href@noop {} {\emph {\bibinfo {title} {Machine {{Learning}} and the {{Physical Sciences}}}}}\ (\bibinfo  {publisher} {Springer})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Hjorth-Jensen}}(2026)}]{Project2}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {{Hjorth-Jensen}}}} (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Project 2 on {{Machine Learning}}},}\ }\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lecun}\ \emph {et~al.}(1998)\citenamefont {Lecun}, \citenamefont {Bottou},\ and\ \citenamefont {Haffner}}]{MNIST1998}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Lecun}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Bottou}}, \ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Haffner}}} (\bibinfo {year} {1998}),\ \bibfield  {title} {\enquote {\bibinfo {title} {Gradient-based learning applied to document recognition},}\ }\href {\doibase 10.1109/5.726791} {\bibfield  {journal} {\bibinfo  {journal} {Proceedings of the IEEE}\ }\textbf {\bibinfo {volume} {86}},\ \bibinfo {pages} {2278--2324}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Xiao}(2022)}]{ZalandoresearchGit}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Xiao}}} (\bibinfo {year} {2022}),\ \href@noop {} {\enquote {\bibinfo {title} {Zalandoresearch/fashion-mnist: {{A MNIST}}-like fashion product database. {{Benchmark}}},}\ }\bibinfo {howpublished} {https://github.com/zalandoresearch/fashion-mnist}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Xiao}\ \emph {et~al.}(2017)\citenamefont {Xiao}, \citenamefont {Rasul},\ and\ \citenamefont {Vollgraf}}]{xiaoFashionMNISTNovelImage2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Xiao}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Rasul}}, \ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Vollgraf}}} (\bibinfo {year} {2017}),\ \href {\doibase 10.48550/arXiv.1708.07747} {\enquote {\bibinfo {title} {Fashion-{{MNIST}}: A {{Novel Image Dataset}} for {{Benchmarking Machine Learning Algorithms}}},}\ }\Eprint {http://arxiv.org/abs/1708.07747} {arXiv:1708.07747 [cs.LG]} \BibitemShut {NoStop}%
 \end{thebibliography}%

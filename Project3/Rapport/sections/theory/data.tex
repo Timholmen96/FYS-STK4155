@@ -1,39 +1,94 @@
 % !TEX root = Project3/Rapport/Project3.tex
 % LLM declaration (Claude Code, 2026-11-19): level 1 – LaTeX syntax and number formatting only.
+% LLM declaration (Claude Code, 2026-12-09): level 1 – fixed missing "=" in \includegraphics option (width=\linewidth).
 \subsection{Data}
 \label{sec:theory-data}
-The chosen data set for this project is the Fashion-MNIST data set from
-Zalando. \url{https://github.com/zalandoresearch/fashion-mnist}.  
-The data set consists of 70\,000 grey-scale images of $28 \times 28$ pixels of
-clothing items from the Zalando catalogue, in ten classes, the classes
-are shown in Fig.~\ref{fig:examples}.
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]{Results/data/examples.png}
-    \caption{The 10 classes with 10 random images from each class}
-    \label{fig:examples}
-\end{figure}
+\subsubsection{Fashion-MNIST}
+The chosen data set for this project is the \textit{Fashion-MNIST} data set 
+found at \url{https://github.com/zalandoresearch/fashion-mnist}. It is a development 
+of the benchmark \textit{MNIST} dataset first introduced by \cite{MNIST1998} in 1998. 
+With the development of machine learning the MNIST dataset was soon shown to be too easy and overused,
+with Convolutional nets achieving an accuracy of $99.7\%$. The fashion-MNIST dataset pose a more challenging 
+classification task, with the same accessibility of the MNIST data set, namely its small size, straightforward encoding and
+permissive lisence. \\
+The fashion-mnist dataset is based on the assortment on Zalando`s website, which 
+is a clothing and fashion website. The dataset consists of $70, 000$ unique product images from the website. 
+The dataset is categorized into 10 classes of equal size, namely $7000$ images per class.
+All images are centered grayscale images with a size of $28 \times 28$ pixels, with pixel values between $0 \text{and} 255$. \\
+Further the dataset is divided into a training and a test set, the training set recieves a 
+randomly selected $6,000$ examples from each class and the test set recievies $1,000$ examples
+in the same fashion; the classes are \textit{balanced}. \\
+Each training and test example is assigned to one of the following labels:
+\begin{table}[htbp] %LLM Declaration(Claude code, 2026-12-09): table skeleton (Latex syntax only)
+    \centering 
+    \caption{Labeling of the ten classes}
+    \label{tab:classes}
+    \begin{tabular}{cl}
+        \toprule
+        Label & Description \\ 
+        \midrule 
+        0 & T-shirt/top \\
+        1 & Trouser \\ 
+        2 & Pullover \\ 
+        3 & Dress \\ 
+        4 & Coat \\ 
+        5 & Sandal \\
+        6 & Shirt \\ 
+        7 & Sneaker \\
+        8 & Bag \\
+        9 & Ankle Boot \\
+    \end{tabular}
+\end{table}
 \FloatBarrier
-The data is split into 60\,000 training and 10\,000 test images with the 
-canonical split. All model selection and verification is done on the 
-training data, while the test images are kept out and used once
-for testing the chosen models. 
-The data. 
-The intensity value of each pixel in the images are 
-between $0$ and $255$. For the training data the pixel values 
-are standardized to values between $[0,1]$.  
-For the feed forward neural network and the gradient boosting
-The $28 \times 28$ images are flattened to a one dimension vector 
-of size $784$. The original dimensions are kept for the 
-convolutional neural network.  
-For model selection, a subsection of the training data 
-from the canonical split is chosen for efficiency, the 
-number of data points are chosen as $1000$ initially. 
-Choosing a subsection of the data is
- done using numpy \textit{concatenate} choosing 
-random index values with numpy \textit{random generator choice}.  
-The seed for generating random values throghout this project
-is $2026$. 
+Images and labels are stored in the same file format as the MNIST data set, which is 
+designed for storing vectors and multidimensional matrices. The class labels
+allows us to easier retrieve examples with a certain calass label. Each class
+have a variety of product images within each product description, as seen in Fig.~\ref{fig:class-examples}.
+\begin{figure}[H]
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Classes.png}
+    \caption{Ten randomly chosen examples from each class in the training set}
+    \label{fig:class-examples}
+\end{figure}
+\begin{figure}[H]
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Class_mean.png}
+    \caption{The mean and standard deviation of all training examples from each class}
+    \label{fig:class-mean}
+\end{figure}
+Fig.~\ref{fig:class-mean} shows the mean over all training examples, something to notice here is that
+T-shirt, shirt, coat, pullover and dress have som rather strong similarites, offering addition
+trouble for classificating the different classes. Sneaker, ankle booth and sandal also show similarites.
+With the bag included, this can be grouped into three groups of clothing and fashion attire, \textit{torso clothing}, 
+\textit{shoes} and \textit{bags}. 
+\cite{MNIST1998}\cite{xiaoFashionMNISTNovelImage2017}\cite{ZalandoresearchGit}
+\subsubsection{Data processing}
+The split into $60,000$ training images and $10,000$ test images is the \textit{canonical split}. 
+Both training and test set contain input values $x$ and target values $y$ stored in the same way.
+The inputs values $x$ is a matrix of size $(60 000, 28, 28)$; containing the images,
+while the target values $y$ is a a single vector of size $(60,000)$; containing the true label for each image. \\
+The pixel values in the input data are rescaled to be within [0,1], instead of [0,255]. \\
+For \textit{Logistic regression}, \textit{feed forward neural network} and \textit{Gradient Boosting} the input matrix $X$ 
+is reshaped to a matrix of size of $60000, 784$, one row per image, such that each image is a one-dimensional vector 
+of length $28\times 28 = 784$ pixel values. \cite{Project2} \\
+For the \textit{convolutional neural network} the original image size is kept,
+since the convolutions can handle data in two dimensions. \\  
+The target values $y$, which contain the true label for each image, must be transformed to match the output of the softmax Eq.~\eqref{eq:Softmax}, 
+which is the output of the feed forward neural network; containing the class probabilites for each image, and is used in calcultating the cost function. 
+To do this the target values are \textit{one-hot encoded} - Eq.~\eqref{eq:OneHot}, 
+which turns the target into a 2 dimensional matrix of shape $(60 000, 10)$; each class containing a one-hot label for each image,
+where only one class has the value $1$ for a single image, meaning that this particular imagee is true for this class,
+and all other classes have value $0$. \\
+The creators of \textit{Fashion-MNIST}, included the results of their own experiments with different methods on the data set, where
+all algorithms are repeated 5 times by shuffling the training data and average accuracy on the test set is reported. The benchmark
+of the MNIST dataset is also included for a side-by-side compraison. The table can be found in the article \cite{xiaoFashionMNISTNovelImage2017},
+and a comprehensive table with explanations on the alghorithms can be found on \url{https://github.com/zalandoresearch/fashion-mnist}. 
+A crop of the table from the article is included in Fig.~\ref{fig:research}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Research.png}
+    \caption{A crop from the article \cite{xiaoFashionMNISTNovelImage2017}, where the creators of Fashion-MNIST experiments with different alghoritms on the data set. Only the test accuracy is included as a measure of quality, and MNIST is included as the benchmark. Different model parameters are also shown for reference.} 
+    \label{fig:research}
+\end{figure}
 
-\subsubsection{One hot encoding}
 
