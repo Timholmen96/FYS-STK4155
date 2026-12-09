@@ -1,18 +1,15 @@
 % !TEX root = Project3/Rapport/Project3.tex
 % LLM declaration (Claude Code, 2026-11-19): level 1 – LaTeX syntax, spelling and notation fixes only.
-\subsection{Cost function and activation functions}
+\subsection{Activation functions, cost functions and their gradients}
 \label{sec:theory-Cost}
-The loss function is the most important function 
-for training, since training a model is equivalent
-to minimizing the cost function of the model.  
-
-\subsection{Activation functions and their gradients}
 % Equations for the activation functions and their gradients.
 % LLM Declaration: Equations generated with Codex assistance.
 The activation function must be non-linear, and for gradient based traning it must be differentiable almost everywhere.
 Beyond that the choise is open, and it matters more than one might expect. The property to keep in view is the \text{derivative}, 
 because it is the derivative that is used in the backpropogation algorithm and therefore decides where a gradient survives
-its passage through a layer. \cite[p.~241]{LectureNotes}
+its passage through a layer. The first derivative in the backpropagation is of the cost function, which in simple terms measures
+the difference between the predicted value and the target value. 
+\cite[p.~241]{LectureNotes}
 \subsubsection{Sigmoid function}
 The logistic or sigmoid function is defined as 
 \begin{equation}

@@ -1,0 +1,35 @@
+% !TEX root = Project3/Rapport/Project3.tex
+\subsection{Final test set and cross validation}
+\label{sec:theory-crossval}
+The training data from the canonical split is used for both choosing the model hyperparameters with
+\text{cross validation} and for training the chosen model, while the test data is \textit{kept out} for one final test on the chosen model. 
+The canonical split is done to ensure that no information about the test set leakes into the traning data
+during validation and training. Thus the training data itself must be split into training and test data, 
+a single split wastes data and gives an estimate that depends on which pints happened to fall where, repeating
+the split at random improves matter, but some samples may land in the test set far more often than others, 
+giving them an undue influence. \textit{K-fold cross validation} is a method that removes
+the imbalance by structuring the splitting. \\
+The data are divided into $k$ roughly equal, mutually exclusive and exhaustive subsets, the \textit{folds}.
+Each fold in turn plays the role of the test set while the union of the remaining $k-1$ folds serves
+as the training set. Each observation is there used for testing exactly once and for training exactly
+$k-1$ times. The procedure is:
+\begin{enumerate}
+    \item Shuffle the data set at random.
+    \item Split it into \textit{k} fold. 
+    \item For each fold: hold i tout, fit the model on the remaining folds, evaluate on the held-out
+    fold, record the score and discard the model.
+    \item Summarise the model by the mean, and the spread, of the \textit{k} scores.
+\end{enumerate}
+Values of $k$ between five and ten are the usual choice, and for this project
+the chosen number of folds is $\bm{5}$. \\ 
+The cross validation is used to test different model hyperparameters, and the model with the highest 
+cross validation accuracy is chosen. An important trick used in this project, is that models
+with accuracy values within one standard error of the best, is chosen based on both model 
+simplicity and efficiency. Since models with an accuracy within one standard error of each other
+are only differentiated by the noise in the data, we cannot choose the best model from the accuracy alone. 
+Simplicity and efficiency (data cost) are general terms, and will be explained throughout the project whenever
+they apply for specific model hyperparameters. An example is the case of a neural network cross validated
+with the number of hidden layers and nodes as variable hyperparameters, using 5-fold cross validation on 
+each choice of hyperparameter and averaging over the folds of each to obtain the accuracy of the different model architecture;
+if two models achieve an accuracy within one standard error of each other, the model with least nodes 
+and hidden layers is chosen for simplicity and efficieny. \cite[p.~66]{LectureNotes}

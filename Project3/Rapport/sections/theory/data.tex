@@ -70,9 +70,10 @@ while the target values $y$ is a a single vector of size $(60,000)$; containing 
 The pixel values in the input data are rescaled to be within [0,1], instead of [0,255]. \\
 For \textit{Logistic regression}, \textit{feed forward neural network} and \textit{Gradient Boosting} the input matrix $X$ 
 is reshaped to a matrix of size of $60000, 784$, one row per image, such that each image is a one-dimensional vector 
-of length $28\times 28 = 784$ pixel values. \cite{Project2} \\
+of length $28\times 28 = 784$ pixel values. \\
 For the \textit{convolutional neural network} the original image size is kept,
-since the convolutions can handle data in two dimensions. \\  
+since the convolutions can handle data in two dimensions. An addition dimension is added for the 
+channel including the depth, which for grayscale images equals 1 for the input data. \\  
 The target values $y$, which contain the true label for each image, must be transformed to match the output of the softmax Eq.~\eqref{eq:Softmax}, 
 which is the output of the feed forward neural network; containing the class probabilites for each image, and is used in calcultating the cost function. 
 To do this the target values are \textit{one-hot encoded} - Eq.~\eqref{eq:OneHot}, 
@@ -83,12 +84,14 @@ The creators of \textit{Fashion-MNIST}, included the results of their own experi
 all algorithms are repeated 5 times by shuffling the training data and average accuracy on the test set is reported. The benchmark
 of the MNIST dataset is also included for a side-by-side compraison. The table can be found in the article \cite{xiaoFashionMNISTNovelImage2017},
 and a comprehensive table with explanations on the alghorithms can be found on \url{https://github.com/zalandoresearch/fashion-mnist}. 
-A crop of the table from the article is included in Fig.~\ref{fig:research}:
+A crop of the table from the article is included in Fig.~\ref{fig:research}. 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{Figures/Research.png}
     \caption{A crop from the article \cite{xiaoFashionMNISTNovelImage2017}, where the creators of Fashion-MNIST experiments with different alghoritms on the data set. Only the test accuracy is included as a measure of quality, and MNIST is included as the benchmark. Different model parameters are also shown for reference.} 
     \label{fig:research}
 \end{figure}
+\cite{xiaoFashionMNISTNovelImage2017}
+\cite{Project2}
 
 
