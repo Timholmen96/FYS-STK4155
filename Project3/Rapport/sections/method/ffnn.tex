@@ -42,7 +42,7 @@ test data, there are two options here: \\
 is a row of 10 probabilities for each image, where each probability belongs to each class. \\
 \textit{predict} returns the predcition for each image, a label between [0,9] for each image,
 using the max value of each probability row from \textit{predict\_proba}.
-This code is reused from \cite{Project2}, a project classifying the \textit{MNIST} data
+This code is reused from \cite{FYSSTK4155Project2Main} with modifications, a project classifying the \textit{MNIST} data
 using a feed forward neural network. \\
 The \textit{NeuralNetwork} uses backpropagation to compute the gradients, as mentioned in \ref{sec:theory-ffnn}, 
 which are used in each minibatch in \textit{train\_sgd}, these gradients are verified against the established
@@ -60,7 +60,48 @@ seen below.
 %Describe your algorithms and their implementation, and the tests you have performed. Say
 %which parts are your own code (from project 2 or new) and which parts use Scikit-Learn,
 %TensorFlow/Keras, PyTorch, XGBoost or other libraries. 
-
+The logistic regression model is establies as a \textit{NeuralNetClassifier} with no hidden layers,
+and the softmax as output function. The hyperparameters which are cross validated are the learning rate
+$\gamma$, the ridge penalty $\lambda$ and the number of epochs in stochastic gradient descent. 
+The cross validation splitting is done with the \textit{StratifiedKFold} class from the sci-kit learn module \textit{model\_selection},
+with 5 folds, random shuffle on the samples and $random\_state=2026$.
+The cross validation is done using \textit{GridSearchCV} from the same sci-kit module, Ref.~\ref{sec:gridsearch} which uses stratified kfold as 
+its splitting strategy. The gridsearch is done with the following hyper parameter grid
+\begin{itemize}
+    \item \textit{Learning rate} $\gamma: [1e-4, 1e-3, 1e-3]$
+    \item \textit{Ridge penalty} $\lambda: [0.0, 1e-4, 1e-3, 1e-2]$
+    \item \textit{Epochs}: [20, 40, 60]
+    \label{item: lr-paramgrid}
+\end{itemize}
+A heatmap of the results can be seen in Fig.~\ref{fig:lr-heatmap}
+\begin{figure}[H]
+    \centering 
+    \includegraphics[width=\linewidth]{Results/lr/Heatmap_CV.png}
+    \caption{The result of the crossvalidation over the hyperparemeters in \ref{item: lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red color indicates the selected model within one se}
+    \label{fig:lr-heatmap}
+\end{figure}
+The one standard error selection is based on simplicity and efficiency, for this cross validation the choice is based on 
+the highest penalty value $lambda$ and lowest epoch value with the highest accuracy. The chosen hyperparameters are:
+\begin{itemize}
+    \item $\lambda = 0.001$.
+    \item $\gamma = 0.0001$.
+    \item epochs = $20$.
+    \label{item:lr-chosenparam}
+\end{itemize}
+Choosing the lowest epoch value, is reasonable since a lower epoch value decreases the data cost and the 
+risk of overfitting. Choosing the highest lambda value is reasonable since it reduces the number of 
+effective parameters in the model. \\
+This final model is then fit on the full training data from the canonical split $x_train$, $y_train$ and predicted once
+on the kept out test data $x_test$. \\
+% Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba
+% Jeg må også nevne hvordan verdiene under beregnes
+Accuracy with standard error, macro $F1$, macro AUC and log loss are calculated as described in \ref{sec:theory-moq}. \\
+Confusion matrix is created with the prediction and target data from the test set using the \textit{confusion\_matrix} class
+from the \textit{sci-kit metrics} module. \\
+The roc curve is created with \textit{roc\_curve} from the same module,
+using the predict\_proba function of the neuralnetclassifier. 
+The test data is one hot encoded using label\_binarize from the scikit module \textit{preprocessing}.
+\cite{Confusion_matrix}\cite{Roc_curve}\cite{GridSearchCV}
 
 \subsection{Feed forward neural network}
 \label{sec:method-ffnn}

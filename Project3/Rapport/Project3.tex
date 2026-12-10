@@ -1,5 +1,10 @@
 % Preserve the LaTeX kernel label before REVTeX replaces it.
 \let\ReportKernelLabel\label
+% LLM declaration (Claude Code, 2026-12-10): hides REVTeX's notice "Repair the float package".
+% The float package is loaded by algorithm.sty (and needed for [H]); REVTeX patches it successfully
+% and only reports that it did. The real problem would be "Failed to patch the float package", which is not filtered.
+\RequirePackage{silence}
+\WarningFilter{revtex4-1}{Repair the float package}
 \documentclass[aps,rmp,reprint,raggedbottom,amsmath,amssymb,longbibliography,floatfix]{revtex4-1}
 
 \usepackage{bm}

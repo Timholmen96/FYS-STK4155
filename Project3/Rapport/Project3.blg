@@ -13,6 +13,9 @@ Database file #1: Project3Notes.bib
 Database file #2: References.bib
 control{REVTEX41Control}, control.key{N/A}, control.author{N/A}, control.editor{N/A}, control.title{N/A}, control.pages{N/A}, control.year{N/A}, control.eprint{N/A}, 
 control{apsrev41Control}, control.key{N/A}, control.author{48}, control.editor{1}, control.title{0}, control.pages{1}, control.year{1}, control.eprint{N/A}, 
+Warning--to sort, need author or key in Confusion_matrix
+Warning--to sort, need author or key in Roc_curve
+Warning--to sort, need author or key in GridSearchCV
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 merlin.mbs apsrmp4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
 Control: key (0) 
@@ -23,45 +26,45 @@ Control: page (1) range
 Control: year (1) truncated
 Control: production of eprint (0) enabled
 Warning--empty chapter and pages in chenXGBoostScalableTree2016
-You've used 8 entries,
+You've used 12 entries,
             5876 wiz_defined-function locations,
-            1646 strings with 15783 characters,
-and the built_in function-call counts, 6320 in all, are:
-= -- 416
-> -- 145
-< -- 60
-+ -- 53
-- -- 57
-* -- 907
-:= -- 664
-add.period$ -- 11
-call.type$ -- 8
-change.case$ -- 40
-chr.to.int$ -- 18
-cite$ -- 9
-duplicate$ -- 618
-empty$ -- 412
-format.name$ -- 69
-if$ -- 1159
+            1664 strings with 16363 characters,
+and the built_in function-call counts, 8433 in all, are:
+= -- 620
+> -- 160
+< -- 66
++ -- 60
+- -- 60
+* -- 1171
+:= -- 908
+add.period$ -- 19
+call.type$ -- 12
+change.case$ -- 61
+chr.to.int$ -- 22
+cite$ -- 22
+duplicate$ -- 815
+empty$ -- 584
+format.name$ -- 75
+if$ -- 1571
 int.to.chr$ -- 1
 int.to.str$ -- 8
-missing$ -- 79
-newline$ -- 70
-num.names$ -- 24
-pop$ -- 269
+missing$ -- 93
+newline$ -- 82
+num.names$ -- 28
+pop$ -- 361
 preamble$ -- 1
-purify$ -- 41
+purify$ -- 62
 quote$ -- 0
-skip$ -- 228
+skip$ -- 325
 stack$ -- 0
-substring$ -- 158
-swap$ -- 532
-text.length$ -- 12
+substring$ -- 220
+swap$ -- 670
+text.length$ -- 13
 text.prefix$ -- 0
 top$ -- 10
-type$ -- 105
-warning$ -- 1
-while$ -- 34
+type$ -- 162
+warning$ -- 4
+while$ -- 37
 width$ -- 0
-write$ -- 101
-(There was 1 warning)
+write$ -- 130
+(There were 4 warnings)

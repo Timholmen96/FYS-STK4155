@@ -6,7 +6,7 @@
 %Control: page (1) range
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{6}%
+\begin{thebibliography}{10}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -49,6 +49,15 @@
 \providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
 \let\auto@bib@innerbib\@empty
 %</preamble>
+\bibitem [{Con(2026)}]{Confusion_matrix}%
+  \BibitemOpen
+   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Confusion\_matrix},}\ }\bibinfo {howpublished} {https://scikit-learn/stable/modules/generated/sklearn.metrics.confusion\_matrix.html}\BibitemShut {NoStop}%
+\bibitem [{Gri(2026)}]{GridSearchCV}%
+  \BibitemOpen
+   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {{{GridSearchCV}}},}\ }\bibinfo {howpublished} {https://scikit-learn.org/stable/modules/generated/sklearn.model\_selection.GridSearchCV.html}\BibitemShut {NoStop}%
+\bibitem [{Roc(2026)}]{Roc_curve}%
+  \BibitemOpen
+   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Roc\_curve},}\ }\bibinfo {howpublished} {https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc\_curve.html}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Chen}\ and\ \citenamefont {Guestrin}(2016)}]{chenXGBoostScalableTree2016}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Chen}}, \ and\ \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont {Guestrin}}} (\bibinfo {year} {2016}),\ \bibfield  {title} {\enquote {\bibinfo {title} {{{XGBoost}}: {{A Scalable Tree Boosting System}}},}\ }in\ \href {\doibase 10.1145/2939672.2939785} {\emph {\bibinfo {booktitle} {Proceedings of the 22nd {{ACM SIGKDD International Conference}} on {{Knowledge Discovery}} and {{Data Mining}}}}},\ pp.\ \bibinfo {pages} {785--794},\ \Eprint {http://arxiv.org/abs/1603.02754} {arXiv:1603.02754 [cs.LG]} \BibitemShut {NoStop}%
@@ -58,6 +67,9 @@
 \bibitem [{\citenamefont {{Hjorth-Jensen}}(2026)}]{Project2}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {{Hjorth-Jensen}}}} (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Project 2 on {{Machine Learning}}},}\ }\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Holmen}(2026)}]{FYSSTK4155Project2Main}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Holmen}}} (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {{{FYS-STK4155}}/{{Project2}} at main {$\cdot$} {{Timholmen96}}/{{FYS-STK4155}}},}\ }\bibinfo {howpublished} {https://github.com/Timholmen96/FYS-STK4155/tree/main/Project2}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Lecun}\ \emph {et~al.}(1998)\citenamefont {Lecun}, \citenamefont {Bottou},\ and\ \citenamefont {Haffner}}]{MNIST1998}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Lecun}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Bottou}}, \ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Haffner}}} (\bibinfo {year} {1998}),\ \bibfield  {title} {\enquote {\bibinfo {title} {Gradient-based learning applied to document recognition},}\ }\href {\doibase 10.1109/5.726791} {\bibfield  {journal} {\bibinfo  {journal} {Proceedings of the IEEE}\ }\textbf {\bibinfo {volume} {86}},\ \bibinfo {pages} {2278--2324}}\BibitemShut {NoStop}%
