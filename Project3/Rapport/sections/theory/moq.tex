@@ -1,15 +1,6 @@
 % !TEX root = Project3/Rapport/Project3.tex
 \subsection{Measures of quality}
 \label{sec:theory-moq}
-\begin{itemize}
-    \item Confusion Matrix
-    \item ROC curve
-    \item AUC value
-    \item F1
-    \item LogLoss
-    \item Accuracy
-\end{itemize}
-
 % 5.10 Measuring the quality of a classifier: 164-166
 We need measures appropriate to discrete outcomes, and no single number will do
 to measure the quality of a model, we need different measures which will be explained.
@@ -42,14 +33,14 @@ values (pictures) with true class $j$ predicted as class $k$.
     \end{array}
     \label{eq:confusion9}    
 \end{equation}
-TP: The diagonal holds the true positive values for each class.  
+TP: The diagonal holds the true positive values for each class.  \\
 
-FN: The false negative values for each class $k$ is the full row for that class except $k=j$.    
+FN: The false negative values for each class $k$ is the full row for that class except $k=j$. \\
 
-FP: The false positive for each class $k$ is the full column for that class except $k=j$.  
+FP: The false positive for each class $k$ is the full column for that class except $k=j$.  \\
 
 TN: The true negative for each class $k$ is the rest: all elements where the model predicts that the element is not in class $k$; 
-even though the classification is wrong, it is counted as a true negative if it is true that the class is not $k$.   
+even though the classification is wrong, it is counted as a true negative if it is true that the class is not $k$.   \\
 
 Accuracy is the fraction correctly classified , with n data points the equation is:
 \begin{equation}

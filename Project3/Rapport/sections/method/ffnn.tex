@@ -1,5 +1,66 @@
 % !TEX root = Project3/Rapport/Project3.tex
+\subsection{Neuralnetclassifier}
+Both the logistic regression and the feed forward neural network are based on two classes \textit{NeuralNetwork}
+and \textit{NeuralNetclassifier}, together with a stochastic gradient descent function \textit{train\_sgd}
+and the \textit{Optimizer} class: \\
+The neuralnetclassifier binds together all modules mentioned above, the
+input variables are listed below, with its standard value.
+\begin{itemize}
+    \item Hidden layers: (64,0)
+    \item Sctivation function: \textit{ReLu}.
+    \item Learning rate: $\gamma=0.01$
+    \item Ridge penalty: $\lambda=0.0$
+    \item Training method: \textit{adam}
+    \item epochs: $100$
+    \item batch size: $20$
+    \item seed = 2026
+    \item dtype = "float64"
+\end{itemize}
+The classifier contains several functions; 
+The \textit{fit} function establishes the activation function and their derivatives 
+in the hidden layers and sets the \textit{softmax} function as the output activation function. 
+It takes only the input values of $X$ and target values of $y$ as input, and one-hot encodes the target values. \\
+The next step is to establish the network calling on the \textit{NeuralNetwork} class; the input variables of the neural
+network is listed below, the standard values will be written in the list:
+\begin{itemize}
+    \item Network input size: $784$ - the length of the input
+    \item Layer output sizes
+    \item Activation functions 
+    \item Activation derivatives
+    \item Cost function: cross entropy
+    \item Cost derivative: None
+\end{itemize}
+The layer output sizes uses the hidden layer input from the classifier, with the last layer being the number of 
+classes, which equals 10. The activation function  and the derivatives takes the established activation function 
+and their derivatives as values. The cost derivative is none since the derivative is computed using backpropagation,
+as mentioned in \ref{sec:theory-ffnn}. 
+The neural network is then fed into the \textit{train\_sgd} function, which trains the network using the above
+mentioned variables with stochastic gradient descent and adam. 
+The network, its layers and history is stored as objects in the class, which is used to predict on
+test data, there are two options here: \\
+\textit{predict\_proba} returns the softmax output, with clean class probabilites for each image, that 
+is a row of 10 probabilities for each image, where each probability belongs to each class. \\
+\textit{predict} returns the predcition for each image, a label between [0,9] for each image,
+using the max value of each probability row from \textit{predict\_proba}.
+This code is reused from \cite{Project2}, a project classifying the \textit{MNIST} data
+using a feed forward neural network. \\
+The \textit{NeuralNetwork} uses backpropagation to compute the gradients, as mentioned in \ref{sec:theory-ffnn}, 
+which are used in each minibatch in \textit{train\_sgd}, these gradients are verified against the established
+automatic differentation library \textit{jax}, with $64-bit floats$ ensuring numerical precision. The results can be
+seen below.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Results/Gradient_Check.png}
+    \caption{Gradient validation of the backpropagation with softmax as output function with cross entropy as cost function. Both Relu and sigmoid are used as activaiton functions in the hidden layers; a single hidden layer with 50 nodes and two layers with 50 and 100 nodes}
+    \label{fig:gradient-check}
+\end{figure}
+
 \subsection{Logistic Regression}
 \label{sec:method-lr}
+%Describe your algorithms and their implementation, and the tests you have performed. Say
+%which parts are your own code (from project 2 or new) and which parts use Scikit-Learn,
+%TensorFlow/Keras, PyTorch, XGBoost or other libraries. 
+
+
 \subsection{Feed forward neural network}
 \label{sec:method-ffnn}

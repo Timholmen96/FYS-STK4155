@@ -2,8 +2,8 @@
 \subsection{Logistic Regression}
 \label{sec:theory-lr}
 
-Logistic regression is a neural network with no hidden layers, and serves as a baseline for the 
-neural netoworks.For a binary classifier, the sigmoid function
+Logistic regression is a neural network with no hidden layers, and serves as a baseline for the more complex 
+neural netoworks. For a binary classifier, the sigmoid function
 would suffice as an output function, giving an output between (0,1) so it can be read as a probability. 
 For multiple classes, the output function is the softmax, which 
 is a variant of the sigmoid function for multiple classes; with two classes it reduces to the sigmoid. 
@@ -27,9 +27,9 @@ and no rearrangement extracts it. This is the reason this problem must be solved
 A neural network is logistic regression with hidden layers; the linear predictor $\bm{x}^T\bm{\theta}$ is a single
 artificial neuron, its sigmoid / softmax is that neurons activation function, and its cross entropy is the loss used 
 to train classification networks throughout deep learning. For neural networks, hidden layers with its  own artificial neurons
-are placed between the input $\bm{x}$ and the output $\sigma{\bm{x\theta}}$, the features $\theta$ of the hidden layers 
-are the values which are learning during optimization, with the goal of minimizing the difference between the 
-output values $\tilde{\bm{y}} = \bm{p} = \sigma(\bm{X\theta})$ and the target values $y$.  
+are placed between the input $\bm{x}$ and the output $\sigma({\bm{x^T}\bm{\theta}})$, the features $\theta$ of the hidden layers 
+are the values which are trained during optimization, with the goal of minimizing the difference between the 
+output values $\tilde{\bm{y}} = \bm{p} = \sigma(\bm{X^T}\bm{\theta})$ and the target values $\bm{y}$.  
 \subsubsection{Artificial neuron}
 The artificial neuron takes several inputs, forms a weighted sum, adds a bias and passes the result 
 through a non-linear function. Writing the inputs as $x_i$, the weights as $w_i$ and the bias as $b$,

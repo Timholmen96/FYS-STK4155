@@ -16,7 +16,7 @@ class NeuralNetClassifier(BaseEstimator, ClassifierMixin):
     def __init__(self, 
     hidden=(64,), activation="relu", 
     gamma=0.1, lmbd=0.0, 
-    penalty=None, method = "plain",
+    penalty=None, method = "adam",
     epochs=100, batch_size=20, # 
     seed=2026, dtype="float64"): # [Changed 2026-11-17] Added: dtype
         self.hidden = hidden
