@@ -11,7 +11,10 @@ from .NeuralNetwork import NeuralNetwork
 from .SGD import train_sgd
 # LLM declaration: The classifier trains its network with the project's SGD implementation.
 
-class NeuralNetClassifier(BaseEstimator, ClassifierMixin):
+# [Changed 2026-12-11] LLM declaration (Claude Code, 2026-12-11): ClassifierMixin moved before
+# BaseEstimator. With the old order, scikit-learn >= 1.6 did not recognise the class as a
+# classifier (is_classifier() was False). Training and predictions are unchanged.
+class NeuralNetClassifier(ClassifierMixin, BaseEstimator):
     "AI Declaration"
     def __init__(self, 
     hidden=(64,), activation="relu", 

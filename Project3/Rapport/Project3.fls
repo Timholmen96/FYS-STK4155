@@ -278,6 +278,7 @@ INPUT ./Figures/Research.png
 INPUT ./Figures/Research.png
 INPUT ./Figures/Research.png
 INPUT ./Figures/Research.png
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti9.tfm
 INPUT ./sections/theory/cost.tex
 INPUT ./sections/theory/cost.tex
 INPUT ./sections/theory/cost.tex
@@ -363,18 +364,11 @@ INPUT ./sections/method/main.tex
 INPUT ./sections/method/main.tex
 INPUT sections/method/main.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt8.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti9.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt9.tfm
 INPUT ./sections/method/ffnn.tex
 INPUT ./sections/method/ffnn.tex
 INPUT ./sections/method/ffnn.tex
 INPUT ./sections/method/ffnn.tex
 INPUT sections/method/ffnn.tex
-INPUT ./Results/Gradient_Check.png
-INPUT ./Results/Gradient_Check.png
-INPUT ./Results/Gradient_Check.png
-INPUT ./Results/Gradient_Check.png
-INPUT ./Results/Gradient_Check.png
 INPUT ./Results/lr/Heatmap_CV.png
 INPUT ./Results/lr/Heatmap_CV.png
 INPUT ./Results/lr/Heatmap_CV.png
@@ -539,6 +533,5 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb

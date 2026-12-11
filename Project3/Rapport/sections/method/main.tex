@@ -18,41 +18,8 @@ with the StratifiedKFold class from \textit{sci-kit learn model\_selection}:
 a variation of kfold that returns stratifed folds; the folds are made
 with the same percentage of samples from each class, since the classes are balanced
 this is equivalent to the same amount of samples from each class. ~\cite{StratifiedKFold} \\ 
-\begin{table}[htbp] % LLM declaration (Claude Code, 2026-12-11): float option [C] -> [htbp], \multicolumn typos fixed. %LLM: Skeleton with claude code - SJEKK DENNE MOT KODEN OG MODIFISER
-    \centering 
-    \caption{Implentation}
-    \begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
-        \toprule 
-        Component & Source \\ 
-        \midrule 
-        \multicolumn{2}{l}{\textit{Own code}} \\
-        FFNN: forward pass, backpropagation, softmax and cross-entropy, L2 penalty
-            & Project 2, modified (\texttt{NeuralNetwork.py}, \texttt{Act\_Cost.py}) \\
-        Minibatch SGD with Adam 
-            & Project 2, modified (\texttt{SGD.py}, \texttt{Optimizer.py}) \\ 
-        scikit-learn wrapper % Base estimator, 
-            & Project 2 (\texttt{NeuralNetClassifier.py}) \\
-        Logistic regression
-            & Project 2 network with no hidden layers \\ 
-        CNN cross-validation searcg 
-            & (\texttt{CNN.py}, \texttt{cv\_search\_cnn}) \\
-        Common evaluation
-            & New (\texttt{Evaluation.py}) \\
-        \midrule 
-        \multicolumn{2}{l}{\textit{Libraries}} \\
-        CNN layers, autograd, optimizer
-            & PyTorch \\ 
-        Gradient bossting 
-            & XGBoost (\texttt{XGBClassifier}) \\
-        Scaling, pipeline, folds, grid search, metrics
-            & scikit-learn \\
-        Gradient check
-            & JAX (\texttt{jax.grad}) \\
-        \bottomrule 
-    
-    \end{tabular}
-\end{table}
-\cite{XGBoostDocumentationXgboost}
+
+
 \subsubsection{GridSearchCV}
 \label{sec:gridsearch}
 The dense networks and xgboost use the class \textit{GridsearchCV} from sci-kit \textit{sci-kit learn model\_selection};
@@ -67,8 +34,8 @@ function is created \textit{cv\_search\_cnn} in the project \textit{Code/Structu
 The GridSearch requires a pipeline, which assemble several steps that can be cross-validated together
 while setting different parameters: it enables setting parameter name seperated by a \texttt{\_\_}.
 The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. \\
+\cite{GridSearchCV,brownleeHowGridSearch2022,Make_pipeline,Pipeline}
 
-\cite{GridSearchCV}\cite{brownleeHowGridSearch2022}\cite{Make_pipeline}\cite{Pipeline}
 \subsubsection{The dataset}
 The original training data consists of $60000$ images,
 which are reduced to $48000$ for efficiency. 
@@ -93,4 +60,4 @@ The roc curve is created with \textit{roc\_curve} from the same module,
 using the predict\_proba function of the neuralnetclassifier. 
 The test data for the roc is one hot encoded using label\_binarize
 from the scikit module \textit{preprocessing}. \\
-\cite{Confusion_matrix}\cite{Roc_curve}\cite{GridSearchCV}\cite{Sklearnmetrics} \\
+\cite{Confusion_matrix,Roc_curve,GridSearchCV,Sklearnmetrics} \\

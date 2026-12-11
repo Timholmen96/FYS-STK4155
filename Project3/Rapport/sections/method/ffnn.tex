@@ -6,31 +6,49 @@ and \textit{NeuralNetclassifier}, together with a stochastic gradient descent fu
 and the \textit{Optimizer} class: \\
 The neuralnetclassifier binds together all modules mentioned above, the
 input variables are listed below, with its standard value.
-\begin{itemize}
-    \item Hidden layers: (64,0)
-    \item Sctivation function: \textit{ReLu}.
-    \item Learning rate: $\gamma=0.01$
-    \item Ridge penalty: $\lambda=0.0$
-    \item Training method: \textit{adam}
-    \item epochs: $100$
-    \item batch size: $20$
-    \item seed = 2026
-    \item dtype = "float64"
-\end{itemize}
+\begin{table}[H]
+    \centering 
+    \caption{Neuralnetclassifier input values}
+    \label{tab:nnclass-input}
+    \begin{tabular}{l l}
+        \toprule
+        Input               & Values \\ 
+        \midrule 
+        Hidden layers       & (64,) \\ 
+        Activation function & ReLu \\ 
+        Learning rate       & 0.01 \\ 
+        Ridge penalty       & 0.0 \\ 
+        Method              & Adam \\ 
+        Epoch               & 100 \\ 
+        batchsize           & 20 \\
+        seed                & 2026 \\ 
+        dtype               & "float64" \\
+        \bottomrule 
+    \end{tabular}
+\end{table}
 The classifier contains several functions; 
 The \textit{fit} function establishes the activation function and their derivatives 
 in the hidden layers and sets the \textit{softmax} function as the output activation function. 
 It takes only the input values of $X$ and target values of $y$ as input, and one-hot encodes the target values. \\
 The next step is to establish the network calling on the \textit{NeuralNetwork} class; the input variables of the neural
 network is listed below, the standard values will be written in the list:
-\begin{itemize}
-    \item Network input size: $784$ - the length of the input
-    \item Layer output sizes
-    \item Activation functions 
-    \item Activation derivatives
-    \item Cost function: cross entropy
-    \item Cost derivative: None
-\end{itemize}
+\begin{table}[H]
+    \centering 
+    \caption{Neuralnetwork input values}
+    \label{tab:nn-input}
+    \begin{tabular}{l l}
+        \toprule
+        Input                  & Values \\ 
+        \midrule 
+        Network input size     & 784 \\
+        Layer output sizes     & ((hidden layers), target length) \\ 
+        Activation functions   & ReLu + softmax \\ 
+        Activation derivatives & ReLu\_der + None \\ 
+        Cost funtion           & cross-entropy \\
+        Cost derivative        & None \\
+        \bottomrule 
+    \end{tabular}
+\end{table}
 The layer output sizes uses the hidden layer input from the classifier, with the last layer being the number of 
 classes, which equals 10. The activation function  and the derivatives takes the established activation function 
 and their derivatives as values. The cost derivative is none since the derivative is computed using backpropagation,
@@ -42,19 +60,21 @@ test data, there are two options here: \\
 \textit{predict\_proba} returns the softmax output, with clean class probabilites for each image, that 
 is a row of 10 probabilities for each image, where each probability belongs to each class. \\
 \textit{predict} returns the predcition for each image, a label between [0,9] for each image,
-using the max value of each probability row from \textit{predict\_proba}.
-This code is reused from \cite{FYSSTK4155Project2Main} with modifications, a project classifying the \textit{MNIST} data
-using a feed forward neural network. \\
-The \textit{NeuralNetwork} uses backpropagation to compute the gradients, as mentioned in \ref{sec:theory-ffnn}, 
-which are used in each minibatch in \textit{train\_sgd}, these gradients are verified against the established
-automatic differentation library \textit{jax}, with $64-bit floats$ ensuring numerical precision. The results can be
-seen below.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{Results/Gradient_Check.png}
-    \caption{Gradient validation of the backpropagation with softmax as output function with cross entropy as cost function. Both Relu and sigmoid are used as activaiton functions in the hidden layers; a single hidden layer with 50 nodes and two layers with 50 and 100 nodes}
-    \label{fig:gradient-check}
-\end{figure}
+using the max value of each probability row from \textit{predict\_proba}. \\
+The \textit{NeuralNetwork} uses backpropagation to compute the gradients 
+which are used in each minibatch when training with stochastic gradient descent, 
+these gradients are verified against the established
+automatic differentation library \textit{jax}, with $64-bit floats$ ensuring numerical precision. \\
+One hidden layer with 50 nodes and two hidden layers
+with 50 and 100 nodes respectively, with both sigmoid and jax as activation functions, and softmax
+as output function. The max absolute difference between the backpropagated gradients and the
+jax gradients range between $2.3*10^{-18}$ to $3.5*10^{-17}$; these values are close
+to zero and prove agreement to numerical precision. \\
+To make the NeuralNetClassifier compatible with sci-kit learn modules, the classes
+\textit{BaseEstimator} and \textit{ClassifierMixin} from the module $base$ of sci-kit. 
+Baseestimator makes the classifier compatible with GridSearch, and provide
+important commands to set and retrieve parameters from the crossvalidation. Classifiermixin 
+sets the estimator type to "classifier". \cite{BaseEstimator,ClassifierMixin}
 
 \subsection{Logistic Regression}
 \label{sec:method-lr}
@@ -63,14 +83,9 @@ seen below.
 %TensorFlow/Keras, PyTorch, XGBoost or other libraries. 
 The logistic regression model is establies as a \textit{NeuralNetClassifier} with no hidden layers,
 and the softmax as output function. \\
-The model is placed in a pipeline using \textit{make\_pipeline}
-the pipeline is established with the preprocessing class \textit{StandardScaler} to scale the features with zero mean and unit variance. \\ 
-The hyperparameters which are cross validated are the learning rate
-$\gamma$, the ridge penalty $\lambda$ and the number of epochs in stochastic gradient descent. 
-The cross validation splitting is done with the \textit{StratifiedKFold} class from the sci-kit learn module \textit{model\_selection},
-with 5 folds, random shuffle on the samples and $random\_state=2026$.
-The cross validation is done using \textit{GridSearchCV} from the same sci-kit module, Ref.~\ref{sec:gridsearch} which uses stratified kfold as 
-its splitting strategy. The gridsearch is done with the following hyper parameter grid
+The model is placed in a pipeline using standardscaler to scale the features with zero mean and unit variance,
+before placing the pipeline along with the stratified 5 fold splitting strategy into \textit{GridSearchCV}. 
+The gridsearch is done with the following hyper parameter grid
 \begin{table}[H]
     \centering 
     \caption{Hyperparameter grid}
@@ -163,7 +178,8 @@ next cross validation steps, with the following hyperparameters:
 \end{figure}
 The strongest ridge penalty is chosen on the basis of model simplicity, a stronger penalty corresponds
 to less \textit{effective} parameters; effective since the ridge penalty never reaches zero
-as the lasso $L1$ penalty does. The chosen hyperparameters for after the two step cross validation is: \\
+as the lasso $L1$ penalty does. ~\cite[p.~86-87]{LectureNotes}
+The chosen hyperparameters for after the two step cross validation is: \\
 hidden layer nodes = $128$, activation function = ReLU, $\lambda = 10^{-3}$, $\gamma = 3*10^{-4}$, epochs = $20$. \\
 The chosen hyperparameters are placed on a clone of the original pipeline as for logistic regression.
 The model is then fit on the training set, and predicted once on the test set from the canonical split. 
