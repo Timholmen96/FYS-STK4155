@@ -12,10 +12,12 @@
 \usepackage{epstopdf}
 \usepackage{wrapfig}
 \usepackage{placeins}
-\usepackage{array}
+% LLM declaration (Claude Code, 2026-12-11): array, threeparttablex and dcolumn disabled (unused). With TeX Live 2026,
+% array.sty breaks p{} columns under REVTeX 4.1 ("Extra \or" in sections/method/main.tex).
+%\usepackage{array}
 \usepackage{listings}
-\usepackage[para,online,flushleft]{threeparttablex}
-\usepackage{booktabs,dcolumn}
+%\usepackage[para,online,flushleft]{threeparttablex}
+\usepackage{booktabs} % was booktabs,dcolumn (LLM declaration, Claude Code, 2026-12-11)
 \usepackage{xcolor}
 \usepackage{capt-of}
 \usepackage{algorithm}      % Algorithm float (caption, number, \label)

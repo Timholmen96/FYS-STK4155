@@ -6,18 +6,53 @@ This section will explain the main themes that are reused in more than one metho
 repeating segments. A general summary will suffice as to get an overview: \\
 Logistic regression and the feed forward neural network use a modification
 of classes and functions builts for solving the \textit{MNIST} dataset, which
-is imported from \cite{FYSSTK4155Project2Main}, and can be found at \url{https://github.com/Timholmen96/FYS-STK4155/tree/862c5ea24bd9e1c5fadd12639a38f64a0aaf9412/Project2}.\\
+is imported from \textit{Project 2} \footnote{\url{https://github.com/Timholmen96/FYS-STK4155/tree/main/Project2}}.
 The concolutional neural network is solved using the \textit{nn} package from \textit{pytorch}, 
 which provides an easy and modular way to build and train simple or complex
-neural networks. \cite{TorchNn}
+neural networks. ~\cite{TorchNn} \\
 Decision tree with boosting is solved using $XGBClassifier$, along with other
 functionalities imported from \textit{XGBoost:} an optimized distributed gradient
-boosting library. \cite{XGBoostDocumentationXgboost} \\
+boosting library. ~\cite{XGBoostDocumentationXgboost} \\
 The \textbf{Cross validation} splitting is the same for all methods: 5 folds
 with the StratifiedKFold class from \textit{sci-kit learn model\_selection}: 
 a variation of kfold that returns stratifed folds; the folds are made
 with the same percentage of samples from each class, since the classes are balanced
-this is equivalent to the same amount of samples from each class. \cite{StratifiedKFold} \\ 
+this is equivalent to the same amount of samples from each class. ~\cite{StratifiedKFold} \\ 
+\begin{table}[htbp] % LLM declaration (Claude Code, 2026-12-11): float option [C] -> [htbp], \multicolumn typos fixed. %LLM: Skeleton with claude code - SJEKK DENNE MOT KODEN OG MODIFISER
+    \centering 
+    \caption{Implentation}
+    \begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+        \toprule 
+        Component & Source \\ 
+        \midrule 
+        \multicolumn{2}{l}{\textit{Own code}} \\
+        FFNN: forward pass, backpropagation, softmax and cross-entropy, L2 penalty
+            & Project 2, modified (\texttt{NeuralNetwork.py}, \texttt{Act\_Cost.py}) \\
+        Minibatch SGD with Adam 
+            & Project 2, modified (\texttt{SGD.py}, \texttt{Optimizer.py}) \\ 
+        scikit-learn wrapper % Base estimator, 
+            & Project 2 (\texttt{NeuralNetClassifier.py}) \\
+        Logistic regression
+            & Project 2 network with no hidden layers \\ 
+        CNN cross-validation searcg 
+            & (\texttt{CNN.py}, \texttt{cv\_search\_cnn}) \\
+        Common evaluation
+            & New (\texttt{Evaluation.py}) \\
+        \midrule 
+        \multicolumn{2}{l}{\textit{Libraries}} \\
+        CNN layers, autograd, optimizer
+            & PyTorch \\ 
+        Gradient bossting 
+            & XGBoost (\texttt{XGBClassifier}) \\
+        Scaling, pipeline, folds, grid search, metrics
+            & scikit-learn \\
+        Gradient check
+            & JAX (\texttt{jax.grad}) \\
+        \bottomrule 
+    
+    \end{tabular}
+\end{table}
+\cite{XGBoostDocumentationXgboost}
 \subsubsection{GridSearchCV}
 \label{sec:gridsearch}
 The dense networks and xgboost use the class \textit{GridsearchCV} from sci-kit \textit{sci-kit learn model\_selection};
@@ -26,12 +61,13 @@ Gridsearch is capable of crossvalidating and storing the values of cross validat
 a grid of hyperparemeters, storing a multitude of model hypereparemeters with its training and validation accuracy,
 standard error and fit time, among other options. The best model accuracy is
 stored as a trained model, the rest of the models must be refitted with the
-stored hyperparameters. \ref{sec:theory-crossval} \cite{brownleeHowGridSearch2022}\cite{GridSearchCV} \\
+stored hyperparameters.  \\
 Unfortunately gridsearch is not compatible with CNN`s, so a seperate
 function is created \textit{cv\_search\_cnn} in the project \textit{Code/Structure/CNN.py}. \\
 The GridSearch requires a pipeline, which assemble several steps that can be cross-validated together
 while setting different parameters: it enables setting parameter name seperated by a \texttt{\_\_}.
-The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. 
+The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. \\
+
 \cite{GridSearchCV}\cite{brownleeHowGridSearch2022}\cite{Make_pipeline}\cite{Pipeline}
 \subsubsection{The dataset}
 The original training data consists of $60000$ images,
@@ -58,6 +94,3 @@ using the predict\_proba function of the neuralnetclassifier.
 The test data for the roc is one hot encoded using label\_binarize
 from the scikit module \textit{preprocessing}. \\
 \cite{Confusion_matrix}\cite{Roc_curve}\cite{GridSearchCV}\cite{Sklearnmetrics} \\
-
-All code can be found at: 
-\url{https://github.com/Timholmen96/FYS-STK4155/tree/6739e2798857f142ba799060acf536734bb2f547/Project3/Code}

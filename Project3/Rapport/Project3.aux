@@ -117,6 +117,7 @@
 \newlabel{fig:fig10_5}{{10}{9}{Max pooling with F = S = 2, Eq. \eqref {eq:pooling}. The four non-overlapping windows shown in four colors and each contribute its maximum value to the correspondingly coloured output cell. Three quarters of the activations are discarded and nothing is learned; the operation has no parameters}{figure.10}{}}
 \citation{LectureNotes}
 \citation{LectureNotes}
+\citation{LectureNotes}
 \newlabel{eq:receptivefield}{{38}{10}{Receptive field}{equation.38}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4}Backpropagation}{10}{section*.24}\protected@file@percent }
 \newlabel{eq:filter-gradient}{{39}{10}{}{equation.39}{}}
@@ -125,18 +126,17 @@
 \newlabel{eq:pooling-grad}{{42}{10}{}{equation.42}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {5}Dropout}{10}{section*.25}\protected@file@percent }
 \newlabel{eq:dropout}{{43}{10}{}{equation.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G}Decision trees with gradient boosting}{10}{section*.26}\protected@file@percent }
+\newlabel{sec:theory-xgboost}{{II.G}{10}{}{section*.26}{}}
 \citation{LectureNotes}
-\citation{LectureNotes}
-\@writefile{toc}{\contentsline {subsection}{\numberline {G}Decision trees with gradient boosting}{11}{section*.26}\protected@file@percent }
-\newlabel{sec:theory-xgboost}{{II.G}{11}{}{section*.26}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {1}Basics of a tree}{11}{section*.27}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {2}Regression trees}{11}{section*.28}\protected@file@percent }
 \newlabel{eq:Gini}{{44}{11}{}{equation.44}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {3}Gradientboost}{11}{section*.29}\protected@file@percent }
+\newlabel{eq: tree_basis}{{45}{11}{}{equation.45}{}}
+\newlabel{eq:fs_fit}{{46}{11}{}{equation.46}{}}
 \citation{LectureNotes}
 \citation{chenXGBoostScalableTree2016}
-\newlabel{eq: tree_basis}{{45}{12}{}{equation.45}{}}
-\newlabel{eq:fs_fit}{{46}{12}{}{equation.46}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4}XGBoost}{12}{section*.30}\protected@file@percent }
 \newlabel{eq:Cost_XG}{{47}{12}{}{equation.47}{}}
 \newlabel{eq:Optimize}{{48}{12}{}{equation.48}{}}
@@ -146,18 +146,22 @@
 \newlabel{sec:theory-moq}{{II.H}{12}{}{section*.31}{}}
 \newlabel{eq:confusion2}{{51}{12}{}{equation.51}{}}
 \newlabel{eq:confusion9}{{52}{12}{}{equation.52}{}}
+\newlabel{eq:2error}{{54}{12}{}{equation.54}{}}
 \citation{LectureNotes}
 \citation{LectureNotes}
-\newlabel{eq:2error}{{54}{13}{}{equation.54}{}}
-\newlabel{eq:harmonicmean}{{55}{13}{}{equation.55}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {I}Final test set and cross validation}{13}{section*.32}\protected@file@percent }
-\newlabel{sec:theory-crossval}{{II.I}{13}{}{section*.32}{}}
-\citation{FYSSTK4155Project2Main}
 \citation{TorchNn}
 \citation{XGBoostDocumentationXgboost}
 \citation{StratifiedKFold}
-\citation{brownleeHowGridSearch2022}
-\citation{GridSearchCV}
+\citation{XGBoostDocumentationXgboost}
+\newlabel{eq:harmonicmean}{{55}{13}{}{equation.55}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I}Final test set and cross validation}{13}{section*.32}\protected@file@percent }
+\newlabel{sec:theory-crossval}{{II.I}{13}{}{section*.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {J}Summary}{13}{section*.33}\protected@file@percent }
+\newlabel{sec:theory-summary}{{II.J}{13}{}{section*.33}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{13}{section*.34}\protected@file@percent }
+\newlabel{sec:methods}{{III}{13}{}{section*.34}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Main themes}{13}{section*.35}\protected@file@percent }
+\newlabel{sec:methods-main}{{III.A}{13}{}{section*.35}{}}
 \citation{GridSearchCV}
 \citation{brownleeHowGridSearch2022}
 \citation{Make_pipeline}
@@ -166,12 +170,7 @@
 \citation{Roc_curve}
 \citation{GridSearchCV}
 \citation{Sklearnmetrics}
-\@writefile{toc}{\contentsline {subsection}{\numberline {J}Summary}{14}{section*.33}\protected@file@percent }
-\newlabel{sec:theory-summary}{{II.J}{14}{}{section*.33}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{14}{section*.34}\protected@file@percent }
-\newlabel{sec:methods}{{III}{14}{}{section*.34}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A}Main themes}{14}{section*.35}\protected@file@percent }
-\newlabel{sec:methods-main}{{III.A}{14}{}{section*.35}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Implentation}}{14}{table.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {1}GridSearchCV}{14}{section*.36}\protected@file@percent }
 \newlabel{sec:gridsearch}{{III.A.1}{14}{}{section*.36}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {2}The dataset}{14}{section*.37}\protected@file@percent }
@@ -183,19 +182,20 @@
 \newlabel{fig:gradient-check}{{11}{15}{Gradient validation of the backpropagation with softmax as output function with cross entropy as cost function. Both Relu and sigmoid are used as activaiton functions in the hidden layers; a single hidden layer with 50 nodes and two layers with 50 and 100 nodes}{figure.11}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {C}Logistic Regression}{15}{section*.40}\protected@file@percent }
 \newlabel{sec:method-lr}{{III.C}{15}{}{section*.40}{}}
-\newlabel{item: lr-paramgrid}{{III.C}{15}{}{section*.40}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces The result of the crossvalidation over the hyperparemeters in \ref {item: lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red color indicates the selected model within one se}}{15}{figure.12}\protected@file@percent }
-\newlabel{fig:lr-heatmap}{{12}{15}{The result of the crossvalidation over the hyperparemeters in \ref {item: lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red color indicates the selected model within one se}{figure.12}{}}
-\newlabel{item:lr-chosenparam}{{III.C}{16}{}{figure.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Hyperparameter grid}}{15}{table.3}\protected@file@percent }
+\newlabel{tab:lr-paramgrid}{{III}{15}{Hyperparameter grid}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces The result of the crossvalidation over the hyperparemeters in \ref {tab:lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red box indicates the selected model within one sE}}{16}{figure.12}\protected@file@percent }
+\newlabel{fig:lr-heatmap}{{12}{16}{The result of the crossvalidation over the hyperparemeters in \ref {tab:lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red box indicates the selected model within one sE}{figure.12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {D}Feed forward neural network}{16}{section*.41}\protected@file@percent }
 \newlabel{sec:method-ffnn}{{III.D}{16}{}{section*.41}{}}
-\newlabel{item: ffnn-paragridA}{{III.D}{16}{}{section*.41}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces }}{16}{table.4}\protected@file@percent }
+\newlabel{tab:ffnn-paragridA}{{IV}{16}{}{table.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces The validation accuracy and training accuracy plotted against the number of epochs, with errorbars. The red circle encapsulates the best cv accuracy, since there is no other model within one standard error, it is the chosen best model; 20 epochs with a learning rate of $0.0003$.}}{16}{figure.13}\protected@file@percent }
 \newlabel{fig:ffnn-gridA}{{13}{16}{The validation accuracy and training accuracy plotted against the number of epochs, with errorbars. The red circle encapsulates the best cv accuracy, since there is no other model within one standard error, it is the chosen best model; 20 epochs with a learning rate of $0.0003$}{figure.13}{}}
-\newlabel{item: ffnn-paragridB}{{III.D}{16}{}{figure.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces The hyperperameters which are cross validated in the second step is the number of nodes in the hidden layer, the choice of activation funtion and the ridge penalty value. Note that the number of hidden layers is constant, only one hidden layer. }}{16}{table.5}\protected@file@percent }
+\newlabel{tab:ffnn-paragridB}{{V}{16}{The hyperperameters which are cross validated in the second step is the number of nodes in the hidden layer, the choice of activation funtion and the ridge penalty value. Note that the number of hidden layers is constant, only one hidden layer}{table.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces The validation accuracy plotted as a heatmap, witch penalty values on the y axis and hidden layers on the x axis. There are 4 models within one se, as seen from the dashed lines, the red color indicates the chosen model; activation function = ReLu, $\lambda = 0.001$, nodes = $128$}}{16}{figure.14}\protected@file@percent }
 \newlabel{fig:ffnn-gridB}{{14}{16}{The validation accuracy plotted as a heatmap, witch penalty values on the y axis and hidden layers on the x axis. There are 4 models within one se, as seen from the dashed lines, the red color indicates the chosen model; activation function = ReLu, $\lambda = 0.001$, nodes = $128$}{figure.14}{}}
-\newlabel{item: ffnn-paragridfinal}{{III.D}{17}{}{figure.14}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {E}CNN}{17}{section*.42}\protected@file@percent }
 \newlabel{sec:method-cnn}{{III.E}{17}{}{section*.42}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {F}XGBoost}{17}{section*.43}\protected@file@percent }
@@ -232,21 +232,9 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {25}{\ignorespaces Confusion matrix: normalized}}{19}{figure.25}\protected@file@percent }
 \newlabel{fig:boost-cm_norm}{{25}{19}{Confusion matrix: normalized}{figure.25}{}}
 \bibdata{Project3Notes,References}
-\bibcite{TorchNn}{{1}{2017}{{Tor}}{{}}}
-\bibcite{Confusion_matrix}{{2}{2026}{{Con}}{{}}}
-\bibcite{GridSearchCV}{{3}{2026}{{Gri}}{{}}}
-\bibcite{Make_pipeline}{{4}{2026}{{Mak}}{{}}}
-\bibcite{Pipeline}{{5}{2026}{{Pip}}{{}}}
-\bibcite{Roc_curve}{{6}{2026}{{Roc}}{{}}}
-\bibcite{Sklearnmetrics}{{7}{2026}{{Skl}}{{}}}
-\bibcite{StratifiedKFold}{{8}{2026}{{Str}}{{}}}
-\bibcite{XGBoostDocumentationXgboost}{{9}{2026}{{XGB}}{{}}}
-\bibcite{brownleeHowGridSearch2022}{{10}{2022}{{Brownlee}}{{}}}
-\bibcite{chenXGBoostScalableTree2016}{{11}{2016}{{Chen\ and\ Guestrin}}{{}}}
-\bibcite{LectureNotes}{{12}{2016}{{{Hjorth-Jensen}}}{{}}}
-\bibcite{Project2}{{13}{2026}{{{Hjorth-Jensen}}}{{}}}
-\bibcite{FYSSTK4155Project2Main}{{14}{2026}{{Holmen}}{{}}}
-\bibcite{MNIST1998}{{15}{1998}{{Lecun\ \emph  {et~al.}}}{{Lecun, Bottou,\ and\ Haffner}}}
+\bibstyle{apsrmp4-1}
+\citation{REVTEX41Control}
+\citation{apsrev41Control}
 \@writefile{lof}{\contentsline {figure}{\numberline {26}{\ignorespaces }}{20}{figure.26}\protected@file@percent }
 \newlabel{fig:boost-roc}{{26}{20}{}{figure.26}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {27}{\ignorespaces }}{20}{figure.27}\protected@file@percent }
@@ -261,12 +249,5 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2}Text contributions}{20}{section*.53}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3}Code contributions}{20}{section*.54}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {a}LLM Declaration this section:}{20}{section*.55}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {}References}{20}{section*.56}\protected@file@percent }
-\bibcite{ZalandoresearchGit}{{16}{2022}{{Xiao}}{{}}}
-\bibcite{xiaoFashionMNISTNovelImage2017}{{17}{2017}{{Xiao\ \emph  {et~al.}}}{{Xiao, Rasul,\ and\ Vollgraf}}}
-\bibstyle{apsrmp4-1}
-\citation{REVTEX41Control}
-\citation{apsrev41Control}
-\newlabel{LastBibItem}{{17}{21}{}{section*.56}{}}
-\newlabel{LastPage}{{}{21}{}{}{}}
-\gdef \@abspage@last{21}
+\newlabel{LastPage}{{}{20}{}{}{}}
+\gdef \@abspage@last{20}

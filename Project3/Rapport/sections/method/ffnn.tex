@@ -71,27 +71,31 @@ The cross validation splitting is done with the \textit{StratifiedKFold} class f
 with 5 folds, random shuffle on the samples and $random\_state=2026$.
 The cross validation is done using \textit{GridSearchCV} from the same sci-kit module, Ref.~\ref{sec:gridsearch} which uses stratified kfold as 
 its splitting strategy. The gridsearch is done with the following hyper parameter grid
-\begin{itemize}
-    \item \textit{Learning rate} $\gamma: [1e-4, 1e-3, 1e-3]$
-    \item \textit{Ridge penalty} $\lambda: [0.0, 1e-4, 1e-3, 1e-2]$
-    \item \textit{Epochs}: [20, 40, 60]
-    \label{item: lr-paramgrid}
-\end{itemize}
+\begin{table}[H]
+    \centering 
+    \caption{Hyperparameter grid}
+    \label{tab:lr-paramgrid}
+    \begin{tabular}{l l}
+        \toprule
+        Hyperparameter & Values \\ 
+        \midrule 
+        Learning rate $\gamma$  & $10^{-4},\ 10^{-3},\ 10^{-2}$ \\
+        Ridge penalty $\lambda$ & $0,\ 10^{-4},\ 10^{-3},\ 10^{-2}$ \\
+        Epochs                  & $20,\ 40,\ 60$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
 A heatmap of the results can be seen in Fig.~\ref{fig:lr-heatmap}
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Results/lr/Heatmap_CV.png}
-    \caption{The result of the crossvalidation over the hyperparemeters in \ref{item: lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red color indicates the selected model within one se}
+    \caption{The result of the crossvalidation over the hyperparemeters in \ref{tab:lr-paramgrid} shown in three seperate heatmaps, on heatmap for each choice of epoch. The dashed lines are the models with accuracy within one standard error, the red box indicates the selected model within one sE}
     \label{fig:lr-heatmap}
 \end{figure}
 The one standard error selection is based on simplicity and efficiency, for this cross validation the choice is based on 
 the highest penalty value $lambda$ and lowest epoch value with the highest accuracy. The chosen hyperparameters are:
-\begin{itemize}
-    \item $\lambda = 0.001$.
-    \item $\gamma = 0.0001$.
-    \item epochs = $20$.
-    \label{item:lr-chosenparam}
-\end{itemize}
+$\lambda = 0.001$, $\gamma = 0.0001$, epochs = $20$. \\
 Choosing the lowest epoch value, is reasonable since a lower epoch value decreases the data cost and the 
 risk of overfitting. Choosing the highest lambda value is reasonable since it reduces the number of 
 effective parameters in the model. \\
@@ -102,21 +106,28 @@ the base module of sci-kit learn, the original pipeline is cloned and set with t
 The final model is fit on the full training data from the canonical split $x_train$, $y_train$ and predicted once
 on the kept out test data $x_test$. \\
 The measures of quality are computed with the predicted values, the predicted probabilites and the target values.
+
+
 \subsection{Feed forward neural network}
 \label{sec:method-ffnn}
 The neuralnetclassifier and pipeline is established with hidden layers and standard scaler, as the logistic regression
 model. Since the ffnn contains more hyperparameters, the cross validation with gridsearch is done in two steps, the total number of
 hyperparameters in the grid is: 
-\begin{itemize}
-    \item Method = adam
-    \item Hidden layers = $(64,)$
-    \item Activation function = ReLU
-    \item Ridge penalty $\lambda$ = $1e-4$
-    \item Learning rate $\gamma$ = $[3e-4, 1e-2, 1e-2]$
-    \item Epochs = [20, 40, 60]
-    \label{item: ffnn-paragridA}
-\end{itemize}
-As seen from \ref{item: ffnn-paragridA} the hyperparameters which are cross validated are the learning rate and
+\begin{table}[H]
+    \centering 
+    \caption{}
+    \label{tab:ffnn-paragridA}
+    \begin{tabular}{l l}
+        \toprule 
+        Hyperparameters & Values \\
+        \midrule 
+        Learning rate $\gamma$ & $10^{-4},\ 10^{-3},\ 10^{-2}$ \\
+        Epochs                 & $20,\ 40,\ 60$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As seen from \ref{tab:ffnn-paragridA} the hyperparameters which are cross validated are the learning rate and
 number of epochs, since these two values are connected. The result is plotted as graphs:
 \begin{figure}[H]
     \centering
@@ -128,18 +139,22 @@ Cross validating over the number of epochs did well, from Fig.~\ref{fig:ffnn-gri
 keeps increasing for the chosen model, while the validation accuracy decrease, a sign of overfitting. The lowest 
 learning rate won, thus the chosen hyperparameters $epochs = 20$ and $\gamma = 0.0003$ is locked for the 
 next cross validation steps, with the following hyperparameters:
-\begin{itemize}
-    \item Method = adam
-    \item Hidden layers = $[(32,), (64,), (128,)]$
-    \item Activation function = [ReLU, Sigmoid]
-    \item Ridge penalty $\lambda$ = $[0, 1e-4, 1e-3, 1e-2]$
-    \item Learning rate $\gamma$ = $[3e-4]$
-    \item Epochs = [20]
-    \label{item: ffnn-paragridB}
-\end{itemize}
-The hyperperameters which are cross validated in the second step is the number of nodes in the hidden layer, the choice
-of activation funtion and the ridge penalty value. Note that the number of hidden layers is constant, only
-one hidden layer. 
+\begin{table}[H]
+    \centering 
+    \caption{The hyperperameters which are cross validated in the second step is the number of nodes in the hidden layer, the choice
+            of activation funtion and the ridge penalty value. Note that the number of hidden layers is constant, only
+            one hidden layer. }
+    \label{tab:ffnn-paragridB}
+    \begin{tabular}{l l}
+        \toprule 
+        Hyperparameters & Values \\
+        \midrule 
+        Hidden layer nodes      & $32,\ 64,\ 128$ \\
+        Activation function     & ReLU,\ Sigmoid \\
+        Ridge penalty $\lambda$ & $0,\ 10^{-4},\ 10^{-3},\ 10^{-2}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{Results/ffnn/CV_B.png}
@@ -148,16 +163,8 @@ one hidden layer.
 \end{figure}
 The strongest ridge penalty is chosen on the basis of model simplicity, a stronger penalty corresponds
 to less \textit{effective} parameters; effective since the ridge penalty never reaches zero
-as the lasso $L1$ penalty does. The chosen hyperparameters for after the two step cross validation is:
-\begin{itemize}
-    \item Method = adam
-    \item Hidden layers = $[(128,)]$
-    \item Activation function = [ReLU]
-    \item Ridge penalty $\lambda$ = $[1e-3]$
-    \item Learning rate $\gamma$ = $[3e-4]$
-    \item Epochs = [20]
-    \label{item: ffnn-paragridfinal}
-\end{itemize}
+as the lasso $L1$ penalty does. The chosen hyperparameters for after the two step cross validation is: \\
+hidden layer nodes = $128$, activation function = ReLU, $\lambda = 10^{-3}$, $\gamma = 3*10^{-4}$, epochs = $20$. \\
 The chosen hyperparameters are placed on a clone of the original pipeline as for logistic regression.
 The model is then fit on the training set, and predicted once on the test set from the canonical split. 
 Measures of quality are computed using the predicted values, predicted probabilites and the target values of
