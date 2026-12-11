@@ -89,6 +89,26 @@ apsrev41Control%
 \affiliation{Department of Physics}
 
 \begin{abstract}
+This projects takes on the \textit{Fashion-MNIST} classification problem, bringing
+further challenges to the benchmark problem \textit{MNIST}. The fashion-MNIST dataset
+consists of $70 000 28 \times 28$ grayscale images of fashion product from the popular
+fashion website. \textit{Zalando}. Consisting of ten classes with labels $[0,9]$ and description
+[T-shirt/top, ....]. \\
+The data is canonically split into a training set
+consisting of $60 000$ images and a test set of $10 000$ images. Three machine learning
+architectures/ methods is applied to the problem; \textit{dense} neural networks - which include
+logsitic regression and feed forward neural networks, convolutional neural networks
+and decision trees with extreme gradient boosting (XGBoost). convolutional neural networks are % designed/ finner ikke ord gjør research om cnn
+5-fold Cross validation is applied
+to select for the best hyperparameters for each model; using the validation accuracy 
+as selector criterion and the one standard error selection rule. \\
+Each model, with its chosen hyperparameters
+is then fit on the full training set and predicted on the test set exactly \textit{once}. 
+With a reduced training size of $48 000$ images, logistic regression achieved an accuracy
+of $0.8423 \pm 0.0036$, feed forward neural network achieved $0.8807 \pm 0.0032$, XGBoost achieved
+$0.8928 \pm 0.0031$ and the convolutional network achieved $0.9217 \pm 0.0027$.  
+% nevn at dette ikke er nok for å vise resultatene, inkluder f1 auc og log loss 
+% roc curve + confusion matrix forvirring av shirts og dress etc..
 
 \end{abstract}
 
