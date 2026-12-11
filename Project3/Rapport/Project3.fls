@@ -360,6 +360,11 @@ INPUT ./sections/methods.tex
 INPUT ./sections/methods.tex
 INPUT ./sections/methods.tex
 INPUT sections/methods.tex
+INPUT ./sections/method/main.tex
+INPUT ./sections/method/main.tex
+INPUT ./sections/method/main.tex
+INPUT ./sections/method/main.tex
+INPUT sections/method/main.tex
 INPUT ./sections/method/ffnn.tex
 INPUT ./sections/method/ffnn.tex
 INPUT ./sections/method/ffnn.tex

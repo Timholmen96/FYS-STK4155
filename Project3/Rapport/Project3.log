@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.14)  11 DEC 2026 10:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.14)  11 DEC 2026 10:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -622,29 +622,54 @@ Underfull \hbox (badness 1303) in paragraph at lines 4--16
 \OT1/cmr/m/n/10 for both choos-ing the model hy-per-pa-ram-e-ters with
  []
 
-[12])) (./sections/methods.tex
-Underfull \hbox (badness 2005) in paragraph at lines 6--22
+[12])) (./sections/methods.tex (./sections/method/main.tex
+Underfull \hbox (badness 2005) in paragraph at lines 5--21
 \OT1/cmr/m/n/10 is solved us-ing $\OML/cmm/m/it/10 XGBClassifier$\OT1/cmr/m/n/10 , along with other
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 6--22
+Underfull \hbox (badness 10000) in paragraph at lines 5--21
+
+ []
+
+
+Underfull \hbox (badness 1168) in paragraph at lines 23--32
+\OT1/cmr/m/n/10 of cross val-i-da-tion over a grid of hy-per-pareme-ters,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--32
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--38
 
  []
 
 [13]
-Underfull \hbox (badness 10000) in paragraph at lines 37--41
+Underfull \hbox (badness 1803) in paragraph at lines 42--56
+\OT1/cmr/m/n/10 The Con-fu-sion ma-trix is cre-ated us-ing the \OT1/cmr/m/it/10 con-fu-
+ []
+
+
+Underfull \hbox (badness 1424) in paragraph at lines 42--56
+\OT1/cmr/m/n/10 The roc curve is cre-ated with \OT1/cmr/m/it/10 roc[]curve \OT1/cmr/m/n/10 from the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 42--56
 
  []
 
-(./sections/method/ffnn.tex
+) (./sections/method/ffnn.tex
 <Results/Gradient_Check.png, id=567, 691.58376pt x 216.81pt>
 File: Results/Gradient_Check.png Graphic file (type png)
 <use Results/Gradient_Check.png>
 Package pdftex.def Info: Results/Gradient_Check.png  used on input line 53.
 (pdftex.def)             Requested size: 246.0pt x 77.1186pt.
- [14 <./Results/Gradient_Check.png>]
-<Results/lr/Heatmap_CV.png, id=582, 983.5947pt x 333.1647pt>
+ [14]
+<Results/lr/Heatmap_CV.png, id=580, 983.5947pt x 333.1647pt>
 File: Results/lr/Heatmap_CV.png Graphic file (type png)
 <use Results/lr/Heatmap_CV.png>
 Package pdftex.def Info: Results/lr/Heatmap_CV.png  used on input line 79.
@@ -655,146 +680,145 @@ Underfull \hbox (badness 10000) in paragraph at lines 91--96
  []
 
 ) (./sections/method/cnn.tex) (./sections/method/boosting.tex)) (./sections/results.tex (./sections/results/ffnn.tex
-<Results/lr/CM.png, id=584, 367.1316pt x 349.0641pt>
+<Results/lr/CM.png, id=582, 367.1316pt x 349.0641pt>
 File: Results/lr/CM.png Graphic file (type png)
 <use Results/lr/CM.png>
 Package pdftex.def Info: Results/lr/CM.png  used on input line 7.
 (pdftex.def)             Requested size: 246.0pt x 233.89304pt.
-<Results/lr/CM_norm.png, id=585, 367.1316pt x 349.0641pt>
+<Results/lr/CM_norm.png, id=583, 367.1316pt x 349.0641pt>
 File: Results/lr/CM_norm.png Graphic file (type png)
 <use Results/lr/CM_norm.png>
 Package pdftex.def Info: Results/lr/CM_norm.png  used on input line 13.
 (pdftex.def)             Requested size: 246.0pt x 233.89304pt.
-<Results/lr/ROC.png, id=586, 498.663pt x 426.393pt>
+ [15 <./Results/Gradient_Check.png> <./Results/lr/Heatmap_CV.png> <./Results/lr/CM.png>]
+<Results/lr/ROC.png, id=594, 498.663pt x 426.393pt>
 File: Results/lr/ROC.png Graphic file (type png)
 <use Results/lr/ROC.png>
 Package pdftex.def Info: Results/lr/ROC.png  used on input line 20.
 (pdftex.def)             Requested size: 246.0pt x 210.34624pt.
- [15 <./Results/lr/Heatmap_CV.png> <./Results/lr/CM.png> <./Results/lr/CM_norm.png>]
-<Results/ffnn/CM.png, id=597, 367.1316pt x 349.0641pt>
+<Results/ffnn/CM.png, id=595, 367.1316pt x 349.0641pt>
 File: Results/ffnn/CM.png Graphic file (type png)
 <use Results/ffnn/CM.png>
 Package pdftex.def Info: Results/ffnn/CM.png  used on input line 29.
 (pdftex.def)             Requested size: 246.0pt x 233.89304pt.
-<Results/ffnn/CM_norm.png, id=598, 358.4592pt x 339.669pt>
+<Results/ffnn/CM_norm.png, id=596, 358.4592pt x 339.669pt>
 File: Results/ffnn/CM_norm.png Graphic file (type png)
 <use Results/ffnn/CM_norm.png>
 Package pdftex.def Info: Results/ffnn/CM_norm.png  used on input line 35.
 (pdftex.def)             Requested size: 246.0pt x 233.10722pt.
-<Results/ffnn/ROC.png, id=599, 498.663pt x 426.393pt>
+<Results/ffnn/ROC.png, id=597, 498.663pt x 426.393pt>
 File: Results/ffnn/ROC.png Graphic file (type png)
 <use Results/ffnn/ROC.png>
 Package pdftex.def Info: Results/ffnn/ROC.png  used on input line 43.
 (pdftex.def)             Requested size: 246.0pt x 210.34624pt.
-) (./sections/results/cnn.tex
-<Results/cnn/CM.png, id=600, 494.3268pt x 498.663pt>
+) (./sections/results/cnn.tex [16 <./Results/lr/CM_norm.png> <./Results/lr/ROC.png> <./Results/ffnn/CM.png> <./Results/ffnn/CM_norm.png>]
+<Results/cnn/CM.png, id=610, 494.3268pt x 498.663pt>
 File: Results/cnn/CM.png Graphic file (type png)
 <use Results/cnn/CM.png>
 Package pdftex.def Info: Results/cnn/CM.png  used on input line 7.
 (pdftex.def)             Requested size: 246.0pt x 248.1591pt.
- [16 <./Results/lr/ROC.png> <./Results/ffnn/CM.png> <./Results/ffnn/CM_norm.png> <./Results/ffnn/ROC.png>]
-<Results/cnn/CM_norm.png, id=613, 494.3268pt x 498.663pt>
+<Results/cnn/CM_norm.png, id=611, 494.3268pt x 498.663pt>
 File: Results/cnn/CM_norm.png Graphic file (type png)
 <use Results/cnn/CM_norm.png>
 Package pdftex.def Info: Results/cnn/CM_norm.png  used on input line 14.
 (pdftex.def)             Requested size: 246.0pt x 248.1591pt.
-<Results/cnn/ROC.png, id=614, 498.663pt x 426.393pt>
+<Results/cnn/ROC.png, id=612, 498.663pt x 426.393pt>
 File: Results/cnn/ROC.png Graphic file (type png)
 <use Results/cnn/ROC.png>
 Package pdftex.def Info: Results/cnn/ROC.png  used on input line 21.
 (pdftex.def)             Requested size: 246.0pt x 210.34624pt.
 ) (./sections/results/boosting.tex
-<Results/boosting/CM.png, id=615, 494.3268pt x 498.663pt>
+<Results/boosting/CM.png, id=613, 494.3268pt x 498.663pt>
 File: Results/boosting/CM.png Graphic file (type png)
 <use Results/boosting/CM.png>
 Package pdftex.def Info: Results/boosting/CM.png  used on input line 7.
 (pdftex.def)             Requested size: 246.0pt x 248.1591pt.
-<Results/boosting/CM_norm.png, id=616, 358.4592pt x 339.669pt>
+ [17 <./Results/ffnn/ROC.png> <./Results/cnn/CM.png> <./Results/cnn/CM_norm.png> <./Results/cnn/ROC.png>]
+<Results/boosting/CM_norm.png, id=626, 358.4592pt x 339.669pt>
 File: Results/boosting/CM_norm.png Graphic file (type png)
 <use Results/boosting/CM_norm.png>
 Package pdftex.def Info: Results/boosting/CM_norm.png  used on input line 14.
 (pdftex.def)             Requested size: 246.0pt x 233.10722pt.
- [17 <./Results/cnn/CM.png> <./Results/cnn/CM_norm.png> <./Results/cnn/ROC.png> <./Results/boosting/CM.png>]
-<Results/boosting/ROC.png, id=629, 498.663pt x 426.393pt>
+<Results/boosting/ROC.png, id=627, 498.663pt x 426.393pt>
 File: Results/boosting/ROC.png Graphic file (type png)
 <use Results/boosting/ROC.png>
 Package pdftex.def Info: Results/boosting/ROC.png  used on input line 22.
 (pdftex.def)             Requested size: 246.0pt x 210.34624pt.
-<Results/boosting/parameters.png, id=630, 856.3995pt x 359.1819pt>
+<Results/boosting/parameters.png, id=628, 856.3995pt x 359.1819pt>
 File: Results/boosting/parameters.png Graphic file (type png)
 <use Results/boosting/parameters.png>
 Package pdftex.def Info: Results/boosting/parameters.png  used on input line 29.
 (pdftex.def)             Requested size: 246.0pt x 103.17355pt.
-)) (./sections/discussion.tex) (./sections/conclusion.tex) (./sections/appendix.tex
+)) (./sections/discussion.tex) (./sections/conclusion.tex) (./sections/appendix.tex [18 <./Results/boosting/CM.png> <./Results/boosting/CM_norm.png> <./Results/boosting/ROC.png> <./Results/boosting/parameters.png>]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 35.
 ) (./Project3.bbl
-Underfull \hbox (badness 10000) in paragraph at lines 60--64
+Underfull \hbox (badness 10000) in paragraph at lines 57--58
  []\OT1/cmr/m/n/9 (2026), ``Con-fu-sion[]matrix,'' https://scikit-
  []
 
 
-Overfull \hbox (53.69606pt too wide) in paragraph at lines 60--64
+Overfull \hbox (53.69606pt too wide) in paragraph at lines 57--58
  \OT1/cmr/m/n/9 learn/stable/modules/generated/sklearn.metrics.confusion[]matrix.html. 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 66--70
+Underfull \hbox (badness 10000) in paragraph at lines 60--61
  []\OT1/cmr/m/n/9 (2026), ``Grid-SearchCV,'' https://scikit-
  []
 
 
-Overfull \hbox (92.53673pt too wide) in paragraph at lines 66--70
+Overfull \hbox (92.53673pt too wide) in paragraph at lines 60--61
  \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.model[]selection.GridSearchCV.html. 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 72--76
+Underfull \hbox (badness 10000) in paragraph at lines 63--64
  []\OT1/cmr/m/n/9 (2026), ``Roc[]curve,'' https://scikit-
  []
 
 
-Overfull \hbox (38.53017pt too wide) in paragraph at lines 72--76
+Overfull \hbox (38.53017pt too wide) in paragraph at lines 63--64
  \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.metrics.roc[]curve.html. 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 78--82
+Underfull \hbox (badness 10000) in paragraph at lines 66--67
  []\OT1/cmr/m/n/9 (2026), ``Sklearn.metrics,'' https://scikit-
  []
 
-[18 <./Results/boosting/CM_norm.png> <./Results/boosting/ROC.png> <./Results/boosting/parameters.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 84--88
+
+Underfull \hbox (badness 10000) in paragraph at lines 69--70
  []\OT1/cmr/m/n/9 (2026), ``Strat-i-fied-K-Fold,'' https://scikit-
  []
 
 
-Overfull \hbox (80.73958pt too wide) in paragraph at lines 84--88
+Overfull \hbox (80.73958pt too wide) in paragraph at lines 69--70
  \OT1/cmr/m/n/9 learn/stable/modules/generated/sklearn.model[]selection.StratifiedKFold.html. 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 127--133
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
  []\OT1/cmr/m/n/9 T. Hol-men (2026), ``FYS-STK4155/Project2
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 127--133
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
  \OT1/cmr/m/n/9 at main $\OMS/cmsy/m/n/9 ^^A$ \OT1/cmr/m/n/9 Timholmen96/FYS-STK4155,''
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 127--133
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
  \OT1/cmr/m/n/9 https://github.com/Timholmen96/FYS-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 146--152
+Underfull \hbox (badness 10000) in paragraph at lines 93--94
  []\OT1/cmr/m/n/9 H. Xiao (2022), ``Zalandoresearch/fashion-mnist: A
  []
 
 
-Underfull \hbox (badness 6675) in paragraph at lines 146--152
+Underfull \hbox (badness 6675) in paragraph at lines 93--94
  \OT1/cmr/m/n/9 MNIST-like fash-ion prod-uct database. Bench-mark,''
  []
 
@@ -807,15 +831,15 @@ Package rerunfilecheck Info: File `Project3.out' has not changed.
 (rerunfilecheck)             Checksum: DDB8A17B1354261AB918790CBCB7E28B;7930.
  ) 
 Here is how much of TeX's memory you used:
- 15957 strings out of 467525
- 244980 string characters out of 5418982
- 689873 words of memory out of 5000000
- 44370 multiletter control sequences out of 15000+600000
+ 15966 strings out of 467525
+ 245214 string characters out of 5418982
+ 689903 words of memory out of 5000000
+ 44376 multiletter control sequences out of 15000+600000
  643428 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 71i,16n,79p,593b,639s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 71i,16n,79p,707b,540s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on Project3.pdf (19 pages, 1950865 bytes).
+Output written on Project3.pdf (19 pages, 1951369 bytes).
 PDF statistics:
  822 PDF objects out of 1000 (max. 8388607)
  684 compressed objects within 7 object streams

@@ -1,58 +1,7 @@
 % !TeX root = ../Project3.tex
 \section{Methods}
 \label{sec:methods}
-% Burde finne på et bedre navn
-\subsection{Main themes}
-This section will explain the main themes that are reused in more than one method, as to avoid
-repeating segments. A general summary will suffice as to get an overview: \\
-Logistic regression and the feed forward neural network use a modification
-of classes and functions builts for solving the \textit{MNIST} dataset, which
-is imported from \cite{FYSSTK4155Project2Main}, and can be found at \url{https://github.com/Timholmen96/FYS-STK4155/tree/862c5ea24bd9e1c5fadd12639a38f64a0aaf9412/Project2}.\\
-The concolutional neural network is solved using the \textit{nn} package from \textit{pytorch}, 
-which provides an easy and modular way to build and train simple or complex
-neural networks. \cite{TorchNn}
-Decision tree with boosting is solved using $XGBClassifier$, along with other
-functionalities imported from \textit{XGBoost:} an optimized distributed gradient
-boosting library. \cite{XGBoostDocumentationXgboost} \\
-The \textbf{Cross validation} splitting is the same for all methods: 5 folds
-with the StratifiedKFold class from \textit{sci-kit learn model\_selection}: 
-a variation of kfold that returns stratifed folds; the folds are made
-with the same percentage of samples from each class, since the classes are balanced
-this is equivalent to the same amount of samples from each class. \cite{StratifiedKFold} \\ 
-\subsubsection{GridSearchCV}
-\label{sec:gridsearch}
-The dense networks and xgboost use the class \textit{GridsearchCV} from sci-kit \textit{sci-kit learn model\_selection};
-a model hyperparameter optimization technique, using the kfold splitting strategy stratifiedKfold.
-Gridsearch is capable of crossvalidating and storing the values of cross validation over
-a grid of hyperparemeters, storing a multitude of model hypereparemeters with its training and validation accuracy,
-standard error and fit time, among other options. The best model accuracy is
-stored as a trained model, the rest of the models must be refitted with the
-stored hyperparameters. \ref{sec:theory-crossval} \cite{brownleeHowGridSearch2022}\cite{GridSearchCV} \\
-Unfortunately gridsearch is not compatible with CNN`s, so a seperate
-function is created \textit{cv\_search\_cnn} in the project \textit{Code/Structure/CNN.py}. \\
-All code can be found at: 
-\url{https://github.com/Timholmen96/FYS-STK4155/tree/6739e2798857f142ba799060acf536734bb2f547/Project3/Code}
-
-\subsubsection{The dataset}
-The original training data consists of $60000$ images,
-which are reduced to $48000$ for efficiency. 
-The test data is still $10000$ images.\\
-The seed used in all code implementation is $2026$. \\
-
-\subsubsection{Measures of quality}
-% Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba
-% Jeg må også nevne hvordan verdiene under beregnes
-Accuracy with standard error, macro $F1$, macro AUC and log loss are calculated as described in \ref{sec:theory-moq}
-using classes from sci-kit module \textit{metrics} . \\
-Confusion matrix is created with the prediction and target data from the test set using the \textit{confusion\_matrix} class
-from the \textit{sci-kit metrics} module. \\
-The roc curve is created with \textit{roc\_curve} from the same module,
-using the predict\_proba function of the neuralnetclassifier. 
-The test data is one hot encoded using label\_binarize from the scikit module \textit{preprocessing}.
-\cite{Confusion_matrix}\cite{Roc_curve}\cite{GridSearchCV}\cite{Sklearnmetrics}
-
-
-
+\input{sections/method/main}
 \input{sections/method/ffnn} 
 \input{sections/method/cnn}
 \input{sections/method/boosting} 
