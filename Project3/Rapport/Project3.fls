@@ -2,7 +2,7 @@ PWD /Users/timholmen/FYS-STK4155/Project3/Rapport
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT Project3.tex
+INPUT /Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex
 OUTPUT Project3.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/silence/silence.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/silence/silence.sty

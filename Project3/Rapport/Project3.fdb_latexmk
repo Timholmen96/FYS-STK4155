@@ -1,14 +1,15 @@
 # Fdb version 4
-["bibtex Project3"] 1796939318.02625 "Project3.aux" "Project3.bbl" "Project3" 1796939341.44656 0
-  "./Project3Notes.bib" 1796939339.79261 105 80595bdd06aff168c391c5d1e4c919e5 ""
-  "./References.bib" 1796939270.3543 11140 3046290715fdd1b05f2fc71284e5dfc7 ""
+["bibtex Project3"] 1796980058.15808 "Project3.aux" "Project3.bbl" "Project3" 1796980110.74238 0
+  "./Project3Notes.bib" 1796980109.47151 105 80595bdd06aff168c391c5d1e4c919e5 ""
+  "./References.bib" 1796979823.62374 13168 f664cc3472dad76493eaaa3090b05b9e ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/revtex4-1/apsrmp4-1.bst" 1602107945 71748 f711d7df172771f6dc44f5fb891e6757 ""
-  "Project3.aux" 1796939339.78414 23397 af5feb79d900e4796381916877813f80 "pdflatex"
+  "Project3.aux" 1796980109.46559 23628 ee4e0ebb3bb2b5fee645b7dcc0adbc49 "pdflatex"
   (generated)
   "Project3.bbl"
   "Project3.blg"
   (rewritten before read)
-["pdflatex"] 1796939335.74917 "Project3.tex" "Project3.pdf" "Project3" 1796939341.44726 0
+["pdflatex"] 1796980105.29943 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796980110.74279 0
+  "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" 1796939335.42576 3582 0d62e8441e71865eb3bc472fc97819ef ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -184,9 +185,9 @@
   "Figures/Fig8_6.png" 1794054281.02959 39779 9f8217c976a5d3a1e5743496e8939e00 ""
   "Figures/Neuron.png" 1796383844.63245 20504 45a72a62fd4c1b677c240cc8183ab0ea ""
   "Figures/Research.png" 1796826706.11943 164529 4bdf7db720840ec5268e2417292b8813 ""
-  "Project3.aux" 1796939339.78414 23397 af5feb79d900e4796381916877813f80 "pdflatex"
-  "Project3.bbl" 1796939318.30448 6437 3bbcee67c73b7b6f1216a681057c02d4 "bibtex Project3"
-  "Project3.out" 1796939339.79164 8192 abf5bdd90337b817addd40eb6baea23f "pdflatex"
+  "Project3.aux" 1796980109.46559 23628 ee4e0ebb3bb2b5fee645b7dcc0adbc49 "pdflatex"
+  "Project3.bbl" 1796980058.44966 7988 62ed09e5e4c758aec77c66d53d332682 "bibtex Project3"
+  "Project3.out" 1796980109.47048 7930 ddb8a17b1354261ab918790cbcb7e28b "pdflatex"
   "Project3.tex" 1796939335.42576 3582 0d62e8441e71865eb3bc472fc97819ef ""
   "Results/Gradient_Check.png" 1796931007.13482 40555 54bd808423927b8acb71e605285fd9ba ""
   "Results/boosting/CM.png" 1796843939.09315 59538 f0007ba18f3b668342ea32a2adbe0328 ""
@@ -209,8 +210,8 @@
   "sections/introduction.tex" 1795084980.57168 47 6b811b68ae49236c29d88a5bdc4239f6 ""
   "sections/method/boosting.tex" 1796847156.26732 94 3a66d2c8e73addfba002f2978f38cb98 ""
   "sections/method/cnn.tex" 1796847161.65099 84 3b5a0bc57aace30f67e7a1a57d2af4d1 ""
-  "sections/method/ffnn.tex" 1796939225.25732 6926 f473da333f08b211946558ba92a49fce ""
-  "sections/methods.tex" 1796938860.75051 642 71d040a843471f7af6104555c48132e1 ""
+  "sections/method/ffnn.tex" 1796976394.10261 6209 c5e90c09bd863b02fc0a5c0a46ed4767 ""
+  "sections/methods.tex" 1796980030.45888 3632 5bc25de525a0ca52a9b1d845e13f21b7 ""
   "sections/results.tex" 1796846762.6508 163 9a913098d9335e67894d32cadbd9f840 ""
   "sections/results/boosting.tex" 1796924858.25632 756 1abc28572d817840b62decc67ddef30a ""
   "sections/results/cnn.tex" 1796919487.00435 568 092bd0320fe8233398cfd35fac25e0b9 ""

@@ -93,15 +93,7 @@ risk of overfitting. Choosing the highest lambda value is reasonable since it re
 effective parameters in the model. \\
 This final model is then fit on the full training data from the canonical split $x_train$, $y_train$ and predicted once
 on the kept out test data $x_test$. \\
-% Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba
-% Jeg må også nevne hvordan verdiene under beregnes
-Accuracy with standard error, macro $F1$, macro AUC and log loss are calculated as described in \ref{sec:theory-moq}. \\
-Confusion matrix is created with the prediction and target data from the test set using the \textit{confusion\_matrix} class
-from the \textit{sci-kit metrics} module. \\
-The roc curve is created with \textit{roc\_curve} from the same module,
-using the predict\_proba function of the neuralnetclassifier. 
-The test data is one hot encoded using label\_binarize from the scikit module \textit{preprocessing}.
-\cite{Confusion_matrix}\cite{Roc_curve}\cite{GridSearchCV}
+
 
 \subsection{Feed forward neural network}
 \label{sec:method-ffnn}
