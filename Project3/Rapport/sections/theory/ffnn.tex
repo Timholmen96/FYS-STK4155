@@ -119,13 +119,12 @@ The penalty only affects the weights $\bm{W}$ and is called \textit{weigth decay
 weight gradient and nothing to the bias gradient. \cite[p.~253]{LectureNotes}. 
 The gradient of the cost function is derived by backpropagation, which applies the chain rule in reverse order on the network;
 from the cost function comparing the output values $a^L$ and target values, through the last layer back to the first layer.
-\begin{figure}[!htbp]
+\begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig8_10.png}
     \caption{Backward pass: The error $\delta_j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f'(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }
     \label{fig:Backprop}
 \end{figure}
-\FloatBarrier
 The error at a layer is the error at the layer before, pulled back through the 
 transpose of the weights and modulated by the local derivative of the activation $f$.
 All errors follow from the error of the output layer.  

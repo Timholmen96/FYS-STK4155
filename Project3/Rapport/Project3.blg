@@ -13,17 +13,6 @@ Database file #1: Project3Notes.bib
 Database file #2: References.bib
 control{REVTEX41Control}, control.key{N/A}, control.author{N/A}, control.editor{N/A}, control.title{N/A}, control.pages{N/A}, control.year{N/A}, control.eprint{N/A}, 
 control{apsrev41Control}, control.key{N/A}, control.author{48}, control.editor{1}, control.title{0}, control.pages{1}, control.year{1}, control.eprint{N/A}, 
-Warning--to sort, need author or key in TorchNn
-Warning--to sort, need author or key in XGBoostDocumentationXgboost
-Warning--to sort, need author or key in StratifiedKFold
-Warning--to sort, need author or key in GridSearchCV
-Warning--to sort, need author or key in Make_pipeline
-Warning--to sort, need author or key in Pipeline
-Warning--to sort, need author or key in Confusion_matrix
-Warning--to sort, need author or key in Roc_curve
-Warning--to sort, need author or key in Sklearnmetrics
-Warning--to sort, need author or key in BaseEstimator
-Warning--to sort, need author or key in ClassifierMixin
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 merlin.mbs apsrmp4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
 Control: key (0) 
@@ -34,45 +23,46 @@ Control: page (1) range
 Control: year (1) truncated
 Control: production of eprint (0) enabled
 Warning--empty chapter and pages in chenXGBoostScalableTree2016
+Warning--empty chapter and pages in paszkePyTorch2019
 You've used 20 entries,
             5876 wiz_defined-function locations,
-            1695 strings with 17274 characters,
-and the built_in function-call counts, 12295 in all, are:
-= -- 1005
-> -- 168
-< -- 74
-+ -- 68
-- -- 60
-* -- 1638
-:= -- 1337
+            1701 strings with 17929 characters,
+and the built_in function-call counts, 16837 in all, are:
+= -- 1187
+> -- 472
+< -- 107
++ -- 169
+- -- 153
+* -- 2517
+:= -- 1847
 add.period$ -- 35
 call.type$ -- 20
-change.case$ -- 101
-chr.to.int$ -- 30
-cite$ -- 54
-duplicate$ -- 1180
-empty$ -- 918
-format.name$ -- 75
-if$ -- 2330
-int.to.chr$ -- 1
+change.case$ -- 132
+chr.to.int$ -- 22
+cite$ -- 22
+duplicate$ -- 1512
+empty$ -- 1118
+format.name$ -- 243
+if$ -- 3200
+int.to.chr$ -- 9
 int.to.str$ -- 8
-missing$ -- 117
+missing$ -- 166
 newline$ -- 106
-num.names$ -- 28
-pop$ -- 547
+num.names$ -- 72
+pop$ -- 628
 preamble$ -- 1
-purify$ -- 102
+purify$ -- 133
 quote$ -- 0
-skip$ -- 507
+skip$ -- 620
 stack$ -- 0
-substring$ -- 348
-swap$ -- 906
-text.length$ -- 13
+substring$ -- 366
+swap$ -- 1350
+text.length$ -- 35
 text.prefix$ -- 0
 top$ -- 10
-type$ -- 274
-warning$ -- 12
-while$ -- 37
+type$ -- 305
+warning$ -- 2
+while$ -- 73
 width$ -- 0
-write$ -- 185
-(There were 12 warnings)
+write$ -- 197
+(There were 2 warnings)

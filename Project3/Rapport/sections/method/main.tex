@@ -9,7 +9,7 @@ of classes and functions builts for solving the \textit{MNIST} dataset, which
 is imported from \textit{Project 2} \footnote{\url{https://github.com/Timholmen96/FYS-STK4155/tree/main/Project2}}.
 The concolutional neural network is solved using the \textit{nn} package from \textit{pytorch}, 
 which provides an easy and modular way to build and train simple or complex
-neural networks. ~\cite{TorchNn} \\
+neural networks. ~\cite{paszkePyTorchImperativeStyle2019} \\ 
 Decision tree with boosting is solved using $XGBClassifier$, along with other
 functionalities imported from \textit{XGBoost:} an optimized distributed gradient
 boosting library. ~\cite{XGBoostDocumentationXgboost} \\
@@ -29,12 +29,11 @@ a grid of hyperparemeters, storing a multitude of model hypereparemeters with it
 standard error and fit time, among other options. The best model accuracy is
 stored as a trained model, the rest of the models must be refitted with the
 stored hyperparameters.  \\
-Unfortunately gridsearch is not compatible with CNN`s, so a seperate
-function is created \textit{cv\_search\_cnn} in the project \textit{Code/Structure/CNN.py}. \\
 The GridSearch requires a pipeline, which assemble several steps that can be cross-validated together
 while setting different parameters: it enables setting parameter name seperated by a \texttt{\_\_}.
 The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. \\
 \cite{GridSearchCV,brownleeHowGridSearch2022,Make_pipeline,Pipeline}
+% Skal jeg nevne CNN her
 
 \subsubsection{The dataset}
 The original training data consists of $60000$ images,
@@ -48,7 +47,7 @@ compared with $"float64"$.
 % Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba
 % Jeg må også nevne hvordan verdiene under beregnes
 Accuracy with standard error, macro $F1$, macro AUC and log loss are calculated as described in \ref{sec:theory-moq}
-using classes from sci-kit module \textit{metrics}. The code can be found in \textit{Code/Structure/Evaluation.py} \\ 
+using classes from sci-kit module \textit{metrics}.  \\ 
 Some details should be mentioned:\\
 AUC and F1 are calcultaed with macro average; which calulcates the metrics for each label and finds
 their unweighted mean, which is safe since the classes are balanced. The AUC score class roc\_auc\_score 

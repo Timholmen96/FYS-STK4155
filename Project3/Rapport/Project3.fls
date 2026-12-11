@@ -2,7 +2,7 @@ PWD /Users/timholmen/FYS-STK4155/Project3/Rapport
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex
+INPUT Project3.tex
 OUTPUT Project3.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/silence/silence.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/silence/silence.sty
@@ -497,6 +497,7 @@ INPUT sections/appendix.tex
 INPUT ./Project3.bbl
 INPUT ./Project3.bbl
 INPUT Project3.bbl
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt9.tfm
 INPUT Project3.aux
 INPUT ./Project3.out
 INPUT ./Project3.out
@@ -533,5 +534,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb
