@@ -29,12 +29,17 @@ stored as a trained model, the rest of the models must be refitted with the
 stored hyperparameters. \ref{sec:theory-crossval} \cite{brownleeHowGridSearch2022}\cite{GridSearchCV} \\
 Unfortunately gridsearch is not compatible with CNN`s, so a seperate
 function is created \textit{cv\_search\_cnn} in the project \textit{Code/Structure/CNN.py}. \\
-
+The GridSearch requires a pipeline, which assemble several steps that can be cross-validated together
+while setting different parameters: it enables setting parameter name seperated by a \texttt{\_\_}.
+The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. 
+\cite{GridSearchCV}\cite{brownleeHowGridSearch2022}\cite{Make_pipeline}\cite{Pipeline}
 \subsubsection{The dataset}
 The original training data consists of $60000$ images,
 which are reduced to $48000$ for efficiency. 
 The test data is still $10000$ images.\\
 The seed used in all code implementation is $2026$. \\
+For efficiency the \textit{dtype} is set to $"float32"$; $32-bit$, which halves the data cost
+compared with $"float64"$.
 
 \subsubsection{Measures of quality}
 % Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba

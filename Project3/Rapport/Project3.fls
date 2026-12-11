@@ -380,6 +380,16 @@ INPUT ./Results/lr/Heatmap_CV.png
 INPUT ./Results/lr/Heatmap_CV.png
 INPUT ./Results/lr/Heatmap_CV.png
 INPUT ./Results/lr/Heatmap_CV.png
+INPUT ./Results/ffnn/CV_A_epoch.png
+INPUT ./Results/ffnn/CV_A_epoch.png
+INPUT ./Results/ffnn/CV_A_epoch.png
+INPUT ./Results/ffnn/CV_A_epoch.png
+INPUT ./Results/ffnn/CV_A_epoch.png
+INPUT ./Results/ffnn/CV_B.png
+INPUT ./Results/ffnn/CV_B.png
+INPUT ./Results/ffnn/CV_B.png
+INPUT ./Results/ffnn/CV_B.png
+INPUT ./Results/ffnn/CV_B.png
 INPUT ./sections/method/cnn.tex
 INPUT ./sections/method/cnn.tex
 INPUT ./sections/method/cnn.tex

@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex Project3"] 1796982730.38764 "Project3.aux" "Project3.bbl" "Project3" 1796982735.36631 0
-  "./Project3Notes.bib" 1796982734.16811 105 80595bdd06aff168c391c5d1e4c919e5 ""
-  "./References.bib" 1796982574.33452 13640 46a5dcc292fe59052e8c62e1321e802d ""
+["bibtex Project3"] 1796995278.34114 "Project3.aux" "Project3.bbl" "Project3" 1796995288.26445 0
+  "./Project3Notes.bib" 1796995284.31578 105 80595bdd06aff168c391c5d1e4c919e5 ""
+  "./References.bib" 1796991154.19257 14728 4c26c320c5ed0f130c7a04c4873271ab ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/revtex4-1/apsrmp4-1.bst" 1602107945 71748 f711d7df172771f6dc44f5fb891e6757 ""
-  "Project3.aux" 1796982734.15724 23686 dc36fa38f3f23eb59cba5695aa3331d9 "pdflatex"
+  "Project3.aux" 1796995284.31185 25571 8b5f1b374a598d0d57feeb1f58a62d4e "pdflatex"
   (generated)
   "Project3.bbl"
   "Project3.blg"
   (rewritten before read)
-["pdflatex"] 1796982730.72627 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796982735.3672 0
+["pdflatex"] 1796995278.6761 "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" "Project3.pdf" "Project3" 1796995288.26506 0
   "/Users/timholmen/FYS-STK4155/Project3/Rapport/Project3.tex" 1796939335.42576 3582 0d62e8441e71865eb3bc472fc97819ef ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -185,9 +185,9 @@
   "Figures/Fig8_6.png" 1794054281.02959 39779 9f8217c976a5d3a1e5743496e8939e00 ""
   "Figures/Neuron.png" 1796383844.63245 20504 45a72a62fd4c1b677c240cc8183ab0ea ""
   "Figures/Research.png" 1796826706.11943 164529 4bdf7db720840ec5268e2417292b8813 ""
-  "Project3.aux" 1796982734.15724 23686 dc36fa38f3f23eb59cba5695aa3331d9 "pdflatex"
-  "Project3.bbl" 1796982730.71269 7859 71ed8f8913925d0ff1211bac6a10b0dd "bibtex Project3"
-  "Project3.out" 1796982734.16756 7930 ddb8a17b1354261ab918790cbcb7e28b "pdflatex"
+  "Project3.aux" 1796995284.31185 25571 8b5f1b374a598d0d57feeb1f58a62d4e "pdflatex"
+  "Project3.bbl" 1796995278.65892 8406 f6c5a56d8a3b98230a9a184c7a03f01b "bibtex Project3"
+  "Project3.out" 1796995284.31519 7930 ddb8a17b1354261ab918790cbcb7e28b "pdflatex"
   "Project3.tex" 1796939335.42576 3582 0d62e8441e71865eb3bc472fc97819ef ""
   "Results/Gradient_Check.png" 1796931007.13482 40555 54bd808423927b8acb71e605285fd9ba ""
   "Results/boosting/CM.png" 1796843939.09315 59538 f0007ba18f3b668342ea32a2adbe0328 ""
@@ -199,6 +199,8 @@
   "Results/cnn/ROC.png" 1796844782.68912 50270 d39caa644831b00bd57d4f1e49a91c1b ""
   "Results/ffnn/CM.png" 1796843658.93708 53498 040172922b4b4af6875b67080af271fc ""
   "Results/ffnn/CM_norm.png" 1796843695.2538 61277 dc4068269ec2c1cd67910086fef956bc ""
+  "Results/ffnn/CV_A_epoch.png" 1796843580.86056 45005 5e81ef1bbc3beb87106aed2a303640a5 ""
+  "Results/ffnn/CV_B.png" 1796843600.95333 80174 d7e277272647e346e07912c24795ce4e ""
   "Results/ffnn/ROC.png" 1796843755.79615 49411 35e3f1f6bdad81f2c3e9a988eeddb987 ""
   "Results/lr/CM.png" 1796843476.3428 54832 5335e49727213e3a69d82f142f7719e4 ""
   "Results/lr/CM_norm.png" 1796843508.70816 62497 b1d257a84822f382898d9efbfa352a02 ""
@@ -210,8 +212,8 @@
   "sections/introduction.tex" 1795084980.57168 47 6b811b68ae49236c29d88a5bdc4239f6 ""
   "sections/method/boosting.tex" 1796847156.26732 94 3a66d2c8e73addfba002f2978f38cb98 ""
   "sections/method/cnn.tex" 1796847161.65099 84 3b5a0bc57aace30f67e7a1a57d2af4d1 ""
-  "sections/method/ffnn.tex" 1796976394.10261 6209 c5e90c09bd863b02fc0a5c0a46ed4767 ""
-  "sections/method/main.tex" 1796982682.97587 3977 46e13556e25260fc55aa0e4a1bfaacb1 ""
+  "sections/method/ffnn.tex" 1796995263.2942 10500 35fabeafd39f69df8a8f7b3c1796def0 ""
+  "sections/method/main.tex" 1796992969.91044 4491 0954f547d6f094cf4378966f614e1fac ""
   "sections/methods.tex" 1796982718.79632 189 b566e7adb3ffccbbb2fc5d28f72f86d3 ""
   "sections/results.tex" 1796846762.6508 163 9a913098d9335e67894d32cadbd9f840 ""
   "sections/results/boosting.tex" 1796924858.25632 756 1abc28572d817840b62decc67ddef30a ""
