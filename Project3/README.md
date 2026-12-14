@@ -1,7 +1,7 @@
 <!-- LLM declaration (Claude Code, 2026-12-14): README rewritten by Claude Code at the user's request,
      based on the user's own draft (structure, notebook descriptions).
      LLM declaration (Claude Code, 2026-12-14): folder name Rapport/ -> Report/ (report link and structure table). -->
-# FYS-STK4155 Project 3: Classification of Fashion-MNIST
+# Project 3 on Machine Learning: A classification study with several methods
 
 **Author:** Tim Herrmann Holmen
 
