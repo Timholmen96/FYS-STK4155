@@ -1,7 +1,134 @@
 % !TeX root = ../Project3.tex
 \section{Results}
 \label{sec:results}
+%The confusion matrix includes $1000$ images per class (row), the count in each 
+%unit is normalised by this amount, such that they range between [0,1].
+The confusion matrix indicates which classes the model is abel to predict correctly, 
+and which classes it confuses the most.  
+The diagonal of the confusion matrix show the true positive rates.
+the row show the false negative rate and 
+the column shows the false positive rate. \ref{sec:theory-moq}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/lr/CM_norm.png}
+    \caption{Logistic regression confusion matrix with normalised units.
+    The higest true positive value is achieved for Trouser with $0.95$, while the lowest is achieved for Shirt: $0.56$.}
+    \label{fig:lr-cm_norm}
+\end{figure}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/ffnn/CM_norm.png}
+    \caption{Feed forward confusion matrix with normalised units..
+    The trouser achieves the best true positive rate of 0.97, while shirt achieves the lowest with 0.66}
+    \label{fig:fn-cm_norm}
+\end{figure}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/cnn/CM_norm.png}
+    \caption{Convolutiona network confusion matrix: normalized units.
+    The trouser achieves a true postive rate of $0.99$, while the shirt achieves $0.75$}
+    \label{fig:cnn-cm_norm}
+\end{figure}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/boosting/CM_norm.png}
+    \caption{XGBoost confusion matrix: normalized units. 
+    The trouser achieves a true postive rate of $0.97$, while the shirt achieves $0.66$, the same as feed forward.}
+    \label{fig:boost-cm_norm}
+\end{figure}
+The overall trend shows that the torso clothing (T-shirt, Pullover, dress, coat and shirt) are 
+confused the most. The trouser shows the highest true positive rate for all models, 
+with the bag and shoes following. The best overall model is the convolutional
+neural network. The ROC curves will further illustrate this.
 
-\input{sections/results/ffnn} 
-\input{sections/results/cnn}
-\input{sections/results/boosting} 
+\subsection{ROC}
+ROC curves for all ten classes, $one-vs-rest$, with corresponding AUC values 
+in the graph labels. As the threshold slides from $1\, to\, 0$ one
+moves from the left to the right of the figure, showing TPR vs FPR 
+for each threshold value. The threshold is the minimum probability an image 
+need to be predicted as that specific class, if it is true or false
+depends on the target, for all ten classes. ~\ref{sec:theory-moq}. 
+Thus the ROC curve shows all threshold values and the AUC show the area under the graph, independent of the threshold;
+1 is perfect and 0.5 is guessing. 
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/lr/ROC.png}
+    \caption{Logistic regression ROC curves with corresponding AUC values.}
+    \label{fig:lr-roc}
+\end{figure}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/ffnn/ROC.png}
+    \caption{Feed forward ROC curves with corresponding AUC values.}
+    \label{fig:fn-roc}
+\end{figure}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/cnn/ROC.png}
+    \caption{Convolutional network ROC curves with corresponding AUC values.}
+    \label{fig:cnn-roc}
+\end{figure}
+\begin{figure}[H]
+    \center 
+    \includegraphics[width=\linewidth]{Results/boosting/ROC.png}
+    \caption{XGBoost ROC curves with corresponding AUC values.}
+    \label{fig:boost-roc}
+\end{figure}
+For XGBOOST and CNN the trouser shows a perfect ROC curve, with an AUC score of $1.00$.
+Shirt shows the same trend as with the confusion matrix, the threshold has to be lowered
+considerably before reaching a TPR of $1$, which for logistic regression gives a corresponding 
+FPR of about $0.4$, which fits the confusion matrix TPR of $0.56$. The trend from Logistic regression to convolutional network
+shows that all ROC curves moves closer to the upper left "perfect" corner, indicating model improvement
+in correct classifications. XGBoost lies somewhere between convolutional and feed forward, which can be easier seen
+from the AUC values. 
+In table \ref{tab:results-moq} the macro AUC values are listed for each method, along with the 
+model accuracy with standard error, the macro F score - harmonic mean of precision and recall,
+and the log loss value (2.3 amounts to guessing).
+\begin{table}[H]
+    \centering 
+    \caption{Measures of quality}
+    \label{tab:results-moq}
+    % LLM declaration (Claude Code, 2026-12-14): column spec lcccc -> lccccc (6 columns: model + 5 measures)
+    \begin{tabular}{lcccc}
+        \toprule
+        Model    & Accuracy            & Macro F1 & Macro AUC & Log loss \\ 
+        \midrule 
+        CNN      & $0.9217 \pm 0.0027$ & $0.9217$ & $0.9950$  & $0.2641$ \\
+        XGBoost  & $0.8949 \pm 0.0032$ & $0.8943$ & $0.9924$  & $0.2852$ \\
+        FFNN     & $0.8807 \pm 0.0032$ & $0.8806$ & $0.9903$  & $0.3386$ \\
+        LR       & $0.8423 \pm 0.0036$ & $0.8412$ & $0.9831$  & $0.4510$ \\
+    \end{tabular}
+\end{table}
+This table summarized the trend shown in the confusion matrices and ROC curves, a model improvement 
+from logistic regression to the convolutional neural network. \\ % More info yes
+Still, when considering the choice of model, the numer of trainable model parameters
+and training time is of important, especially for a large dataset, the
+training time in seconds and number of parameters for each model
+can be seen in \ref{tab:results-params}.
+\begin{table}[H]
+    \centering 
+    \caption{Fit time and model parameters}
+    \label{tab:results-params}
+    \begin{tabular}{lccc}
+        \toprule 
+        Model   & Training size & Training time (s) & Parameters \\ 
+        \midrule 
+        LR      & $48000$       & 14.8660           & 7850       \\
+        FFNN    & $48000$       & 20.6604           & 101770     \\
+        CNN     & $48000$       & 430.5577          & 421642     \\
+        XGBoost & $48000$       & 858.1451          & 158838     \\
+    \end{tabular}
+\end{table}
+For the neural networks, the parameters are the weights and biases which
+are learned during training, and for the decision tree the
+parameters are the number of nodes in the trees: with $\text{early\_stopping} = 10$ the boosting created
+1078 trees in total when training the final model, which is extreme. The total
+number of parameters bleaks in comparison with the convolutional neural network, with $421642$ parameters.
+The same trend is seen here as earlier, and increasing number of parameters from
+logistic regression to the convolutional neural network, as expected. Interestinly
+enough, XGBoost has twice the training time as the CNN.
+
+
+
+
+

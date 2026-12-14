@@ -7,11 +7,11 @@ repeating segments. A general summary will suffice as to get an overview: \\
 Logistic regression and the feed forward neural network use a modification
 of classes and functions builts for solving the \textit{MNIST} dataset, which
 is imported from \textit{Project 2} \footnote{\url{https://github.com/Timholmen96/FYS-STK4155/tree/main/Project2}}.
-The concolutional neural network is solved using the \textit{nn} package from \textit{pytorch}, 
+The concolutional neural network is solved using the \textit{torch.nn} package from \textit{Pytorch 2.2.2}, 
 which provides an easy and modular way to build and train simple or complex
 neural networks. ~\cite{paszkePyTorchImperativeStyle2019} \\ 
 Decision tree with boosting is solved using $XGBClassifier$, along with other
-functionalities imported from \textit{XGBoost:} an optimized distributed gradient
+functionalities imported from \textit{XGBoost 3.4.1:} an optimized distributed gradient
 boosting library. ~\cite{XGBoostDocumentationXgboost} \\
 The \textbf{Cross validation} splitting is the same for all methods: 5 folds
 with the StratifiedKFold class from \textit{sci-kit learn model\_selection}: 
@@ -32,16 +32,23 @@ stored hyperparameters.  \\
 The GridSearch requires a pipeline, which assemble several steps that can be cross-validated together
 while setting different parameters: it enables setting parameter name seperated by a \texttt{\_\_}.
 The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. \\
-\cite{GridSearchCV,brownleeHowGridSearch2022,Make_pipeline,Pipeline}
+\cite{GridSearchCV,brownleeHowGridSearch2022,Make_pipeline,Pipeline} 
 % Skal jeg nevne CNN her
+Since the pytorch library used for \textbf{CNN} dont fit into \textit{GridSearchCV}, 
+a seperate cross validation function \textit{cv\_search\_cnn} is created for crossvalidating
+the convolutional neural network, using the same procedure as gridsearch.
 
 \subsubsection{The dataset}
+The dataset is downloaded using \textit{torchvision 0.17.2} and saved
+as \textit{fashion\_mnist.npz}, which all notebooks read using numpy.
 The original training data consists of $60000$ images,
 which are reduced to $48000$ for efficiency. 
 The test data is still $10000$ images.\\
 The seed used in all code implementation is $2026$. \\
-For efficiency the \textit{dtype} is set to $"float32"$; $32-bit$, which halves the data cost
-compared with $"float64"$.
+For efficiency the \textit{dtype} is set to $"float32"$, except for the gradient check of 
+the feed forward neural network. Choosing $float32$ halves the data cost
+compared with $"float64"$. \\
+
 
 \subsubsection{Measures of quality}
 % Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba
@@ -60,3 +67,8 @@ using the predict\_proba function of the neuralnetclassifier.
 The test data for the roc is one hot encoded using label\_binarize
 from the scikit module \textit{preprocessing}. \\
 \cite{Confusion_matrix,Roc_curve,GridSearchCV,Sklearnmetrics} \\
+The number of trainable parameters for the logistic regression model
+and the neural networks are calculated as per Eq.~\ref{eq:ffnn-params} and Eq.~\ref{prop:conv_artihmetic} for the convolutional layers. \\ 
+The number of trainable parameters for XGBoost are the 
+total number of nodes in all the trees of the model, 
+the internal nodes and the leaf nodes. ~\ref{sec:theory-xgboost}.

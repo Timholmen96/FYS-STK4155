@@ -1,46 +1,48 @@
 % !TEX root = Project3/Rapport/Project3.tex
 \subsection{Logistic Regression}
 \label{sec:results-lr}
- 
-\begin{figure}[H]
-    \center 
-    \includegraphics[width=\linewidth]{Results/lr/CM.png}
-    \caption{Confusion matrix}
-    \label{fig:lr-cm}
-\end{figure}
+ The confusion matrix includes $1000$ images per class (row), the count in each 
+unit is normalised by this amount, such that they range between [0,1]. 
 \begin{figure}[H]
     \center 
     \includegraphics[width=\linewidth]{Results/lr/CM_norm.png}
-    \caption{Confusion matrix normalised}
+    \caption{Confusion matrix with normalised units, for the predicted values from the \textbf{logistic regression} model. The diagonal showing the true positive rates.
+    The higest true positive value is achieved for \textit{Trouser}, with $0.95$, while the lowest is achieved for \textit{Shirt}, 0.56.}
     \label{fig:lr-cm_norm}
 \end{figure}
-
+The confusion matrix indicates which classes the model is abel to predict, and which classes it confuses, 
+the shirt, coat, pullover, t-shirt and dress (torso clothing) are most often confused as each other, with shirt being confused
+as T-shirt \textit{and} pullover $2*0.14*1000=280$ times; false positive values. \\
+The trouser and bag having a true positive rate of $0.95$ and $0.94$, meaning that $950,940$ out of $1000$
+is predicted correctly for each class, while the model predicts Shirt correctly for only $560$ images.
+A figure which further illustrates this, are the ROC curves in 
+Fig.
 \begin{figure}[H]
     \center 
     \includegraphics[width=\linewidth]{Results/lr/ROC.png}
-    \caption{}
+    \caption{ROC curves for all ten classes, one-vs-rest, with corresponding AUC values in the graph labels. Showing true positive rate vs false positive rate independent of the decision threshold. 1 is perfect and 0.5 is guessing.}
     \label{fig:lr-roc}
 \end{figure}
-
+Fig shows the same trend as the confusion matrix. The Trouser has almost a perfect score, while the torso clothing
+have the lowest values, with Shirt being the worst as for the confusion matrix. 
+%Interestingly the bag has a lower AUC score
+%than the shoes (sneaker, ankle boot, sandal). 
 \subsection{Feed forward neural network}
 
-\begin{figure}[H]
-    \center 
-    \includegraphics[width=\linewidth]{Results/ffnn/CM.png}
-    \caption{Confusion matrix}
-    \label{fig:fn-cm}
-\end{figure}
+
 \begin{figure}[H]
     \center 
     \includegraphics[width=\linewidth]{Results/ffnn/CM_norm.png}
-    \caption{Confusion matrix normalised}
-    \label{fig:fn-cm_norm}
+    \caption{Confusion matrix with normalised units, for the predicted values from the \textbf{feed forward} model.
+    The trouser achieves the best true positive rate of 0.97, while shirt achieves the lowest with 0.66}
+    %\label{fig:fn-cm_norm}
 \end{figure}
-
-
+Trouser predicts 970 out of 1000 images correctly, while shirt predicts 660 out of 1000 images correctly,
+ that is 100 more images than the logistic regression model.
 \begin{figure}[H]
     \center 
     \includegraphics[width=\linewidth]{Results/ffnn/ROC.png}
-    \caption{}
-    \label{fig:fn-roc}
+    \caption{ROC curves for all ten classes, one-vs-rest, with corresponding AUC values in the graph labels. Still the shirt is an outlier, while the shoes and trouser are close to perfect.}
+    %\label{fig:fn-roc}
 \end{figure}
+The shoes have a close to perfect ROC curve and 

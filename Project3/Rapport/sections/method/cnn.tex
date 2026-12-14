@@ -1,3 +1,95 @@
 % !TEX root = Project3/Rapport/Project3.tex
 \subsection{CNN}
 \label{sec:method-cnn}
+\subsubsection{Implementation and architecture}
+The CNN is implemented using Pytorch, and the architecture is created as a class
+\textit{Small\_CNN}, with hyperparameters as described in Fig.~\ref{fig:fig10_7}
+and the \ref{sec:theory-cnn}. They include 
+\begin{itemize}
+    \item \textit{n\_filters}: Number of filters \textbf{K} per convolutaional layer
+    \item \textit{dropout}: Probability of setting an hidden node output to zero.
+    \item \textit{n\_hidden}: Hidden layer nodes
+    \item \textit{kernel\_size}: Size of filter \textbf{F}
+    \item \textit{padding}: Zeros outside of boundary - $F / / 2 = 1$ keeps spatial dimenzion
+    \item \textit{stride}: Step size \text{F} for kernel - 1 is Default
+    \item \textit{pooling}: Dimension reduction, $2 \times 2$
+    \item \textit{activation}: Hidden layer activation function, ReLU
+\end{itemize}
+Note, the dropout and \textit{n\_hidden} referse to the dense network. \\
+The optimization includes a seperate set of hyperparameters and is included in a seperate class
+\textit{train\_cnn} which includes the same optimizer with adam and stochastic gradient descent. 
+The ridge penalty $\lambda$ has a different name, namely \textit{weight\_decay}.
+\begin{itemize}
+    \item \textit{Learning rate} $\gamma$: Adam step size = $10^{-3}$
+    \item \textit{Weight\_decay} $\lambda$: Ridge penalty = $0.0$
+    \item \textit{epochs}: Passes over training set = $20$
+    \item \textit{batch\_size}: Minibatch size for SGD = $64$
+    \item \textit{method}: Optimizer method = $Adam$ 
+    \item \textit{seed}: $2026$
+\end{itemize}
+\subsubsection{Model selection and cross validation}
+For cross validation the training set of $48000$ images are shortened 
+to $10000$ to decrease data cost. \\
+The first cross validation are done over the hyperparameters:
+\begin{table}[H]
+    \centering 
+    \caption{}
+    \label{tab:cnn-paragridA}
+    \begin{tabular}{l l}
+        \toprule 
+        Hyperparameters & Values \\
+        \midrule 
+        Learning rate $\gamma$ & $10^{-4},\ 10^{-3},\ 10^{-2}$ \\
+        weight decay           & $0.0,\ 10^{-4},\ 10^{-3}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+The cross validation result is stored per epoch, which allows for a plot of the accuracy per epoch
+for each choice of learning rate, as can be seen in the right figure of Fig.~\ref{fig:cnn_CV_A}. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Results/cnn/CV_A.png}
+    \caption{The first stage of cross validation over learning rate and weight decay, plotted with CV accuracy as a heatmap (left) and per epoch (right). The models within ONE se are the plotted values above the dotted one-SE limit line, and the lowest epoch value is chosen.}
+    \label{fig:cnn_CV_A}
+\end{figure}
+The model with lowest epoch value is chosen for efficiency and to avoid overfitting,
+the chosen hyperparameters are: 
+learning rate = $0.001$, weight decay = $0$, epochs = $15$. \\
+The second hyperparamter grid, with the chosen hyperparameters from Fig.~\ref{fig:cnn_CV_A} is 
+\begin{table}[H]
+    \centering 
+    \caption{}
+    \label{tab:cnn-paragridB}
+    \begin{tabular}{l l}
+        \toprule 
+        Hyperparameters & Values \\
+        \midrule 
+        n filter $\gamma$ & $(8,16),\ (16, 32),\ (32, 64)$ \\
+        dropout           & $0.0,\ 0.3,\ 0.5$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+In the second cross validation, the results can be seen in Fig.~\ref{fig:cnn_CV_B}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Results/cnn/CV_B_F.png}
+    \caption{The second stage of cross validation over dropout and filter size, plotted with CV accuracy as a heatmap (left) and per epoch (right). The model with highest CV accuracy is marked in red.}
+    \label{fig:cnn_CV_B}
+\end{figure}
+The chosen hyperparameters of the second stage are:
+$\textit{n\_filters} = (32, 64)$, 32 filters in the first convolutional layer and 64 in the second,
+dropout $= 0.3$, which is a $30\%$ chance of each hidden node output to be set to zero. 
+The number of epochs is 16, chosen as the model with lowest number of epochs within one SE. \\
+For reference the other dropout values can be seen in Fig.~\ref{fig:cnn-CV-ref}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Results/cnn/CV_B_ref.png}
+    \caption{The results of cross validation for dropout$=0.0, 0.5$ as reference. There is only one model within one SE, at 19 epochs, above the chosen model at 16.}
+    \label{fig:cnn-CV-ref}
+\end{figure}
+The model with the highest number of filters in each layer seems to show the greatest strength overall, and 
+all models seem to flatten out after 15 epochs, indicating a good cross validation result. \\
+The chosen hyperparameters from both stages are used in the final model, which is trained on the full training
+set of $48000$ images and predicted once on the kept out test set. The predicted values along
+with the target values are used to compute the measures of quality. 
+

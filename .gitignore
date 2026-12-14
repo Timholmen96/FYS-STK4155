@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
-/Notes/
 /Lecture Notes/
 Project1_T.pdf
 Project1.ipynb
@@ -16,5 +15,3 @@ Project2.pdf
 /Prosjekt2/
 # Project 3
 Project3_Plan.pdf
-CLAUDE.md
-/Project3/Notes/

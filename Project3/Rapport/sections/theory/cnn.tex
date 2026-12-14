@@ -97,15 +97,25 @@ which is why its shape is $C \times F \times F$. \\
 For the input data $\bm{X}$ the channel dimension C equals 1,
 but an output layer of a convolution may well be a larger value, depending on the structure of that layer. 
 The \textit{output size} of a convolutional layer is dependent of the input size of the vector, the size 
-of the filter, the padding and the stride. If the input have heigh $H_1$, width $W_1$ and depth C, 
-and K filters of spatial extent F with stride S and padding P is applied. Then the output volume 
-has depth $D_2 = K$ and spatial dimentions 
-\begin{equation}
-    H_2 = \left\lfloor\frac{H_1 - F + 2P}{S}\right\rfloor + 1, \quad 
-    W_2 = \left\lfloor\frac{W_1 - F + 2P}{S}\right\rfloor +1
-    \label{eq:spatialdim}
-\end{equation}  
-and the layer has $N = K(CF^2 + 1)$ trainable parameters; note that these are independent of $H_1$ and $W_1$,
+of the filter, the padding and the stride. 
+\begin{proposition}[Convolution arithmetic]
+    \label{prop:conv_artihmetic}
+    If the input have heigh $H_1$, width $W_1$ and depth C, 
+    and K filters of spatial extent F with stride S and padding P is applied. Then the output volume 
+    has depth $D_2 = K$ and spatial dimentions 
+    \begin{equation}
+        H_2 = \left\lfloor\frac{H_1 - F + 2P}{S}\right\rfloor + 1, \quad 
+        W_2 = \left\lfloor\frac{W_1 - F + 2P}{S}\right\rfloor +1
+        \label{eq:spatialdim}
+    \end{equation}  
+    and the layer has 
+    \begin{equation}
+        N = K(CF^2 + 1)
+        \label{eq:cnn_param}
+    \end{equation} 
+    trainable parameters
+\end{proposition} 
+Note that the trainable parameters are independent of $H_1$ and $W_1$,
 this is a huge step forward from the feed forward neural network, in which the parameters are 
 independent on the size of the input vector.
 The picture below draws a picture of this:
@@ -176,7 +186,8 @@ displacements that stay inside a window and merely equivariant to larger ones - 
 buys invariance to displacements up to the size of the last window measured in input pixels, and not more. 
 That quantity is the receptive field, the size of the last window: 
 \begin{proposition}[Receptive field]
-    Consider L layers, layer $l$ having filter size $F_l$ and stride $S_l$. 
+    \label{prop:Receptivefield}
+    Consider $L$ layers, layer $l$ having filter size $F_l$ and stride $S_l$. 
     The receptive field $R_L$ of one output unit - the number of input pixels along one axis
     that can influence it - satisfies $R_0 = 1$ and
     \begin{equation}
@@ -267,5 +278,33 @@ also be read as training an ensemble of exponentially many subnetworks with shar
 Dropout is applied mainly after dense layers, where the parameters are and hence where overfitting is. 
 Convolutional layers are already regularised by parameter sharing - a filter that overfits at one
 location would have to overfit identically everywhere - so dropout after a convolution is less common and often
-unhelpful.
+unhelpful. \\
+\subsubsection{Summary}
+A complete network consisting of two convolutional layer and two pooling layers, and a dense layer
+(feed forward neural network) at the end: 
+\begin{equation}
+    \begin{split}
+        X \xrightarrow{\text{conv}} 
+        & \text{ReLU} \xrightarrow{\text{pool}} \text{conv} \xrightarrow{\text{ReLU}} \text{pool} \\
+        & \xrightarrow{\text{flatten}} \text{dense} \xrightarrow{\text{softmax}} \hat{\bm{y}}. \\ 
+    \end{split}
+    \label{eq:cnn-eq}
+\end{equation}
+The whole chain is drawn in Fig.~\ref{fig:fig10_7}, the shapes got to be right and every one of 
+them follow from Proposition ~\ref{prop:conv_artihmetic}.
+\begin{figure}[H]
+    \centering 
+    \includegraphics[width=\linewidth]{Figures/Fig10_7.png}
+    \caption{The pattern of \eqref{eq:cnn-eq}, with F = 3, S = 1, P = 1, a $3 \times 3$ filter and $2 \times 2$ pooling throughout.
+    Each slab is one tensor and is labelles with its shape; every spatial sife follow Proposition ~\ref{prop:conv_artihmetic}, and every parameter count is checked against Keras in Chapter $\bm{10.10.4}$ of \cite[p.~401]{LectureNotes}.}
+    \label{fig:fig10_7}
+\end{figure}
+Note that the parameter count $in red$ for the dense layer do not match the parameter count in this project, as
+the figure and values are pulled from \textit{Lecturebook} ~\cite[p~395-396]{LectureNotes}. \\
+The dense layer has $1024$ nodes in Fig.~\ref{fig:fig10_7} and $128$ nodes in this project,
+which should give a total number of parameters $3136\dot128 + 128 = 401536$ in the first layer
+plus $128\dot 10 + 10 = 1290$ in the second;
+which gives a total of $402 826$ parameters in the dense layers, using Eq.\ref{eq:ffnn-params}. \\
+The convolutional layers have a total of $18496 + 320 = 18816$ parameters, using Eq.\ref{eq:cnn_param},
+which is approximately $4.5\%$ of the total number of parameters.
 

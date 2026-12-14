@@ -40,7 +40,9 @@ the output $a$ of a neuron is
 \end{equation}
 Here f is the \textit{activation function} and z the \textit{pre-activation}. 
 The bias acts as an intercept, so the neuron is not constrained to pass through the origin. 
-\begin{figure}[!htbp]
+% LLM declaration (Claude Code, 2026-12-13): placement [!htbp] -> [H] to fix the REVTeX warning
+% "Deferred float stuck during \clearpage processing" (the float could not be placed before \FloatBarrier).
+\begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{Figures/Neuron.png}
     \caption{The artificial neuron of \eqref{eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}
@@ -79,6 +81,13 @@ In matrix vector form:
     \label{eq:ffp}
 \end{equation}
 Evaluating \eqref{eq:ffp} for $l=1,...,L$ is the \textit{feed-forward pass}, and the network output is $\tilde{\bm{y}} = \bm{a}^L$. 
+With $\bm{W}^l$ having dimension $M_{l-1} \times M_{l}$ and $\bm{b}^l$ having length $M_l$, 
+layer $l$ has 
+\begin{equation}
+    N = M_l(M_{l-1} + 1)
+    \label{eq:ffnn-params}
+\end{equation}
+trainable parameters.
 % LLM declaration (Claude Code, 2026-12-09): placement [!htbp] -> [H] to fix the REVTeX warning
 % "Deferred float stuck during \clearpage processing" (the float could not be placed before \FloatBarrier).
 \begin{figure}[H]

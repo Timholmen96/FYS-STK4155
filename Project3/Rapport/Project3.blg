@@ -13,6 +13,21 @@ Database file #1: Project3Notes.bib
 Database file #2: References.bib
 control{REVTEX41Control}, control.key{N/A}, control.author{N/A}, control.editor{N/A}, control.title{N/A}, control.pages{N/A}, control.year{N/A}, control.eprint{N/A}, 
 control{apsrev41Control}, control.key{N/A}, control.author{48}, control.editor{1}, control.title{0}, control.pages{1}, control.year{1}, control.eprint{N/A}, 
+Warning--to sort, need author or key in Fscore2026
+Warning--to sort, need author or key in XGBoostDocumentationXgboost
+Warning--to sort, need author or key in StratifiedKFold
+Warning--to sort, need author or key in GridSearchCV
+Warning--to sort, need author or key in Make_pipeline
+Warning--to sort, need author or key in Pipeline
+Warning--to sort, need author or key in Confusion_matrix
+Warning--to sort, need author or key in Roc_curve
+Warning--to sort, need author or key in Sklearnmetrics
+Warning--to sort, need author or key in BaseEstimator
+Warning--to sort, need author or key in ClassifierMixin
+Warning--to sort, need author or key in XGBClassifier_Geeks
+Warning--to sort, need author or key in XGBoostParametersXgboost
+Warning--to sort, need author or key in PythonAPIReference
+Warning--to sort, need author or key in TreeMethodsXgboost
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 merlin.mbs apsrmp4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
 Control: key (0) 
@@ -22,47 +37,47 @@ Control: production of article title (0) allowed
 Control: page (1) range
 Control: year (1) truncated
 Control: production of eprint (0) enabled
+Warning--empty author in Fscore2026
 Warning--empty chapter and pages in chenXGBoostScalableTree2016
-Warning--empty chapter and pages in paszkePyTorch2019
-You've used 20 entries,
+You've used 25 entries,
             5876 wiz_defined-function locations,
-            1701 strings with 17929 characters,
-and the built_in function-call counts, 16837 in all, are:
-= -- 1187
-> -- 472
-< -- 107
-+ -- 169
-- -- 153
-* -- 2517
-:= -- 1847
-add.period$ -- 35
-call.type$ -- 20
-change.case$ -- 132
-chr.to.int$ -- 22
-cite$ -- 22
-duplicate$ -- 1512
-empty$ -- 1118
-format.name$ -- 243
-if$ -- 3200
-int.to.chr$ -- 9
+            1721 strings with 18451 characters,
+and the built_in function-call counts, 17432 in all, are:
+= -- 1322
+> -- 366
+< -- 101
++ -- 138
+- -- 123
+* -- 2524
+:= -- 1822
+add.period$ -- 45
+call.type$ -- 25
+change.case$ -- 147
+chr.to.int$ -- 33
+cite$ -- 72
+duplicate$ -- 1607
+empty$ -- 1270
+format.name$ -- 183
+if$ -- 3347
+int.to.chr$ -- 3
 int.to.str$ -- 8
-missing$ -- 166
-newline$ -- 106
-num.names$ -- 72
-pop$ -- 628
+missing$ -- 159
+newline$ -- 121
+num.names$ -- 32
+pop$ -- 740
 preamble$ -- 1
-purify$ -- 133
+purify$ -- 148
 quote$ -- 0
-skip$ -- 620
+skip$ -- 665
 stack$ -- 0
-substring$ -- 366
-swap$ -- 1350
-text.length$ -- 35
+substring$ -- 426
+swap$ -- 1317
+text.length$ -- 34
 text.prefix$ -- 0
 top$ -- 10
-type$ -- 305
-warning$ -- 2
-while$ -- 73
+type$ -- 365
+warning$ -- 17
+while$ -- 40
 width$ -- 0
-write$ -- 197
-(There were 2 warnings)
+write$ -- 221
+(There were 17 warnings)

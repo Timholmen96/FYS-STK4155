@@ -11,6 +11,9 @@ evaluate      computes test accuracy with its standard error, macro F1, macro on
               for one fitted model and stores the result as one row in a shared
               CSV file (Project3/Results/model_comparison.csv). Rerunning with the
               same model name overwrites the old row.
+add_cost      adds the training time (s) of the final fit and the number of parameters to a
+              model's existing row; evaluate keeps these values when it is rerun.
+              [Added 2026-12-12, LLM declaration (Claude Code)]
 load_table    reads the CSV back as a DataFrame, sorted by accuracy.
 to_latex      returns the table as a LaTeX tabular (needs \\usepackage{booktabs}).
 
@@ -64,15 +67,42 @@ def evaluate(name, model, X_test, y_test, n_train, path=RESULTS):
     path.parent.mkdir(exist_ok=True)
     df = pd.read_csv(path) if path.exists() else pd.DataFrame()
     if len(df):
+        # [Changed 2026-12-12] LLM declaration (Claude Code, 2026-12-12): keep the cost columns
+        # written by add_cost when the metrics are recomputed.
+        old = df[df["Model"] == name]
+        for col in COST_COLUMNS:
+            if col in old and len(old):
+                row[col] = old[col].iloc[0]
         df = df[df["Model"] != name]          # rerunning overwrites the model's old row
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
     df.to_csv(path, index=False)
     return row
 
 
+# LLM declaration (Claude Code, 2026-12-12): training cost per model, stored in the same table.
+COST_COLUMNS = ["Training time (s)", "Parameters"]
+
+
+def add_cost(name, fit_time, n_params, path=RESULTS):
+    """Store the training time (wall-clock seconds of the final fit) and the number of
+    parameters for a model that already has a row (from evaluate) in `path`.
+    The test metrics in the row are not changed."""
+    path = Path(path)
+    df = pd.read_csv(path)
+    if not (df["Model"] == name).any():
+        raise ValueError(f"No row for model {name!r}; run evaluate() first.")
+    df.loc[df["Model"] == name, COST_COLUMNS] = [float(fit_time), int(n_params)]
+    df.to_csv(path, index=False)
+
+
 def load_table(path=RESULTS):
     """Read the comparison table, best accuracy first."""
-    return pd.read_csv(path).sort_values("Accuracy", ascending=False).reset_index(drop=True)
+    df = pd.read_csv(path).sort_values("Accuracy", ascending=False).reset_index(drop=True)
+    # [Changed 2026-12-12] LLM declaration (Claude Code, 2026-12-12): parameter counts as integers
+    # (Int64 allows missing values), so they are not printed as 101770.0000.
+    if "Parameters" in df:
+        df["Parameters"] = df["Parameters"].astype("Int64")
+    return df
 
 
 def to_latex(df, caption="Test-set performance of all classifiers on Fashion-MNIST.",

@@ -59,6 +59,8 @@ recall rises and precision falls. The harmonic mean of the two is the usual comp
     F_1 = 2\frac{\text{precision}\cdot \text{recall}}{\text{precision} + \text{recall}}
     \label{eq:harmonicmean}
 \end{equation}
+The highest possible value of an F-score is $1.0$, indicating perfect precision and recall,
+and the lowest possible value is $0$, if the precision $or$ recall is zero.~\cite{Fscore2026} \\
 Since the output of the classification model are probabilies, the decision treshold is ours to choose, and a fair 
 assessment should not depend on one arbitrary choice. 
 The \textit{reciever operating characteristic} (ROC) curve plots the true postitive rate $TP / (TP + FN)$ (recall),
