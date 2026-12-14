@@ -11,6 +11,7 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Database file #1: Prosjekt2Notes.bib
 Database file #2: References.bib
+Warning--I didn't find a database entry for "VanishingGradient2024"
 control{REVTEX41Control}, control.key{N/A}, control.author{N/A}, control.editor{N/A}, control.title{N/A}, control.pages{N/A}, control.year{N/A}, control.eprint{N/A}, 
 control{apsrev41Control}, control.key{N/A}, control.author{48}, control.editor{1}, control.title{0}, control.pages{1}, control.year{1}, control.eprint{N/A}, 
 Warning--to sort, need author or key in StratifiedKFold
@@ -24,47 +25,45 @@ Control: production of article title (0) allowed
 Control: page (1) range
 Control: year (1) truncated
 Control: production of eprint (0) enabled
-Warning--empty year in Confusion_matrix; set to ????
-Warning--empty year in StratifiedKFold; set to ????
-You've used 7 entries,
+You've used 6 entries,
             5876 wiz_defined-function locations,
-            1629 strings with 15301 characters,
-and the built_in function-call counts, 3907 in all, are:
-= -- 263
-> -- 57
-< -- 46
-+ -- 28
-- -- 33
-* -- 492
-:= -- 430
-add.period$ -- 9
-call.type$ -- 7
-change.case$ -- 27
-chr.to.int$ -- 17
-cite$ -- 15
-duplicate$ -- 409
-empty$ -- 251
-format.name$ -- 18
-if$ -- 685
+            1625 strings with 15215 characters,
+and the built_in function-call counts, 3303 in all, are:
+= -- 213
+> -- 47
+< -- 43
++ -- 24
+- -- 30
+* -- 414
+:= -- 351
+add.period$ -- 7
+call.type$ -- 6
+change.case$ -- 21
+chr.to.int$ -- 16
+cite$ -- 12
+duplicate$ -- 355
+empty$ -- 209
+format.name$ -- 12
+if$ -- 574
 int.to.chr$ -- 1
 int.to.str$ -- 8
-missing$ -- 51
-newline$ -- 67
-num.names$ -- 12
-pop$ -- 209
+missing$ -- 46
+newline$ -- 64
+num.names$ -- 8
+pop$ -- 174
 preamble$ -- 1
-purify$ -- 26
+purify$ -- 22
 quote$ -- 0
-skip$ -- 154
+skip$ -- 132
 stack$ -- 0
-substring$ -- 83
-swap$ -- 300
-text.length$ -- 3
+substring$ -- 71
+swap$ -- 262
+text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 10
-type$ -- 83
-warning$ -- 4
-while$ -- 20
+type$ -- 68
+warning$ -- 2
+while$ -- 17
 width$ -- 0
-write$ -- 88
-(There were 4 warnings)
+write$ -- 81
+(There were 3 warnings)
