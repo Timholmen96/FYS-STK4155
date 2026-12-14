@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.14)  14 DEC 2026 22:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.14)  14 DEC 2026 22:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -788,142 +788,7 @@ Underfull \hbox (badness 1394) in paragraph at lines 64--66
  \OT1/cmr/m/it/10 [Opus 5.5] - Im-ple-men-ta-tion of func-tions and
  []
 
-) (./Project3.bbl
-Underfull \hbox (badness 10000) in paragraph at lines 54--55
- []\OT1/cmr/m/n/9 (2026), ``BaseEs-ti-ma-tor,'' https://scikit-
- []
-
-
-Overfull \hbox (48.36398pt too wide) in paragraph at lines 54--55
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 57--58
- []\OT1/cmr/m/n/9 (2026), ``Clas-si-fier-Mixin,'' https://scikit-
- []
-
-
-Overfull \hbox (49.39177pt too wide) in paragraph at lines 57--58
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.base.ClassifierMixin.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 60--61
- []\OT1/cmr/m/n/9 (2026), ``Con-fu-sion[]matrix,'' https://scikit-
- []
-
-
-Overfull \hbox (69.13345pt too wide) in paragraph at lines 60--61
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.metrics.confusion[]matrix.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 66--67
- []\OT1/cmr/m/n/9 (2026), ``Grid-SearchCV,'' https://scikit-
- []
-
-
-Overfull \hbox (92.53673pt too wide) in paragraph at lines 66--67
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.model[]selection.GridSearchCV.html. 
- []
-
-[24]
-Underfull \hbox (badness 10000) in paragraph at lines 69--70
- []\OT1/cmr/m/n/9 (2026), ``Make[]pipeline,'' https://scikit-
- []
-
-
-Overfull \hbox (59.23904pt too wide) in paragraph at lines 69--70
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.pipeline.make[]pipeline.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 72--73
- []\OT1/cmr/m/n/9 (2026), ``Pipeline,'' https://scikit-
- []
-
-
-Overfull \hbox (35.99184pt too wide) in paragraph at lines 72--73
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 75--76
- []\OT1/cmr/m/n/9 (2026), ``Python API Ref-er-ence ---
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 75--76
- \OT1/cmr/m/n/9 xg-boost 3.4.2 doc-u-men-ta-tion,''
- []
-
-
-Overfull \hbox (36.33234pt too wide) in paragraph at lines 75--76
- \OT1/cmr/m/n/9 https://xgboost.readthedocs.io/en/stable/python/python[]api.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 78--79
- []\OT1/cmr/m/n/9 (2026), ``Roc[]curve,'' https://scikit-
- []
-
-
-Overfull \hbox (38.53017pt too wide) in paragraph at lines 78--79
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.metrics.roc[]curve.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--82
- []\OT1/cmr/m/n/9 (2026), ``Sklearn.metrics,'' https://scikit-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 84--85
- []\OT1/cmr/m/n/9 (2026), ``Strat-i-fied-K-Fold,'' https://scikit-
- []
-
-
-Overfull \hbox (96.17697pt too wide) in paragraph at lines 84--85
- \OT1/cmr/m/n/9 learn.org/stable/modules/generated/sklearn.model[]selection.StratifiedKFold.html. 
- []
-
-
-Overfull \hbox (5.54071pt too wide) in paragraph at lines 87--88
- \OT1/cmr/m/n/9 https://xgboost.readthedocs.io/en/stable/treemethod.html. 
- []
-
-
-Overfull \hbox (25.34813pt too wide) in paragraph at lines 90--91
- []\OT1/cmr/m/n/9 (2026a), ``XG-B-Clas-si-fier,'' https://www.geeksforgeeks.org/machine-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
- []\OT1/cmr/m/n/9 (2026c), ``XG-Boost Pa-ram-e-ters ---
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
- \OT1/cmr/m/n/9 xg-boost 3.4.2 doc-u-men-ta-tion,''
- []
-
-
-Overfull \hbox (0.67616pt too wide) in paragraph at lines 96--97
- \OT1/cmr/m/n/9 https://xgboost.readthedocs.io/en/stable/parameter.html. 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--118
- []\OT1/cmr/m/n/9 H. Xiao (2022), ``Zalandoresearch/fashion-mnist: A
- []
-
-
-Underfull \hbox (badness 6675) in paragraph at lines 117--118
- \OT1/cmr/m/n/9 MNIST-like fash-ion prod-uct database. Bench-mark,''
- []
-
-) [25] (./Project3.aux)
+) (./Project3.bbl [24]) [25] (./Project3.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -932,18 +797,18 @@ Package rerunfilecheck Info: File `Project3.out' has not changed.
 (rerunfilecheck)             Checksum: A20B8562D3067DC6A8E099B7FF59CE37;8791.
  ) 
 Here is how much of TeX's memory you used:
- 15792 strings out of 467525
- 240953 string characters out of 5418982
- 688695 words of memory out of 5000000
- 44187 multiletter control sequences out of 15000+600000
- 646399 words of font info for 107 fonts, out of 8000000 for 9000
+ 15794 strings out of 467525
+ 240972 string characters out of 5418982
+ 709695 words of memory out of 5000000
+ 44188 multiletter control sequences out of 15000+600000
+ 646566 words of font info for 108 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 71i,25n,79p,1721b,638s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on Project3.pdf (25 pages, 2270250 bytes).
+ 71i,25n,79p,746b,633s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on Project3.pdf (25 pages, 2286418 bytes).
 PDF statistics:
- 991 PDF objects out of 1000 (max. 8388607)
- 831 compressed objects within 9 object streams
+ 1033 PDF objects out of 1200 (max. 8388607)
+ 871 compressed objects within 9 object streams
  211 named destinations out of 1000 (max. 500000)
  611 words of extra memory for PDF output out of 10000 (max. 10000000)
 

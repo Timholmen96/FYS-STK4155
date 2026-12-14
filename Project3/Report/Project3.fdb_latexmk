@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex Project3"] 1797284769.32299 "Project3.aux" "Project3.bbl" "Project3" 1797284776.81092 0
-  "./Project3Notes.bib" 1797284775.52505 105 80595bdd06aff168c391c5d1e4c919e5 ""
-  "./References.bib" 1797279547.13482 20679 2ae3dc60cfc9310a3b33b0e4fbecdf63 ""
+["bibtex Project3"] 1797285021.6254 "Project3.aux" "Project3.bbl" "Project3" 1797285042.2215 0
+  "./Project3Notes.bib" 1797285041.30041 105 80595bdd06aff168c391c5d1e4c919e5 ""
+  "./References.bib" 1797285014.7278 21071 4bf3fd4b9928a1560147b5a0ddcf1910 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/revtex4-1/apsrmp4-1.bst" 1602107945 71748 f711d7df172771f6dc44f5fb891e6757 ""
-  "Project3.aux" 1797284775.51775 33575 98e87eb95a20760477f50c56bac91a55 "pdflatex"
+  "Project3.aux" 1797285041.28786 33575 5e89b30d0dcf1af81eda20bbbe0b2ff1 "pdflatex"
   (generated)
   "Project3.bbl"
   "Project3.blg"
   (rewritten before read)
-["pdflatex"] 1797284769.70242 "/Users/timholmen/FYS-STK4155/Project3/Report/Project3.tex" "Project3.pdf" "Project3" 1797284776.81142 0
+["pdflatex"] 1797285037.82446 "/Users/timholmen/FYS-STK4155/Project3/Report/Project3.tex" "Project3.pdf" "Project3" 1797285042.22193 0
   "/Users/timholmen/FYS-STK4155/Project3/Report/Project3.tex" 1797281133.22146 5247 c69ef6746e46f7415de663f6896904c5 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -66,6 +66,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti9.tfm" 1136768653 1476 cccc6cc4935c18ec3d5623b77ecb8b74 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm" 1136768653 768 1321e9409b4137d6fb428ac9dc956269 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt8.tfm" 1136768653 768 d7b9a2629a0c353102ad947dc9221d49 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmtt9.tfm" 1136768653 764 c98a2af25c99b73a368cf7336e255190 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb" 1248133631 32007 e8fa0078355f39467039935974716569 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb" 1248133631 32298 c6d25bb16d1eac01ebdc6d7084126a1e ""
@@ -98,6 +99,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb" 1248133631 36310 f5ddc6715cc60deb16d9db5ded6a9391 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb" 1248133631 31099 c85edf1dd5b9e826d67c9c7293b6786c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb" 1248133631 24287 6b803fa9eb1ddff9112e00519b09dd9e ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb" 1248133631 29078 718ea4567ceff944262b0f5b0800e1d9 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb" 1248133631 39386 0bb525d495ceab21fe797301a586e0d7 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb" 1248133631 36510 24bd6e95867d9b5c2691bf9144a22cda ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
@@ -194,9 +196,9 @@
   "Figures/Fig8_6.png" 1794054281.02959 39779 9f8217c976a5d3a1e5743496e8939e00 ""
   "Figures/Neuron.png" 1796383844.63245 20504 45a72a62fd4c1b677c240cc8183ab0ea ""
   "Figures/Research.png" 1796826706.11943 164529 4bdf7db720840ec5268e2417292b8813 ""
-  "Project3.aux" 1797284775.51775 33575 98e87eb95a20760477f50c56bac91a55 "pdflatex"
-  "Project3.bbl" 1797284769.68981 12066 82f2d9642558043eb9788f48fe80e238 "bibtex Project3"
-  "Project3.out" 1797284775.52439 8791 a20b8562d3067dc6a8e099b7ff59ce37 "pdflatex"
+  "Project3.aux" 1797285041.28786 33575 5e89b30d0dcf1af81eda20bbbe0b2ff1 "pdflatex"
+  "Project3.bbl" 1797285022.66771 12385 7cb3da81df8d6c1f9c40620eecb17e27 "bibtex Project3"
+  "Project3.out" 1797285041.29953 8791 a20b8562d3067dc6a8e099b7ff59ce37 "pdflatex"
   "Project3.tex" 1797281133.22146 5247 c69ef6746e46f7415de663f6896904c5 ""
   "Results/boosting/CM_norm.png" 1797258275.71127 65832 be000c34623a741914fc024ab9876ed0 ""
   "Results/boosting/Heatmap.png" 1797236816.97905 71065 ac4e8f3d5a9b54e76c28a52c96a3f3bb ""

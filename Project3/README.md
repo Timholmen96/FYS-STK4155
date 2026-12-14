@@ -1,5 +1,6 @@
 <!-- LLM declaration (Claude Code, 2026-12-14): README rewritten by Claude Code at the user's request,
-     based on the user's own draft (structure, notebook descriptions). -->
+     based on the user's own draft (structure, notebook descriptions).
+     LLM declaration (Claude Code, 2026-12-14): folder name Rapport/ -> Report/ (report link and structure table). -->
 # FYS-STK4155 Project 3: Classification of Fashion-MNIST
 
 **Author:** Tim Herrmann Holmen
@@ -10,7 +11,7 @@ a convolutional neural network (PyTorch) and gradient-boosted decision trees (XG
 Hyperparameters are selected with 5-fold cross-validation and the one-standard-error rule,
 and all models are evaluated once on the same test set of 10 000 images.
 
-The report is found in [`Rapport/Project3.pdf`](Rapport/Project3.pdf).
+The report is found in [`Report/Project3.pdf`](Report/Project3.pdf).
 
 ## Installation
 
@@ -43,7 +44,7 @@ the script downloads the data with torchvision into `Code/data/`.
 | `Code/Project3_Boosting.ipynb` | XGBoost: grid search, final model and evaluation |
 | `Code/Structure/` | Modules imported by the notebooks: neural network, optimizers, SGD, CNN, grid search and evaluation |
 | `Results/` | Saved search tables (`*_search*.csv`), the trained CNN (`cnn_final.pt`) and `model_comparison.csv` |
-| `Rapport/` | LaTeX source, figures and the report PDF |
+| `Report/` | LaTeX source, figures and the report PDF |
 
 ## Reproducing the results
 
