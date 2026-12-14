@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex Prosjekt2"] 1796199123.82465 "Prosjekt2.aux" "Prosjekt2.bbl" "Prosjekt2" 1796199131.88788 0
-  "./Prosjekt2Notes.bib" 1796199130.61795 105 80595bdd06aff168c391c5d1e4c919e5 ""
-  "./References.bib" 1796199116.45458 5596 14116b5a68ef58324ba85377559c7e25 ""
+["bibtex Prosjekt2"] 1797284419.73961 "Prosjekt2.aux" "Prosjekt2.bbl" "Prosjekt2" 1797284423.74361 0
+  "./Prosjekt2Notes.bib" 1797284422.8786 105 80595bdd06aff168c391c5d1e4c919e5 ""
+  "./References.bib" 1797279547.0962 20679 2ae3dc60cfc9310a3b33b0e4fbecdf63 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/revtex4-1/apsrmp4-1.bst" 1602107945 71748 f711d7df172771f6dc44f5fb891e6757 ""
-  "Prosjekt2.aux" 1796199130.61434 17524 088ee2a164115eb82cadace220a96742 "pdflatex"
+  "Prosjekt2.aux" 1797284422.87395 17466 dfbc6e04e4847a93f023ca40f4996d6c "pdflatex"
   (generated)
   "Prosjekt2.bbl"
   "Prosjekt2.blg"
   (rewritten before read)
-["pdflatex"] 1796199125.06881 "/Users/timholmen/FYS-STK4155/Project2/Rapport/Prosjekt2.tex" "Prosjekt2.pdf" "Prosjekt2" 1796199131.8889 0
+["pdflatex"] 1797284420.17531 "/Users/timholmen/FYS-STK4155/Project2/Rapport/Prosjekt2.tex" "Prosjekt2.pdf" "Prosjekt2" 1797284423.744 0
   "/Users/timholmen/FYS-STK4155/Project2/Rapport/Prosjekt2.tex" 1794259653.89133 3987 0413c7fbcd739b58a2984eefd8742c29 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -176,9 +176,9 @@
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
   "Figures/Fig8_6.png" 1794054281.02959 39779 9f8217c976a5d3a1e5743496e8939e00 ""
   "Figures/MNIST.png" 1794233618.47312 120797 ddf03bcc6ae5570c801aa1296a559726 ""
-  "Prosjekt2.aux" 1796199130.61434 17524 088ee2a164115eb82cadace220a96742 "pdflatex"
-  "Prosjekt2.bbl" 1796199125.0409 3516 fabf751bc3edea6d056029e416e3c496 "bibtex Prosjekt2"
-  "Prosjekt2.out" 1796199130.61741 9239 fe2463b0ec4f413b80caeef78cccd08d "pdflatex"
+  "Prosjekt2.aux" 1797284422.87395 17466 dfbc6e04e4847a93f023ca40f4996d6c "pdflatex"
+  "Prosjekt2.bbl" 1797284420.16384 3224 54da86ae3215f860cbebfd8ad2e48d8d "bibtex Prosjekt2"
+  "Prosjekt2.out" 1797284422.87802 9239 fe2463b0ec4f413b80caeef78cccd08d "pdflatex"
   "Prosjekt2.tex" 1794259653.89133 3987 0413c7fbcd739b58a2984eefd8742c29 ""
   "Results/Class/CM2.png" 1794231357.42903 38802 bffccffe88b8ffb06a4a645160375cf4 ""
   "Results/Class/HMC_2.png" 1794231429.17368 112376 5787699d947c7834f07a6ecddb5b0ca0 ""
@@ -195,7 +195,7 @@
   "sections/appendix.tex" 1794261339.17664 3561 f32f5bda7327fa17da6bfb92e4337ca5 ""
   "sections/conclusion.tex" 1794257468.42333 1493 8635ecf3bbbee9703c553be6da467213 ""
   "sections/discussion.tex" 1794257139.27408 3105 8e791bd2f912ee3c6ef405452dce3bf7 ""
-  "sections/introduction.tex" 1794262126.51463 4179 aee416e6e8cf2baa3e18be542d327301 ""
+  "sections/introduction.tex" 1797284412.76725 4179 592b26b42b3c98c9f96c4deb882c401c ""
   "sections/methods.tex" 1794254919.91972 23044 caf58ec9636f532ddc8ebb741525cd12 ""
   "sections/results.tex" 1794259227.27945 8551 58337c7d543785a4b73090a3d96f8084 ""
   "sections/theory.tex" 1793992087.06057 4741 3a9a8b1812b6413a54f4dcd2480ae8de ""
