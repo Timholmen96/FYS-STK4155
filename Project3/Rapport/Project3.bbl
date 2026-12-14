@@ -57,7 +57,7 @@
    (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {{{ClassifierMixin}}},}\ }\bibinfo {howpublished} {https://scikit-learn.org/stable/modules/generated/sklearn.base.ClassifierMixin.html}\BibitemShut {NoStop}%
 \bibitem [{Con(2026)}]{Confusion_matrix}%
   \BibitemOpen
-   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Confusion\_matrix},}\ }\bibinfo {howpublished} {https://scikit-learn/stable/modules/generated/sklearn.metrics.confusion\_matrix.html}\BibitemShut {NoStop}%
+   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Confusion\_matrix},}\ }\bibinfo {howpublished} {https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion\_matrix.html}\BibitemShut {NoStop}%
 \bibitem [{Fsc(2026)}]{Fscore2026}%
   \BibitemOpen
    (\bibinfo {year} {2026}),\ \bibfield  {title} {\enquote {\bibinfo {title} {F-score},}\ }\href@noop {} {\bibinfo  {journal} {Wikipedia}\ }\BibitemShut {NoStop}%
@@ -81,7 +81,7 @@
    (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Sklearn.metrics},}\ }\bibinfo {howpublished} {https://scikit-learn.org/stable/api/sklearn.metrics.html}\BibitemShut {NoStop}%
 \bibitem [{Str(2026)}]{StratifiedKFold}%
   \BibitemOpen
-   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {{{StratifiedKFold}}},}\ }\bibinfo {howpublished} {https://scikit-learn/stable/modules/generated/sklearn.model\_selection.StratifiedKFold.html}\BibitemShut {NoStop}%
+   (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {{{StratifiedKFold}}},}\ }\bibinfo {howpublished} {https://scikit-learn.org/stable/modules/generated/sklearn.model\_selection.StratifiedKFold.html}\BibitemShut {NoStop}%
 \bibitem [{Tre(2026)}]{TreeMethodsXgboost}%
   \BibitemOpen
    (\bibinfo {year} {2026}),\ \href@noop {} {\enquote {\bibinfo {title} {Tree {{Methods}} --- xgboost 3.4.2 documentation},}\ }\bibinfo {howpublished} {https://xgboost.readthedocs.io/en/stable/treemethod.html}\BibitemShut {NoStop}%

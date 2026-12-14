@@ -2,38 +2,38 @@
 \subsection{CNN}
 \label{sec:method-cnn}
 \subsubsection{Implementation and architecture}
-The CNN is implemented using Pytorch, and the architecture is created as a class
+The CNN is implemented using PyTorch, and the architecture is created as a class
 \textit{Small\_CNN}, with hyperparameters as described in Fig.~\ref{fig:fig10_7}
-and the \ref{sec:theory-cnn}. They include 
+and Sec.~\ref{sec:theory-cnn}. They include 
 \begin{itemize}
-    \item \textit{n\_filters}: Number of filters \textbf{K} per convolutaional layer
-    \item \textit{dropout}: Probability of setting an hidden node output to zero.
+    \item \textit{n\_filters}: Number of filters \textbf{K} per convolutional layer
+    \item \textit{dropout}: Probability of setting a hidden node output to zero.
     \item \textit{n\_hidden}: Hidden layer nodes
     \item \textit{kernel\_size}: Size of filter \textbf{F}
-    \item \textit{padding}: Zeros outside of boundary - $F / / 2 = 1$ keeps spatial dimenzion
-    \item \textit{stride}: Step size \text{F} for kernel - 1 is Default
+    \item \textit{padding}: Zeros outside of boundary - $F / / 2 = 1$ keeps spatial dimension
+    \item \textit{stride}: Step size \text{S} for kernel - 1 is default
     \item \textit{pooling}: Dimension reduction, $2 \times 2$
     \item \textit{activation}: Hidden layer activation function, ReLU
 \end{itemize}
-Note, the dropout and \textit{n\_hidden} referse to the dense network. \\
-The optimization includes a seperate set of hyperparameters and is included in a seperate class
-\textit{train\_cnn} which includes the same optimizer with adam and stochastic gradient descent. 
+Note, the \textit{dropout} and \textit{n\_hidden} refer to the dense network. \\
+The optimization includes a separate set of hyperparameters and is included in a separate function
+\textit{train\_cnn} which includes the same optimizer with Adam and stochastic gradient descent. 
 The ridge penalty $\lambda$ has a different name, namely \textit{weight\_decay}.
 \begin{itemize}
     \item \textit{Learning rate} $\gamma$: Adam step size = $10^{-3}$
     \item \textit{Weight\_decay} $\lambda$: Ridge penalty = $0.0$
     \item \textit{epochs}: Passes over training set = $20$
     \item \textit{batch\_size}: Minibatch size for SGD = $64$
-    \item \textit{method}: Optimizer method = $Adam$ 
+    \item \textit{method}: Optimizer method = Adam 
     \item \textit{seed}: $2026$
 \end{itemize}
 \subsubsection{Model selection and cross validation}
-For cross validation the training set of $48000$ images are shortened 
+For cross validation the training set of $48000$ images is shortened 
 to $10000$ to decrease data cost. \\
-The first cross validation are done over the hyperparameters:
+The first cross validation is done over the hyperparameters:
 \begin{table}[H]
     \centering 
-    \caption{}
+    \caption{Parameter grid for the first cross validation search, learning rate and weight decay per epoch}
     \label{tab:cnn-paragridA}
     \begin{tabular}{l l}
         \toprule 
@@ -49,23 +49,23 @@ for each choice of learning rate, as can be seen in the right figure of Fig.~\re
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{Results/cnn/CV_A.png}
-    \caption{The first stage of cross validation over learning rate and weight decay, plotted with CV accuracy as a heatmap (left) and per epoch (right). The models within ONE se are the plotted values above the dotted one-SE limit line, and the lowest epoch value is chosen.}
+    \caption{The first stage of cross validation over learning rate and weight decay, plotted with CV accuracy as a heatmap (left) and per epoch (right). The models within one SE are the plotted values above the dotted one-SE limit line, and the lowest epoch value is chosen.}
     \label{fig:cnn_CV_A}
 \end{figure}
 The model with lowest epoch value is chosen for efficiency and to avoid overfitting,
 the chosen hyperparameters are: 
 learning rate = $0.001$, weight decay = $0$, epochs = $15$. \\
-The second hyperparamter grid, with the chosen hyperparameters from Fig.~\ref{fig:cnn_CV_A} is 
+The second hyperparameter grid, with the chosen hyperparameters from Fig.~\ref{fig:cnn_CV_A} is 
 \begin{table}[H]
     \centering 
-    \caption{}
+    \caption{Parameter grid for the second parameter search, over n filters and dropout}
     \label{tab:cnn-paragridB}
     \begin{tabular}{l l}
         \toprule 
         Hyperparameters & Values \\
         \midrule 
-        n filter $\gamma$ & $(8,16),\ (16, 32),\ (32, 64)$ \\
-        dropout           & $0.0,\ 0.3,\ 0.5$ \\
+        n filter        & $(8,16),\ (16, 32),\ (32, 64)$ \\
+        dropout         & $0.0,\ 0.3,\ 0.5$ \\
         \bottomrule
     \end{tabular}
 \end{table}

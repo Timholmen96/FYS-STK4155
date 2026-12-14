@@ -248,6 +248,7 @@ INPUT ./sections/theory.tex
 INPUT ./sections/theory.tex
 INPUT ./sections/theory.tex
 INPUT sections/theory.tex
+INPUT /usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map
 INPUT ./sections/theory/data.tex
 INPUT ./sections/theory/data.tex
 INPUT ./sections/theory/data.tex
@@ -262,7 +263,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx9.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib9.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy9.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/euler/eurm10.tfm
-INPUT /usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map
 INPUT ./Figures/Classes.png
 INPUT ./Figures/Classes.png
 INPUT ./Figures/Classes.png

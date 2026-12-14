@@ -1,28 +1,44 @@
 \section{Introduction}
 \label{sec:introduction}
 \subsection{Motivation}
+MNIST is the benchmark dataset for classification problems
+with machine learning, Fashion-MNIST adds another depth of challenge,
+with images that are not so easily differentiated as the regular MNIST.
+This makes the fashion dataset especially interesting for more complex
+machine learning algorithms such as convolutional neural networks 
+and decision trees with gradient boosting. Convolutional nets are especially
+known for image analysis and machine-vision applications, its 
+capacity to read data in more dimensions and reduce it through 
+its convolutional layers using filters and pooling gives it a capacity that 
+dense neural networks only can long for, 
+but are also known to require some computational power. Decision trees have a whole
+different architecture than the neural networks, and in this way act
+as a \textit{joker} in this project; will it outperform the networks,
+and is the data cost worth it? The balance between model complexity 
+and data cost is a central question in machine learning and data analysis, 
+and will also be a question of importance in this project. 
 \subsection{The project}
 In this project we solved the classification problem \textit{Fashion-MNIST}
 with four different models and two optimization methods. 
 The three neural based methods, logistic regression, feed forward
 neural network and convolutional neural networks, use minibatch stochastic gradient
-dsecent with adam as gradient step method. The fourth method,
+descent with Adam as gradient step method. The fourth method,
 decision trees, use the library XGBoost, extreme gradient boosting, for
 optimizing the decision tree. The dataset is split into training 
 and testing data. With the training data, five fold cross validation is used
 for model selection, finding the best hyperparameters for each
 model. The final model is predicted once on the kept out test data, 
-and with the target data measures of quailty are computed. The measures of
-quality include; confusion matrices, ROC curves for each class, AUC score, accuracy with standard error,
+and with the target data measures of quality are computed. The measures of
+quality include: confusion matrices, ROC curves for each class, AUC score, accuracy with standard error,
 F1 score and log loss. The training time and number of trainable parameters
 are stored for each final model, and compared with each other, and the measures
 of quality, for model and data cost evaluation. 
 \subsection{In this report}
-The theory section \ref{sec:theory} explain the data, the cost functions
+The theory section \ref{sec:theory} explains the data, the cost functions
 and activation functions and their derivatives, the optimization method with stochastic gradient
-descent and adam. The four methods are explained theoretically; the neural network
+descent and Adam. The four methods are explained theoretically; the neural network
 architecture with their weights, the cost functions and their gradient, with
-emphasis on the backpropagation alghoritm used for training the weights. The
+emphasis on the backpropagation algorithm used for training the weights. The
 basics of decision trees are explained, with emphasis on the splitting criterion,
 information gain and the cost function, before moving onto gradient boosting and the extreme gradient
 boosting method is explained in more detail, with its own tree building method, 
@@ -31,9 +47,7 @@ the implementation of the different methods, and the model selection with
 cross validation, the results of model selection are shown and the 
 final chosen model with its chosen hyperparameters is explained for each method. 
 The chosen model for each method is fitted on the full training set
-and predicted on the kept out test set, the
-the results \ref{sec:results} show the measures of quality for each method, along
-with the data cost in terms of training time and number of trainable model parameters
-The discussion \ref{sec:discussion} discuss the results, the method and the implementation
+and predicted on the kept out test set, the results \ref{sec:results} show the measures of quality for each method, along
+with the data cost in terms of training time and number of trainable model parameters. The discussion \ref{sec:discussion} discusses the results, the method and the implementation
 before the conclusion \ref{sec:conclusion} rounds up the project. \\
-The code can be found at: \url{https://github.com/Timholmen96/FYS-STK4155/tree/b0235fe831701901e3681f9ae8bba4a8dd7235eb/Project3}
+The code can be found at: \url{https://github.com/Timholmen96/FYS-STK4155/tree/fc579ff1f37b5fb43f9b35f8c0d4a0dabd84d758/Project3}

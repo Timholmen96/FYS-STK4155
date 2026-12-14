@@ -6,13 +6,13 @@ fit a constant in each, building the model by
 a sequence of simple yes-or-no questions. A single tree 
 has low bias and very high variance; the remedy is to build
 many trees and combine them, with various \textit{ensemble methods}
-- baggin, random forests, AdaBoost - and the one used in this project: 
+- bagging, random forests, AdaBoost - and the one used in this project: 
 \textit{gradient boosting}, particularly the \textit{XGBoost} library. 
-On tabular data, these ensemble methods are known to be the most accuracte, 
+On tabular data, these ensemble methods are known to be the most accurate, 
 and may even outperform neural networks.
 \cite[p.~199]{LectureNotes}. 
 \subsubsection{Basics of a tree}
-Before explaining XGBoost it is neccesary to explain the basics
+Before explaining XGBoost it is necessary to explain the basics
 of a decision tree, and its hyperparameters.
 The \textit{root node} contains all the observations.
 Each \textit{internal node} tests one feature against a threshold
@@ -23,20 +23,20 @@ A classification or prediction means walking from the root to a leaf.
 \subsubsection{Regression trees}
 A single decision tree can handle both regression
 and classification problems, and they only differ in what a leaf
-predicts and how splits are scored. For a regression the the prediction
+predicts and how splits are scored. For a regression tree the prediction
 is the mean response in the leaf, which is a numerical value, for a classification tree it is
-the most occuring class among the training observations in that leaf, which is a classification category.  
+the most frequently occurring class among the training observations in that leaf, which is a classification category.  
 A split is scored by information gain for classification problems;
 Information is measured in each specific node; entropy, and gini impurity
-which measures how pure, or unpure the current node is. A pure node
+which measures how pure, or impure the current node is. A pure node
 will have zero impurity and entropy, while the highest entropy is measured
-when the different classes are evenly disturbed. Information gain is measured
+when the different classes are evenly distributed. Information gain is measured
 when an internal node is split into two branches and "child" nodes by a decision, 
-the sum of the Gini impurity of the single internal node and the average 
+the difference of the Gini impurity of the single internal node and the average 
 impurity of the child nodes, the split with the highest gain will be chosen to 
 split the internal node. 
 \begin{equation}
-    \text{Gini} = \sum_{k=1}^{K} p_k \times (1 - p_k)
+    \text{Gini} = \sum_{k=1}^{K} p_{mk} \times (1 - p_{mk})
     \label{eq:Gini}
 \end{equation}
 where $$p_{mk} = \frac{1}{N_m}\sum_{x_i \in R_m} I(y_i = k)$$
@@ -46,15 +46,15 @@ This process is repeated, growing the
 branches and leaves of the tree until a chosen limit is reached.  
 For regression problems a split is scored by placing all observations
 in a single region and successively splitting; choosing the best split
-avaliable at that particular step.  
-A predictor $x_j$ and a cutpoint $s$ is chosen splitting the space in two parts,
+available at that particular step.  
+A predictor $x_j$ and a cutpoint $s$ are chosen splitting the space in two parts,
 all values below s and all values above or equal to s. These values
-are chosen as to minimize the mean square difference between the target
+are chosen as to minimize the mean squared difference between the target
 value and the mean value in each region. Ideally searching over all predictors $x_1, ..., x_p$,
 and for each, over all possible values of s, cutting the predictor space
-into J-distinct and non overlappping regions $R_1, .., R_J$, where the response
+into $J$ distinct and non-overlapping regions $R_1, .., R_J$, where the response
 value in each region is the mean of all the response values of the training
-observations in that region. For a single box the cost function is
+observations in that region. The cost function over all J boxes are:
 $$\sum_{j=1}^{J}\sum_{i \in R_j}(y_i - \bar{y}_{R_j})^2$$. 
 For the splitting of a box in two; \textit{Recursive binary splitting}
 $$\sum_{i:x_i \in R_1} (y_i - \bar{y}_{R_1})^2 \quad + \sum_{i:x_i \in R_2}(y_i - \bar{y_{R_2}})^2$$
@@ -69,11 +69,11 @@ Overfitting can be limited by setting a max depth limit,
 but this will be at the expense of an increasing bias. 
 The overfitting problem is the reason for ensemble methods,
 where many smaller decision trees are put together $(aggregated)$
-in various ways for increased variance, without increasing the bias as much.
+in various ways for reduced variance, without increasing the bias as much.
 \cite[p.~199-208]{LectureNotes}.  
-\subsubsection{Gradientboost}
+\subsubsection{Gradient boosting}
 The ensemble method used in this project is \textit{XGBoost}, it is a boosting ensemble method.
-Which means that it adds up weak trees / learners sequentially, so each new tre corrects the 
+Which means that it adds up weak trees / learners sequentially, so each new tree corrects the 
 errors of the previous ensemble. A weak classifier is one performing
 only slightly better than random guessing - a tree of depth one, a \textit{stump}, is the canonical example.
 Assume 
@@ -89,7 +89,7 @@ This process is done iteratively, by
     f_m(x) = f_{m-1}(x) + \beta_m b(x;\gamma_m)
     \label{eq:fs_fit}
 \end{equation}
-From Eq.~\eqref{eq:fs_fit} wee se that each new tree $b(x;\gamma_m)$ builds upon
+From Eq.~\eqref{eq:fs_fit} we see that each new tree $b(x;\gamma_m)$ builds upon
 the previous ensemble $f_{m-1}$, with the mentioned values $(\beta_m, \gamma_m)$ which
 are determined by minimizing the cost function. 
 \subsubsection{XGBoost}
@@ -106,7 +106,7 @@ the loss function is softmax cross entropy, since we are dealing
 with multiple classes. 
 While gradient boosting uses the first derivative of the loss, XGBoost expands
 the loss to second order around the current prediction. 
-$g_i = \partial L(y_i, f)/df$ and $h_i = \partial^2 L(y_i,f)/ \partial^2 f$ evaluated
+$g_i = \partial L(y_i, f)/df$ and $h_i = \partial^2 L(y_i,f)/ \partial f^2$ evaluated
 at $f_{m-1}(x_i)$. A tree assigns a single weight $w_j$ to every point in leaf $j$,
 writing $I_j$ for the set of observations landing there, we get $G_j = \sum_{i\in I_j}g_i$
 and $H_j = \sum_{i\in I_j}h_i$. With T being the number of leaves, $\gamma, \lambda$ being 
@@ -124,7 +124,7 @@ and the minimal cost function
     \label{eq:Optimize}
 \end{equation}
 $\lambda $ is an L2 penalty on the leaf weights, shrinking them towards zero,
-like ridge. $\gamma$ is a penalty per leaf, and acts as a pruning factor. It is included in the complex penalty
+like ridge. $\gamma$ is a penalty per leaf, and acts as a pruning factor. It is included in the complexity penalty
 equation of the tree:
 \begin{equation}
     \Omega (f) = \gamma T + \frac{1}{2}\lambda\sum_{j=1}^{T}w_j^2
@@ -142,6 +142,4 @@ It is derived from the loss rather than chosen, it incorporates the regularisati
 and the subtraction of $\gamma$ means a split whose gain does not exceed $\gamma$
 is simply not made - pruning becomes part of growing. \cite[p.~212-220]{LectureNotes}.
 \cite{chenXGBoostScalableTree2016}. 
-\subsubsection{Summary}
-REMOVE OR KEEP
 

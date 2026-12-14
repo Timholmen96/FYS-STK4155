@@ -1,13 +1,11 @@
 % !TEX root = Project3/Rapport/Project3.tex
 \subsection{XGBoost}
 \label{sec:method-xgboost}
-\subsubsection{Implemenation and architecture}
+\subsubsection{Implementation and architecture}
 The decision tree architecture differs from that of neural networks,
-and the boosting method differs from that of stochastic gradient descent with adam.
-Still there are some similarities;
-The class \textit{XGBClassifier} is an implementation of gradient boosted
-decision trees designed for speed and performance, the weigths, cost functions
-, gradients and splitting criterion is explained in \ref{sec:theory-xgboost}.
+and the boosting method differs from that of stochastic gradient descent with Adam.
+Still there are some similarities: the class \textit{XGBClassifier} is an implementation of gradient boosted
+decision trees designed for speed and performance, the weights, cost functions, gradients and splitting criterion are explained in Sec.~\ref{sec:theory-xgboost}.
 The class establishes the model and pipeline with the following 
 parameters (only the ones stated are used):
 \begin{itemize}
@@ -15,27 +13,27 @@ parameters (only the ones stated are used):
     \item \textit{objective:} \textbf{"multi:softprob"} \\ softmax with vector output ($n\_data*n\_class$), containing predicted probability of each datapoint belonging to each class. 
     \item \textit{n\_estimators:} $\bm{500}$ \\ The maximum number of boosting rounds
     \item \textit{early\_stopping\_rounds:} $\bm{10}$ \\ Stops the training process once the evaluation stops improving within 10 steps
-    \item \textit{eval\_metrics:} \textbf{"mlogloss"} \\ Multiclass logloss metric used for monitoring the training result and early stopping.
+    \item \textit{eval\_metric:} \textbf{"mlogloss"} \\ Multiclass log loss metric used for monitoring the training result and early stopping.
     \item \textit{tree\_method:} \textbf{"hist"} \\ An approximate training algorithm.
-    \item \textit{max\_bin:} $\bm{128}$ \\ number of histograms per feature
+    \item \textit{max\_bin:} $\bm{128}$ \\ number of bins per feature
     \item \textit{random\_state:} $\bm{2026}$ \\ Seed
     \item \textbf{Hyperparameters}
     \item \textit{learning\_rate:} Controls how much each tree contributes to the final prediction.
     \item \textit{max\_depth:} Limits the maximum depth of each decision tree.
     \item \textit{gamma:} Minimum loss reduction required to make a further partition on a leaf node. 
-    \item \textit{reg\_lambda (L2):} Ridge penalties for large weights (coefficients).
+    \item \textit{reg\_lambda (L2):} Ridge penalty for large weights (coefficients).
 \end{itemize} ~\cite{XGBClassifier_Geeks,XGBoostParametersXgboost,PythonAPIReference}
-Tree method "hist", is an approximate solution to the exact tree construction method, allowing for faster
-implementation, it runs sketching before training using only user provided weights instead of hessian. The
+Tree method ``hist'' is an approximate solution to the exact tree construction method, allowing for faster
+implementation, it runs sketching before training using only user-provided weights instead of the Hessian. The
 subsequent per-node histogram is built upon this global sketch. ~\cite{TreeMethodsXgboost}.
 
-\subsection{Model selection with cross validation}
-Model selection is done with 5 fold splitting strategy and gridSearchCV as the
-search and validation mechanism as for \ref{sec:method-ffnn}. \\
+\subsubsection{Model selection with cross validation}
+Model selection is done with 5-fold splitting strategy and GridSearchCV as the
+search and validation mechanism as for Sec.~\ref{sec:method-ffnn}. \\
 The hyperparameter grid consists of
 \begin{table}[H]
     \centering 
-    \caption{}
+    \caption{Hyperparametergrid over learning rate, max depth, $\gamma$ and $\lambda$.}
     \label{tab:boost-paragrid}
     \begin{tabular}{l l}
         \toprule 
@@ -48,30 +46,30 @@ The hyperparameter grid consists of
         \bottomrule
     \end{tabular}
 \end{table}
-Fitting the gridsearch with this hyperparameter grid gives a total of $3*4*3*3=108$ 
-configurations with $105*5=540$ trained models. \\
+Fitting the gridsearch with this hyperparameter grid gives a total of $3 \cdot 4 \cdot 3 \cdot 3=108$ 
+configurations with $108 \cdot 5=540$ trained models\\
 From the resulting validation accuracy of the $108$ configurations, 
-the the higest validation accuracy was $0.8542 \pm 0.004598$, achieved by a 
+the highest validation accuracy was $0.8542 \pm 0.004598$, achieved by a 
 model with hyperparameters: \\
 $\text{learning\_rate} = 0.3,\ \text{max\_depth} = 3,\ \text{gamma} \gamma = 0,\ \text{reg\_lambda} \lambda = 10$.\\
 With SE $0.004598$ the one-SE limit equals $0.8496$, and 8 other models are within the limit. 
-Choosing the best model within one se with these four parameters requires some explanation; \\
+Choosing the best model within one SE with these four parameters requires some explanation; \\
 choosing the lowest maximum depth for model simplicity, \\
 choosing the highest gamma to increase the threshold for leaf node partitioning, \\ 
 choosing the strongest regularization penalty lambda to decrease weights and the effective number of parameters. \\ 
-choosing the lowest learning rate for optimization robustness, with 500 boosting rounds and 10 stopping rounds
+choosing the lowest learning rate for optimization robustness, with 2000 boosting rounds and 10 stopping rounds
 this seems safe. \\ The highest accuracy model and the one-SE model chosen on this basis can be seen in 
 Fig.~\ref{fig:boost-HM}.
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Results/boosting/Heatmap.png}
-    \caption{Three heatmaps showing cross validation accuracy of 26 out of 108 configurations. Going from left to right; (1) showing max depth vs learning rate for $\gamma = 0,\ \lambda=10$, (2) showing max depth vs $\gamma$ for $lr=0,1,\ \lambda=10$, (3) showing $\gamma$ vs $\lambda$ for $lr=0.1\, \text{max\_depth} = 3$. One se models marked in dashed lines, highest accuracy marked in bold red and the one-SE selected model marked in blue.}
+    \caption{Three heatmaps showing cross validation accuracy of 26 out of 108 configurations. Going from left to right; (1) showing max depth vs learning rate for $\gamma = 0,\ \lambda=10$, (2) showing max depth vs $\gamma$ for $lr=0,1,\ \lambda=10$, (3) showing $\gamma$ vs $\lambda$ for $lr=0.1\,, \text{max\_depth} = 3$. One-SE models marked in dashed lines, highest accuracy marked in bold red and the one-SE selected model marked in blue.}
     \label{fig:boost-HM}
 \end{figure}
 From Fig.~\ref{fig:boost-HM} we see that the chosen model has parameters: 
 $\text{learning\_rate} = 0.1$, $\text{max\_depth} = 3$, $\gamma = 0$, $\lambda = 10.0$. \\
-The final model reuses these parameters, is then trained on the full training set of
-$48000$ images. 
+The final model reuses these parameters, with $\textit{n\_estimators} = 2000$ and is then trained on the full training set of
+$48000$ images.
 The predicted values and target
 values are then used to compute the \textit{measures of quality.}
 

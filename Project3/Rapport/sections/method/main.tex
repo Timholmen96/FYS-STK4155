@@ -2,40 +2,40 @@
 \subsection{Main themes}
 % Burde finne på et bedre navn
 \label{sec:methods-main}
-This section will explain the main themes that are reused in more than one method, as to avoid
+This section will explain the main themes that are reused in more than one method, so as to avoid
 repeating segments. A general summary will suffice as to get an overview: \\
 Logistic regression and the feed forward neural network use a modification
-of classes and functions builts for solving the \textit{MNIST} dataset, which
+of classes and functions built for solving the \textit{MNIST} dataset, which
 is imported from \textit{Project 2} \footnote{\url{https://github.com/Timholmen96/FYS-STK4155/tree/main/Project2}}.
-The concolutional neural network is solved using the \textit{torch.nn} package from \textit{Pytorch 2.2.2}, 
+The convolutional neural network is solved using the \textit{torch.nn} package from \textit{PyTorch 2.2.2}, 
 which provides an easy and modular way to build and train simple or complex
 neural networks. ~\cite{paszkePyTorchImperativeStyle2019} \\ 
 Decision tree with boosting is solved using $XGBClassifier$, along with other
 functionalities imported from \textit{XGBoost 3.4.1:} an optimized distributed gradient
 boosting library. ~\cite{XGBoostDocumentationXgboost} \\
 The \textbf{Cross validation} splitting is the same for all methods: 5 folds
-with the StratifiedKFold class from \textit{sci-kit learn model\_selection}: 
-a variation of kfold that returns stratifed folds; the folds are made
+with the StratifiedKFold class from \textit{scikit-learn model\_selection}: 
+a variation of kfold that returns stratified folds; the folds are made
 with the same percentage of samples from each class, since the classes are balanced
 this is equivalent to the same amount of samples from each class. ~\cite{StratifiedKFold} \\ 
 
 
 \subsubsection{GridSearchCV}
 \label{sec:gridsearch}
-The dense networks and xgboost use the class \textit{GridsearchCV} from sci-kit \textit{sci-kit learn model\_selection};
+The dense networks and xgboost use the class \textit{GridsearchCV} from \textit{scikit-learn model\_selection};
 a model hyperparameter optimization technique, using the kfold splitting strategy stratifiedKfold.
-Gridsearch is capable of crossvalidating and storing the values of cross validation over
-a grid of hyperparemeters, storing a multitude of model hypereparemeters with its training and validation accuracy,
+Gridsearch is capable of cross validating and storing the values of cross validation over
+a grid of hyperparameters, storing a multitude of model hyperparameters with their training and validation accuracy,
 standard error and fit time, among other options. The best model accuracy is
 stored as a trained model, the rest of the models must be refitted with the
 stored hyperparameters.  \\
-The GridSearch requires a pipeline, which assemble several steps that can be cross-validated together
-while setting different parameters: it enables setting parameter name seperated by a \texttt{\_\_}.
-The pipeline class is \textit{make\_pipeline} imported from the sci-kit learn \textit{pipeline} module. \\
+The GridSearch requires a pipeline, which assembles several steps that can be cross-validated together
+while setting different parameters: it enables setting parameter names separated by a \texttt{\_\_}.
+The pipeline class is \textit{make\_pipeline} imported from the scikit-learn \textit{pipeline} module. \\
 \cite{GridSearchCV,brownleeHowGridSearch2022,Make_pipeline,Pipeline} 
 % Skal jeg nevne CNN her
-Since the pytorch library used for \textbf{CNN} dont fit into \textit{GridSearchCV}, 
-a seperate cross validation function \textit{cv\_search\_cnn} is created for crossvalidating
+Since the PyTorch library used for \textbf{CNN} does not fit into \textit{GridSearchCV}, 
+a separate cross validation function \textit{cv\_search\_cnn} is created for cross validating
 the convolutional neural network, using the same procedure as gridsearch.
 
 \subsubsection{The dataset}
@@ -45,30 +45,30 @@ The original training data consists of $60000$ images,
 which are reduced to $48000$ for efficiency. 
 The test data is still $10000$ images.\\
 The seed used in all code implementation is $2026$. \\
-For efficiency the \textit{dtype} is set to $"float32"$, except for the gradient check of 
-the feed forward neural network. Choosing $float32$ halves the data cost
-compared with $"float64"$. \\
+For efficiency the \textit{dtype} is set to \texttt{float32}, except for the gradient check of 
+the feed forward neural network. Choosing \texttt{float32} halves the data cost
+compared with \texttt{float64}. \\
 
 
 \subsubsection{Measures of quality}
 % Jeg må nevne hvilke som bruker predict og hvilke som bruker predict proba
 % Jeg må også nevne hvordan verdiene under beregnes
 Accuracy with standard error, macro $F1$, macro AUC and log loss are calculated as described in \ref{sec:theory-moq}
-using classes from sci-kit module \textit{metrics}.  \\ 
+using classes from scikit-learn module \textit{metrics}.  \\ 
 Some details should be mentioned:\\
-AUC and F1 are calcultaed with macro average; which calulcates the metrics for each label and finds
+AUC and F1 are calculated with macro average; which calculates the metrics for each label and finds
 their unweighted mean, which is safe since the classes are balanced. The AUC score class roc\_auc\_score 
 has an additional choice, multi\_class is set to \text{One-vs-rest}; it computes the AUC of each class
 against the rest. The other parameters not mentioned are set to standard. \\
 The Confusion matrix is created using the \textit{confusion\_matrix} class
-from the \textit{sci-kit metrics} module. \\
-The roc curve is created with \textit{roc\_curve} from the same module,
+from the \textit{scikit-learn metrics} module. \\
+The ROC curve is created with \textit{roc\_curve} from the same module,
 using the predict\_proba function of the neuralnetclassifier. 
-The test data for the roc is one hot encoded using label\_binarize
-from the scikit module \textit{preprocessing}. \\
+The test data for the ROC is one-hot encoded using label\_binarize
+from the scikit-learn module \textit{preprocessing}. \\
 \cite{Confusion_matrix,Roc_curve,GridSearchCV,Sklearnmetrics} \\
 The number of trainable parameters for the logistic regression model
-and the neural networks are calculated as per Eq.~\ref{eq:ffnn-params} and Eq.~\ref{prop:conv_artihmetic} for the convolutional layers. \\ 
-The number of trainable parameters for XGBoost are the 
+and the neural networks is calculated as per Eq.~\eqref{eq:ffnn-params} and Proposition~\ref{prop:conv_artihmetic} for the convolutional layers. \\ 
+The number of trainable parameters for XGBoost is the 
 total number of nodes in all the trees of the model, 
 the internal nodes and the leaf nodes. ~\ref{sec:theory-xgboost}.

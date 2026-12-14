@@ -1,2 +1,70 @@
 \section{Discussion}
 \label{sec:discussion}
+\subsection{Data cost}
+The convolutional neural network had a total of $421642$ parameters, from 
+section \ref{sec:theory-cnn} Fig.~\ref{fig:fig10_7}, we calculated
+that the convolutional layers had $18816$ parameters, leaving 
+$402826$ parameters for the dense layer and the output. This is so
+since we chose $128$ hidden layer nodes for the dense network, the hidden layer
+has $3136 \cdot 128 + 128 =401536$ and the output layer has $128 \cdot 10 + 10= 1290$
+using Eq.~\eqref{eq:ffnn-params} and Fig.~\ref{fig:fig10_7} as reference.
+Thus, even though the convolutional part has few parameters ($4.5\%$),
+the total number of parameters, and the training time of $430.5$ seconds
+makes this method computationally expensive. The increase in model accuracy
+between CNN and FFNN is $0.041 \pm 0.0042$, and the increase in training time
+is about 410 seconds with $319872$ more parameters. Decreasing the dimension
+of the output layer before flattening, by either including another pooling layer
+or using another pooling method would decrease the number of parameters
+in the dense layer, but this could come at a cost of losing important
+information about the spatial dimension of the original figure. 
+The inclusion of the spatial dimension in the convolutional layer 
+proved efficient for the classes which are most confused, the torso clothing,
+the true positive rate of the most difficult class \textit{Shirt} increased from 0.66 to 0.75,
+which is a big step and would probably increase further with more
+training data. Looking at Fig.~\ref{fig:cnn_CV_A}, when choosing
+for learning rate and weight decay, there is still a slowly increasing
+trend for the lowest learning rate of $0.0001$, increasing the number
+of epochs, and increasing the training data, which was 
+shortened to $10000$ images, could have increased the
+cross validation accuracy and changed the hyperparameters
+of the selected model, and thus increased the overall
+quality of the model. With a more powerful computer, this
+would be a wise choice, if the task was to create
+a reliable classification model for \textit{Zalando.} \\
+The joker XGBoost achieved impressive results, but compared to
+the data cost and number of parameters, the model
+outperformed the feed forward neural network by a small amount,
+especially when looking at model accuracy, F1 score and AUC value,
+but looking at the log loss value they differ more substantially,
+this may indicate that the decision tree is more reliable than
+ffnn, and the reason for this may be that the early stopping
+was calibrated with log loss, stopping if it did not 
+improve by 10 rounds. Looking at the confusion matrices 
+Fig.~\ref{fig:fn-cm_norm} and Fig.~\ref{fig:boost-cm_norm},
+the Shirt has the same number of true positive classifications,
+but the column above and below indicating false positive classifications,
+have an overall lower value than for the FFNN, this is true also
+for all the other torso-clothing, where pullover and dress show 
+an increased true positive rate. \\
+The training time for XGBoost is the greatest, although it has
+fewer parameters than CNN, it is 40 times longer than
+FFNN and twice as long as CNN. The reason for this
+may be the boosting method itself. It creates an
+extreme number of trees sequentially and the histogram
+tree building method may have a data cost which is larger
+than the operations used for optimizing the CNN, which
+largely consists of the backpropagation and Adam steps within
+the stochastic gradient descent. \\
+Looking at Fig.~\ref{fig:research} showing the results from
+\cite{xiaoFashionMNISTNovelImage2017}, the best feed forward
+neural network (MLPClassifier) achieved an accuracy of $0.871$,
+Logistic regression achieved $0.842$ and a decision tree
+with RandomForestClassifier achieved $0.873$. All the models
+in this project achieved a greater or equal accuracy than
+these models, the logistic regression accuracies are equal,
+at least to the decimal place of the article.
+This indicates that the model selection
+and data size are sufficient to at least outperform these chosen
+models from Xiao. Looking at the full article, none of the
+models used in the article beats XGBoost and CNN, in terms
+of accuracy. \\

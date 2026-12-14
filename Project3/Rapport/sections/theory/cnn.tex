@@ -7,7 +7,7 @@ shared across positions; this encodes translation invariance and drastically red
 the parameter count, which is why they dominate image processing. \cite[p.~230]{LectureNotes}
 \subsubsection{Structural assumptions}
 There are two important structural assumptions about the properties of the data, 
-\textit{locality} and \textit{Stationarity}, which should hold for a convolutioal network
+\textit{locality} and \textit{stationarity}, which should hold for a convolutional network
 to be a \textit{good} choice.
 \begin{itemize}
     \item \textit{Locality.} A given output depends only on a small neighbourhood of the input. 
@@ -26,21 +26,21 @@ The Fig.~\ref{fig:10_1} will illustrate this. \cite[p.299-300]{LectureNotes}
 \end{figure}
 In Fig.~\ref{fig:10_1}, (a) A dense layer connects every input to every output and gives each edge its own weight. 
 (b) A convolutional layer with a filter of spatial extent F = 3 connects each output to a window of three neighboring inputs - \textit{locality} - 
-and uses the same three weights (same color) at every pasition - \textit{parameter sharing}.
+and uses the same three weights (same color) at every position - \textit{parameter sharing}.
 \subsubsection{The convolution}
 The concept of convolution will be explained in one dimension.
-The discrete convolutional equation in one dimention is
+The discrete convolutional equation in one dimension is
 \begin{equation}
         y(i) = (x * w)(i) = \sum_{k=-\inf}^{\inf} w(k)x(i - k)
         \label{eq:conv1d}
 \end{equation}
 Here x is the input data and w the \textit{kernel, filter or weight functions}. 
-The equation $x * w$ is the convolution, and it has two important properies:
+The equation $x * w$ is the convolution, and it has two important properties:
 it is \textit{commutative}, which follows from the substitution in Eq. \eqref{eq:conv1d},
 and it is \textit{linear} in each argument separately. Linearity is what allows 
 a convolution to be written as a matrix. The full explanation for writing the 
 convolution as a matrix can be read in \cite[p.~301-303]{LectureNotes}. \\
-In practive w has only finitely many non-zero entries, and the sum is finite, 
+In practice w has only finitely many non-zero entries, and the sum is finite, 
 even though the equation sums over infinite values of k. 
 If the filter vector $\bm{w}$ has length m and the input vector $\bm{x}$ has length n, 
 with $m \leq n$, then the equation can be written as:
@@ -53,11 +53,11 @@ is \textit{padding}: extend $\bm{x}$ with P zeros at each end, so the length
 becomes $n + 2P$. There are three padding options
 \begin{itemize}
     \item \textit{Full padding.} $P = m - 1$: every index is defined and the output has full length $n + m - 1$
-    \item \textit{Valid padding.} $P = 0$: evaluates the sum only where it is defined nad shrinks the output to $n - m + 1$
-    \item \textit{same padding.} $P = \frac{m - 1}{2}$ for odd $m$: which return an output of the same size $n$ as the input. 
+    \item \textit{Valid padding.} $P = 0$: evaluates the sum only where it is defined and shrinks the output to $n - m + 1$
+    \item \textit{Same padding.} $P = \frac{m - 1}{2}$ for odd $m$: which returns an output of the same size $n$ as the input. 
 \end{itemize}
 The most commonly used padding technique is same padding, which preserves the size of the input vector.
-The value $x(i - k)$ in Eq. \eqref{eq:conv1d2} is read backwards a k increase. Implementing this means
+The value $x(i - k)$ in Eq. \eqref{eq:conv1d2} is read backwards as k increases. Implementing this means
 flipping the kernel before sliding it over the data, which is troublesome and pointless when the 
 kernel is learned rather than prescribed beforehand. The solution, which is used by every 
 deep learning library is to compute
@@ -71,38 +71,38 @@ the \textit{cross-correlation,} while calling it convolution. The same conventio
 
 \subsubsection{Two dimensions and the convolutional layer}
 All equations explained above are applicable in 2D, provided that they are extended to both dimensions independently. 
-With 2D inputs, such as the \textit{mnist-fashion} images with dimensions $28 \times 28$, 
-the convolutional equation become
+With 2D inputs, such as the \textit{Fashion-MNIST} images with dimensions $28 \times 28$, 
+the convolutional equation becomes
 \begin{equation}
     Y(i, j) = (X * W)(i, j) = \sum_{m}\sum_{n}X(i + m, j + n) W(m, n)
 \end{equation}
 Real inputs have a channel axis, C,  which holds the color information as depth, three dimensions for the RGB, 
-and one dimension for grayscale. The \textit{mnist-fashion} dataset has a one dimensional channel, since
+and one dimension for grayscale. The \textit{Fashion-MNIST} dataset has a one dimensional channel, since
 the images are in grayscale. Thus the input has dimension $\bm{X} \in \mathbb{R}^{1 \times 28 \times 28}$. \\
 Let there be K filters, each of shape $C \times F \times F$, collected in $\bm{W} \in \mathbb{R}^{K \times C \times F \times F}$
-with biases $\bm{b} \in \mathbb{R}^K$. The convolutional layer outputs produces several outputs called \textit{feature maps}. 
+with biases $\bm{b} \in \mathbb{R}^K$. The convolutional layer produces several outputs called \textit{feature maps}. 
 The layer computes, for $k = 0, ..., K-1$, 
 \begin{equation}
 \begin{split}
     Z(k, i, j) = \sum_{c=0}^{C-1}\sum_{m=0}^{F-1}\sum_{n=0}^{F-1} 
     & (X(c, Si + m - P, Sj + n - P) \\
-    & * W(k,c,m,n)) + b(k)
+    & \odot W(k,c,m,n)) + b(k)
 \end{split}
 \label{eq:conv-activation}
 \end{equation}
-Which is folloed by an elementwise activation, $A = f(Z)$, such as the ReLu Eq. \eqref{eq:ReLU}.
+Which is followed by an elementwise activation, $A = f(Z)$, such as the ReLU Eq. \eqref{eq:ReLU}.
 The value \textit{S} is the \textit{stride}, the step by which the filter is moved over the input.
 The sum over \textit{c} runs over all input channels, it sees the full depth at each spatial location, 
 which is why its shape is $C \times F \times F$. \\
 For the input data $\bm{X}$ the channel dimension C equals 1,
 but an output layer of a convolution may well be a larger value, depending on the structure of that layer. 
-The \textit{output size} of a convolutional layer is dependent of the input size of the vector, the size 
+The \textit{output size} of a convolutional layer is dependent on the input size of the vector, the size 
 of the filter, the padding and the stride. 
 \begin{proposition}[Convolution arithmetic]
     \label{prop:conv_artihmetic}
-    If the input have heigh $H_1$, width $W_1$ and depth C, 
-    and K filters of spatial extent F with stride S and padding P is applied. Then the output volume 
-    has depth $D_2 = K$ and spatial dimentions 
+    If the input has height $H_1$, width $W_1$ and depth C, 
+    and K filters of spatial extent F with stride S and padding P are applied, then the output volume 
+    has depth $D_2 = K$ and spatial dimensions 
     \begin{equation}
         H_2 = \left\lfloor\frac{H_1 - F + 2P}{S}\right\rfloor + 1, \quad 
         W_2 = \left\lfloor\frac{W_1 - F + 2P}{S}\right\rfloor +1
@@ -117,12 +117,12 @@ of the filter, the padding and the stride.
 \end{proposition} 
 Note that the trainable parameters are independent of $H_1$ and $W_1$,
 this is a huge step forward from the feed forward neural network, in which the parameters are 
-independent on the size of the input vector.
+dependent on the size of the input vector.
 The picture below draws a picture of this:
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig10_2}
-    \caption{A filter is a $C \times F \times F$ block, the block shown produces the single value $X(k,i,j)$ marked in the outputM sliding it over (i,j) with steps S fills one feature map, and using $K$ different filters produces the $K$ maps stacked behind it.}
+    \caption{A filter is a $C \times F \times F$ block, the block shown produces the single value $Z(k,i,j)$ marked in the output. Sliding it over (i,j) with steps S fills one feature map, and using $K$ different filters produces the $K$ maps stacked behind it.}
     \label{fig:10_2}
 \end{figure}
 The indices $i, j$ range over output positions while $m,n$ range over the filter, so the filter is small and the output is large.
@@ -144,7 +144,7 @@ A definition will be included as it is both short and explanatory.
     \label{def:Equivariance}
 \end{definition} \cite[p.~306]{LectureNotes} \\
 Equivariance says that translating the input translates the output by the same amount
-without otherwise changing it. Invariance says the output does not mote at all. Both are wanted, but 
+without otherwise changing it. Invariance says the output does not move at all. Both are wanted, but 
 at different places in the network; equivariance in the convolutional layers,
 where we want to know where the features are. \\
 There are two important relations between equivariance in convolutions with stride
@@ -152,14 +152,14 @@ and padding:
 \begin{itemize}
     \item A convolution with stride S is equivariant 
     to translations by multiples of S only.
-    \item With zero padding the boundary rows are computed from invented zeros, so equivariance holds in the interior but fail within $F/2$ of the edge.
+    \item With zero padding the boundary rows are computed from invented zeros, so equivariance holds in the interior but fails within $F/2$ of the edge.
 \end{itemize}
 Equivariance propagates information about position through the network.
 At some point we want to discard it: thus we want invariance at the end, where we
 want to know only what the image contains, regardless of where it is.
 \textit{Pooling} is the operation that trades position for robustness. 
 A pooling layer slides a window of size $F$ with stride $S$ over each channel
-\textit{independeltly} and applies a fixed function to the contents.
+\textit{independently} and applies a fixed function to the contents.
 Max pooling, 
 \begin{equation}
     Y(c,i,j) = \max_{0 \le m, n < F} X(c, Si + m, \, Sj + n)
@@ -167,20 +167,19 @@ Max pooling,
 \end{equation}
 is the most common, average pooling replaces the maximum by the mean of the values 
 within the window. Pooling has no \textit{trainable parameters}, and it does not
-mix channels, so the depth is unchanged an Eq. \eqref{eq:spatialdim} still governs
+mix channels, so the depth is unchanged and Eq. \eqref{eq:spatialdim} still governs
 the spatial sizes with zero padding ($P=0$). The usual choice is $F = S = 2$, which
 discards three quarters of the activations in one step,
 as shown in the figure below.
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig10_5}
-    \caption{Max pooling with F = S = 2, Eq. \eqref{eq:pooling}. The four non-overlapping windows shown
-    in four colors and each contribute its maximum value to the correspondingly coloured output cell. 
+    \caption{Max pooling with F = S = 2, Eq. \eqref{eq:pooling}. The four non-overlapping windows are shown in four colors and each contributes its maximum value to the correspondingly coloured output cell. 
     Three quarters of the activations are discarded and nothing is learned; the operation has no parameters.}
     \label{fig:fig10_5}
 \end{figure}
 Fig.~\ref{fig:fig10_5} shows the proposition of \textit{Local invariance of max pooling} \cite[p.~308]{LectureNotes}, 
-move the 9 in the red window anywhere within its own window and and the output is unchanged, move 
+move the 9 in the red window anywhere within its own window and the output is unchanged, move 
 it into a neighbouring window and the output merely shifts. Pooling is exactly invariant to
 displacements that stay inside a window and merely equivariant to larger ones - a stack of pooling layers
 buys invariance to displacements up to the size of the last window measured in input pixels, and not more. 
@@ -196,10 +195,10 @@ That quantity is the receptive field, the size of the last window:
     \end{equation}
 \end{proposition} \cite[p.~308]{LectureNotes} \\
 The proof is left to the reader. Eq. \eqref{eq:receptivefield} explains a design rule. 
-With $3 \times 3$ filters and unit stride the receptive field growns only as $2l + 1$, 
-slowly; every pooling layer of stride two doueble the multiplier and the growth becomes geometric. 
-For example three blocks of $3 \times 3$ convolutions followed by a $2\times 2$ pool reaches a 
-receptive field of $R = 44$, enough to see most of a $32 x 32 image$. Stacking small
+With $3 \times 3$ filters and unit stride the receptive field grows only as $2l + 1$, 
+slowly; every pooling layer of stride two doubles the multiplier and the growth becomes geometric. 
+For example three blocks of $3 \times 3$ convolutions followed by a $2\times 2$ pool reach a 
+receptive field of $R = 44$, enough to see most of a $32 \times 32$ image. Stacking small
 filters rather than using one large is also cheaper, two $3 \times 3$ layers have receptive 
 field 5 and $2 \times 9C^2$ weights, against $25C^2$ for a single $5 \times 5$ layer.
 \cite[p.~306-309]{LectureNotes}
@@ -216,7 +215,7 @@ the output of the convolution, as in \ref{sec:theory-ffnn}, we want
     \item The bias gradient: $\partial C / \partial b$
     \item The input gradient: $\partial C / \partial X$
 \end{itemize}
-The \textit{filter gradient} is attained by the chain rule, summover over every output position that $W(k, c, m, n)$ touched, 
+The \textit{filter gradient} is attained by the chain rule, summing over every output position that $W(k, c, m, n)$ touched, 
 \begin{equation}
 \begin{split}
     & \frac{\partial C}{\partial W(k, c, m, n)}  \\
@@ -228,9 +227,9 @@ The \textit{filter gradient} is attained by the chain rule, summover over every 
 Using Eq. \eqref{eq:conv-activation} for the inner derivative. The right-hand side is itself 
 a cross-correlation, of the input with the error. Every output position contributes to every
 filter weight: this is the price and the point of parameter sharing, and it is why 
-a convolutional layer with few parameters can still recieve a large, well-averaged gradient. \\
+a convolutional layer with few parameters can still receive a large, well-averaged gradient. \\
 The \textit{bias gradient} is straightforward since $b(k)$ is added at every spatial position 
-of feature mak $k$,
+of feature map $k$,
 \begin{equation}
     \frac{\partial C}{\partial b(k)} = \sum_{i,j} \delta(k,i,j).
     \label{eq:bias-gradient}
@@ -262,7 +261,7 @@ The gradient flows only to the element that won the maximum ($\mathbb{I} = 1$ if
 argmax must be recorded during the forward pass. 
 % Include ties?
 \subsubsection{Dropout}
-The libraries used in this project to generate the convolution neural network
+The libraries used in this project to generate the convolutional neural network
 use one ingredient called \textit{dropout}. 
 During training each unit is set to zero independently with probability $p$.
 \begin{equation}
@@ -280,7 +279,7 @@ Convolutional layers are already regularised by parameter sharing - a filter tha
 location would have to overfit identically everywhere - so dropout after a convolution is less common and often
 unhelpful. \\
 \subsubsection{Summary}
-A complete network consisting of two convolutional layer and two pooling layers, and a dense layer
+A complete network consisting of two convolutional layers and two pooling layers, and a dense layer
 (feed forward neural network) at the end: 
 \begin{equation}
     \begin{split}
@@ -291,20 +290,20 @@ A complete network consisting of two convolutional layer and two pooling layers,
     \label{eq:cnn-eq}
 \end{equation}
 The whole chain is drawn in Fig.~\ref{fig:fig10_7}, the shapes got to be right and every one of 
-them follow from Proposition ~\ref{prop:conv_artihmetic}.
+them follows from Proposition ~\ref{prop:conv_artihmetic}.
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig10_7.png}
     \caption{The pattern of \eqref{eq:cnn-eq}, with F = 3, S = 1, P = 1, a $3 \times 3$ filter and $2 \times 2$ pooling throughout.
-    Each slab is one tensor and is labelles with its shape; every spatial sife follow Proposition ~\ref{prop:conv_artihmetic}, and every parameter count is checked against Keras in Chapter $\bm{10.10.4}$ of \cite[p.~401]{LectureNotes}.}
+    Each slab is one tensor and is labelled with its shape; every spatial size follows Proposition ~\ref{prop:conv_artihmetic}, and every parameter count is checked against Keras in Chapter $\bm{10.10.4}$ of \cite[p.~401]{LectureNotes}. Note that the labels in the lowest layer are displaced to the right, the max pool $2 \times 2$ should indicate the long arrow, and the following labels with its parameter count should follow.}
     \label{fig:fig10_7}
 \end{figure}
-Note that the parameter count $in red$ for the dense layer do not match the parameter count in this project, as
-the figure and values are pulled from \textit{Lecturebook} ~\cite[p~395-396]{LectureNotes}. \\
+Note that the parameter count in red for the dense layer does not match the parameter count in this project, as
+the figure and values are pulled from \textit{Lecturebook} ~\cite[p.~395-396]{LectureNotes}. \\
 The dense layer has $1024$ nodes in Fig.~\ref{fig:fig10_7} and $128$ nodes in this project,
-which should give a total number of parameters $3136\dot128 + 128 = 401536$ in the first layer
-plus $128\dot 10 + 10 = 1290$ in the second;
-which gives a total of $402 826$ parameters in the dense layers, using Eq.\ref{eq:ffnn-params}. \\
+which should give a total number of parameters $3136 \cdot 128 + 128 = 401536$ in the first layer
+plus $128 \cdot 10 + 10 = 1290$ in the second;
+which gives a total of $402\,826$ parameters in the dense layers, using Eq.\ref{eq:ffnn-params}. \\
 The convolutional layers have a total of $18496 + 320 = 18816$ parameters, using Eq.\ref{eq:cnn_param},
 which is approximately $4.5\%$ of the total number of parameters.
 

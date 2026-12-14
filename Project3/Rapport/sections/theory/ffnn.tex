@@ -3,30 +3,30 @@
 \label{sec:theory-lr}
 
 Logistic regression is a neural network with no hidden layers, and serves as a baseline for the more complex 
-neural netoworks. For a binary classifier, the sigmoid function
+neural networks. For a binary classifier, the sigmoid function
 would suffice as an output function, giving an output between (0,1) so it can be read as a probability. 
 For multiple classes, the output function is the softmax, which 
 is a variant of the sigmoid function for multiple classes; with two classes it reduces to the sigmoid. 
-The cost function \eqref{eq:CrossEntropy} followed from the model, 
-with the maximum likelyhood argument with \text{Bernoulli}, producing 
-the cross entropy. The L2 penalty associated with ridge regression carry over to the cost function unchanged. 
+The cost function \eqref{eq:CrossEntropy} follows from the model, 
+with the maximum likelihood argument with \text{Bernoulli}, producing 
+the cross entropy. The L2 penalty associated with ridge regression carries over to the cost function unchanged. 
 \cite[p.~169]{LectureNotes} 
 % Jeg klarer ikke forklare mer om Logistisk regresjon
-Defining the vector $\bm{y}$ of the $n$ labels, the $n \times p$ design matrix $\bm{X}$ containint the inputs 
-including a column of ones, and the vector $\bm{p}$ of fitted probabilites with entries $p_i = p(y_i = 1 | \bm{x_i, \theta})$ 
+Defining the vector $\bm{y}$ of the $n$ labels, the $n \times p$ design matrix $\bm{X}$ containing the inputs 
+including a column of ones, and the vector $\bm{p}$ of fitted probabilities with entries $p_i = p(y_i = 1 | \bm{x_i, \theta})$ 
 the derivative of the cost function is \eqref{eq:CrossEntropyGradient}. Comparing with linear regression, 
 the linear prediction $\bm{X\theta}$ has been replaced by the probability $\bm{p} = \sigma(\bm{X\theta})$. Both models 
 are generalised linear models; the linear predictor is passed through a function, for logistic regression
 the sigmoid for binary classification and softmax for multiple classification. Setting \eqref{eq:CrossEntropyGradient}
-to zero does not yield a formula for $\hat{\bm{\theta}}$: the unkown appears inside the non-linear function $\bm{p} = \sigma(\bm{X\theta})$,
-and no rearrangement extracts it. This is the reason this problem must be solved numerically, es explained in \ref{sec:theory-optimization}.
+to zero does not yield a formula for $\hat{\bm{\theta}}$: the unknown appears inside the non-linear function $\bm{p} = \sigma(\bm{X\theta})$,
+and no rearrangement extracts it. This is the reason this problem must be solved numerically, as explained in \ref{sec:theory-optimization}.
 \cite[p.~153-154]{LectureNotes}
 % Hessian- > Convex + Closed form
 \subsection{Feed forward neural network}
 \label{sec:theory-ffnn}
 A neural network is logistic regression with hidden layers; the linear predictor $\bm{x}^T\bm{\theta}$ is a single
-artificial neuron, its sigmoid / softmax is that neurons activation function, and its cross entropy is the loss used 
-to train classification networks throughout deep learning. For neural networks, hidden layers with its  own artificial neurons
+artificial neuron, its sigmoid / softmax is that neuron's activation function, and its cross entropy is the loss used 
+to train classification networks throughout deep learning. For neural networks, hidden layers with their own artificial neurons
 are placed between the input $\bm{x}$ and the output $\sigma({\bm{x^T}\bm{\theta}})$, the features $\theta$ of the hidden layers 
 are the values which are trained during optimization, with the goal of minimizing the difference between the 
 output values $\tilde{\bm{y}} = \bm{p} = \sigma(\bm{X^T}\bm{\theta})$ and the target values $\bm{y}$.  
@@ -35,7 +35,7 @@ The artificial neuron takes several inputs, forms a weighted sum, adds a bias an
 through a non-linear function. Writing the inputs as $x_i$, the weights as $w_i$ and the bias as $b$,
 the output $a$ of a neuron is 
 \begin{equation}
-    a = f(\sum_{i=1}^{n}w_ix_i + b) = a(z), \quad z = \sum_{i=1}^{n}w_ix_i + b. % Should i call it y as in lecturenotes?
+    a = f(\sum_{i=1}^{n}w_ix_i + b) = f(z), \quad z = \sum_{i=1}^{n}w_ix_i + b. % Should i call it y as in lecturenotes?
     \label{eq:Neuron}
 \end{equation}
 Here f is the \textit{activation function} and z the \textit{pre-activation}. 
@@ -45,17 +45,17 @@ The bias acts as an intercept, so the neuron is not constrained to pass through 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{Figures/Neuron.png}
-    \caption{The artificial neuron of \eqref{eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added seperately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}
+    \caption{The artificial neuron of \eqref{eq:Neuron}; one single neuron. The inputs $x_i$ are combined linearly with the weights $w_i$, the bias is added separately in the layer, the pre-activation z is passed through the non-linear activation function f to give the output a. Taking f to be the logistic function gives logistic regression, no hidden layer}
     \label{fig:Neuron}
 \end{figure}
 \FloatBarrier
 
 
 \subsubsection{Feed-forward neural network: multilayer perceptron}
-With a network of artifical neurons the data $x_i$ is fed into the first layer and the output of one layer is
+With a network of artificial neurons the data $x_i$ is fed into the first layer and the output of one layer is
 the input of the next all the way to the output function. The layers between the input $x_i$ and the output \textit{a} are the \textit{hidden layers}. 
-A neural network is \textit{fully connected} when each neuron recieves 
-a weighted sum of the outputs of all neurons in the previous layers, and \textit{feed-forward} when the
+A neural network is \textit{fully connected} when each neuron receives 
+a weighted sum of the outputs of all neurons in the previous layer, and \textit{feed-forward} when the
 connections carry information in one direction only, from input to output. 
 A fully connected feed-forward network with an input layer, one or more hidden layers and an output layer, whose
 neurons carry non-linear activation functions, is called a \textit{multilayer perceptron} (MLP).  
@@ -64,7 +64,7 @@ This architecture and its notation will be explained,  which is a central part o
 % Penalty only affects the weight
 Layers are numbered $l=0,1,..,L$ with $l = 0, l = L$ the input and output layer, respectively, and $M_l$ the number
 of nodes (neurons) in layer $l$. 
-The activation of node $j$ in layer $l$ is 
+The pre-activation of node $j$ in layer $l$ is 
 \begin{equation}
     z_j^l=\sum_{i=1}^{M_{l-1}}w_{ij}^l a_i^{l-1} + b_j^l
     \label{eq:pre-activation}
@@ -101,13 +101,13 @@ trainable parameters.
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig8_6.png}
-    \caption{A single node $j$ og layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ fo form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l-1$ through the weights $w_{jk}^{l+1}$}
+    \caption{A single node $j$ of layer $l$ collects the outputs $a_i^{l-1}$ of all $M_{l-1}$ nodes of the previous layer, weighted by $w_{ij}^l$ with bias $b_j^l$ to form $z_j^l$, applies $f$ to obtain $a_j^l$, which it sends on to every node of layer $l+1$ through the weights $w_{jk}^{l+1}$}
     \label{fig:node}
 \end{figure}
 \FloatBarrier
 The first index of a weight refers to the previous layer and the second to the next layer, such that eq. \eqref{eq:pre-activation} is 
 a sum over the first index, referring to the weights of the previous layer $i\in(1,M_{l-1})$ for $w_{ij}^l$. 
-For backpropagation the sum runs over the oppsite index $j$, the \textit{next} layer, or previous layer in reverse order, 
+For backpropagation the sum runs over the opposite index $j$, the \textit{next} layer, or previous layer in reverse order, 
 now backpropagation will be explained.
 \cite[p.~238-240]{LectureNotes}
 \subsubsection{Backpropagation}
@@ -118,23 +118,23 @@ $\hat{\bm{\Theta}} = (\bm{W}^l, \bm{b}^l)_{l=1}^L$ training means solving
     \label{eq:NN_Opt}
 \end{equation}
 \begin{equation}
-    C(\bm{\Theta})=\frac{1}{n}L(y_i, \tilde{y_i}(\bm{\Theta})) + \lambda \Omega(\Theta)
+    C(\bm{\Theta})=\sum_{i}\frac{1}{n}L(y_i, \tilde{y_i}(\bm{\Theta})) + \lambda \Omega(\Theta)
     \label{eq:NN_cost}
 \end{equation}
 The cost function is the average loss per sample, and the loss function is the cross entropy \eqref{eq:CrossEntropy}. 
 The $\Omega$ is a regularization term, which for this project is chosen as the \textit{L2 norm} squared - the ridge penalty,
 as explained in \ref{sec:L2}. $$\Omega = \|\bm{\Theta}\|_2^2$$. 
-The penalty only affects the weights $\bm{W}$ and is called \textit{weigth decay}; it contributes $2\lambda \bm{W}^l$ to each
+The penalty only affects the weights $\bm{W}$ and is called \textit{weight decay}; it contributes $2\lambda \bm{W}^l$ to each
 weight gradient and nothing to the bias gradient. \cite[p.~253]{LectureNotes}. 
 The gradient of the cost function is derived by backpropagation, which applies the chain rule in reverse order on the network;
 from the cost function comparing the output values $a^L$ and target values, through the last layer back to the first layer.
 \begin{figure}[H]
     \centering 
     \includegraphics[width=\linewidth]{Figures/Fig8_10.png}
-    \caption{Backward pass: The error $\delta_j^l$ of node $j$ in layer $l$ recieves a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is the modulated by the local derivative $f'(z_j^l)$. Note that this is the same graph as forward pass in oppstive direction, with the transpose of each weight matrix in place of the matrix itself. }
+    \caption{Backward pass: The error $\delta_j^l$ of node $j$ in layer $l$ receives a contribution from every node $k$ of layer $l+1$, weighted by the same $w_{jk}^{l+1}$ that carried $a_j^l$ forward, and the sum is then modulated by the local derivative $f'(z_j^l)$. Note that this is the same graph as forward pass in opposite direction, with the transpose of each weight matrix in place of the matrix itself. }
     \label{fig:Backprop}
 \end{figure}
-The error at a layer is the error at the layer before, pulled back through the 
+The error at a layer is the error at the previous layer (reversed), pulled back through the 
 transpose of the weights and modulated by the local derivative of the activation $f$.
 All errors follow from the error of the output layer.  
 % Jeg må forklare delta, da går jeg bakover i kapitlet; hvordan er det en error?
@@ -168,8 +168,8 @@ Calculating the gradients of the cost function for one sample;
 Eq. \eqref{eq:error_last} starts the recursion at the output, Eq. \eqref{eq:error_layer} carries it backwards through the 
 network, and Eq. \eqref{eq:biasgrad} and \eqref{eq:weightgrad} convert the errors into the gradients we want. 
 Every quantity on the right is already available: $z^l$ and $\bm{a}^L$ were computed during the forward pass, and 
-$f'$ is a cheap element-wise function. For this project $f$ is chosen as the sigmoid function \eqref{eq:Sigmoid} and the relu function \eqref{eq:Softmax}
-in the hidden layers, respectively, and the output layer has the softmax function \eqref{eq:Softmax}. 
+$f'$ is a cheap element-wise function. For this project $f$ is chosen as the sigmoid function \eqref{eq:Sigmoid} and the relu function \eqref{eq:ReLU}
+in the hidden layers, and the output layer has the softmax function \eqref{eq:Softmax}. 
 The cost function is the \eqref{eq:CrossEntropy} as explained above. 
 With a softmax output function and the multiclass cross entropy, the derivative of the softmax $f'({z}^L)$ and 
 the derivative of the logarithm cancel, such that the output error is simply the prediction minus target, with no factor 
@@ -179,6 +179,6 @@ of $f'$ to shrink it. Thus with softmax and cross entropy, the error can be writ
 \end{equation}
 And the gradient of the cost function wrt $b$ and $w$ in the output layer become simply:
 \begin{equation}
-    \frac{\partial C}{\partial w_{ij}^L} = a_i^{L-1} \bm{a}^L - \bm{y} , \qquad \frac{\partial C}{\partial b_j^L} = (\bm{a}^L - \bm{y})
+    \frac{\partial C}{\partial w_{ij}^L} = a_i^{L-1} (\bm{a}^L - \bm{y}) , \qquad \frac{\partial C}{\partial b_j^L} = (\bm{a}^L - \bm{y})
 \end{equation}
 This is the deeper reason for pairing the softmax with the cross entropy.
